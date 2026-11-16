@@ -1,0 +1,43 @@
+import json
+from typing import Annotated
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from functools import lru_cache
+
+class Settings(BaseSettings):
+    
+    database_url: str
+    # Optional: only needed when the Firebase-backed API actually starts.
+    firebase_credentials: str | None = None
+    # NoDecode: keep the env value as a raw string so split_origins can parse
+    # "a,b" as well as a JSON list (pydantic-settings would otherwise require JSON).
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
+    cookie_secure: bool = False
+    debug: bool = False
+    
+    model_config = SettingsConfigDict (
+        env_file=".env",
+        env_file_encoding= "utf-8",
+        extra= "ignore",
+    )
+    
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def split_origins(cls, v):
+        if isinstance(v, str):
+            v = v.strip()
+            if not v:
+                return []
+            if v.startswith("["):
+                return json.loads(v)
+            return [o.strip() for o in v.split(",") if o.strip()]
+        return v
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()
