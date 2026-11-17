@@ -1,27 +1,45 @@
-from fastapi import Depends, HTTPException, Request
+from fastapi import Depends, HTTPException, Request, status
 from firebase_admin import auth as fb_auth
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
+from ...core.database import get_db, utcnow
+from ...models import User
+import logging
+from ...core.database import get_db, utcnow
+from ...models import User
 
-from ..core.database import get_db, utcnow
-from ..models import User
-
+logging = logging.getLogger(__name__)
 
 def _verify(request: Request) -> dict:
     """Accept the httpOnly session cookie, or a Bearer ID token."""
+    
     cookie = request.cookies.get("session")
-    try:
-        if cookie:
+    
+    # Try session cookie first
+    if cookie:
+        try:
             return fb_auth.verify_session_cookie(cookie, check_revoked=True)
-
-        header = request.headers.get("Authorization", "")
-        if header.startswith("Bearer "):
+        except fb_auth.InvalidSessionCookieRevoked:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Session revoked. Sign in again.")
+        except fb_auth.InvalidSessionCookieError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid session cookie")
+        
+    
+    # Fall back bearer ID token
+    header = request.headers.get("Authorization", "")
+    if header.startswith("Bearer "):
+        try:
             return fb_auth.verify_id_token(header[7:], check_revoked=True)
-    except Exception:
-        raise HTTPException(401, "Invalid or expired credentials")
+        except fb_auth.ExpiredIdTokenError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token expired")
+        except fb_auth.RevokedIdTokenError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token revoked")
+        except fb_auth.InvalidIdTokenError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid ID token")
 
-    raise HTTPException(401, "Not authenticated")
+    raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Authentication required")
+
 
 
 async def get_current_user(
@@ -71,7 +89,7 @@ async def get_current_user(
     return user
 
 
-def require_admin(user: User = Depends(get_current_user)) -> User:
+async def require_admin(user: User = Depends(get_current_user)) -> User:
     if user.role.value != "admin":
         raise HTTPException(403, "Admin only")
     return user

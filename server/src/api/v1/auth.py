@@ -3,8 +3,8 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from firebase_admin import auth as fb_auth
 from pydantic import BaseModel
 
-from ..core.config import settings
-from ..models import User
+from ...core.config import settings
+from ...models import User
 from .deps import get_current_user
 
 router = APIRouter(prefix="/auth", tags=["auth"])
