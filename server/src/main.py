@@ -1,18 +1,22 @@
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, APIRouter
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlmodel import select
+from fastapi import FastAPI
 
-from server.src.api.v1.auth import router as auth_router
-from server.src.schemas.user import UserRead
-from src.api.v1.deps import get_current_user, require_admin
-from src.models import Todo, User # importing the package registers every model
-
-from src.core.database import Base, engine, get_db
+from src.api.v1.auth import router as auth_router
+from src.api.v1.insights import router as insights_router
+from src.api.v1.me import router as me_router
+from src.api.v1.notifications import router as notifications_router
+from src.api.v1.projects import router as projects_router
+from src.api.v1.subtasks import router as subtasks_router
+from src.api.v1.sync import router as sync_router
+from src.api.v1.tags import router as tags_router
+from src.api.v1.todo import router as todo_router
+from src.api.v1.todos import router as todos_router
+from src.api.v1.user import admin_router, router as user_router
+from src.models import Todo, User  # importing the package registers every model
+from src.core.database import Base, engine
 from src.core.firebase import init_firebase
 
-router = APIRouter()
 
 
 @asynccontextmanager
@@ -25,6 +29,20 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+app.include_router(auth_router)
+app.include_router(user_router)
+app.include_router(admin_router)
+app.include_router(todo_router)
+app.include_router(todos_router)
+app.include_router(subtasks_router)
+app.include_router(projects_router)
+app.include_router(tags_router)
+app.include_router(notifications_router)
+app.include_router(insights_router)
+app.include_router(sync_router)
+app.include_router(me_router)
+
 
 @app.get("/")
 def read_root():
@@ -39,22 +57,3 @@ def read_item(item_id: int, q: str | None = None):
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
-
-
-@app.get("/todos")
-async def list_todos(
-    user: User = Depends(get_current_user),
-    session: AsyncSession = Depends(get_db),
-):
-    result = await session.scalars(select(Todo).where(Todo.user_id == user.user_id))
-    return result.all()
-
-
-@router.get("/me", response_model=UserRead)
-async def get_me(user: User = Depends(get_current_user)):
-    return user
-
-@router.get("/admin/users", response_model=list[UserRead])
-async def list_all_users(admin: User = Depends(require_admin)):
-    # only admins reach here
-    ...

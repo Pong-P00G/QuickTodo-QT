@@ -1,52 +1,71 @@
+import logging
+
 from fastapi import Depends, HTTPException, Request, status
 from firebase_admin import auth as fb_auth
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from ...core.database import get_db, utcnow
-from ...models import User
-import logging
-from ...core.database import get_db, utcnow
+from ...core.security import decode_access_token
 from ...models import User
 
-logging = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
-def _verify(request: Request) -> dict:
-    """Accept the httpOnly session cookie, or a Bearer ID token."""
-    
+
+def _verify(request: Request) -> tuple[str, object]:
+    """Identify the caller as ``("local", user_id)`` or ``("firebase", claims)``.
+
+    Firebase ID tokens carry their own string ``user_id`` claim, so the presence of
+    a ``user_id`` key can never be used to detect our access tokens.
+    """
+
     cookie = request.cookies.get("session")
-    
-    # Try session cookie first
+
+    # Web client: Firebase session cookie
     if cookie:
         try:
-            return fb_auth.verify_session_cookie(cookie, check_revoked=True)
-        except fb_auth.InvalidSessionCookieRevoked:
+            return "firebase", fb_auth.verify_session_cookie(cookie, check_revoked=True)
+        except fb_auth.RevokedSessionCookieError:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Session revoked. Sign in again.")
+        except fb_auth.ExpiredSessionCookieError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Session expired. Sign in again.")
         except fb_auth.InvalidSessionCookieError:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid session cookie")
-        
-    
-    # Fall back bearer ID token
+        except fb_auth.UserDisabledError:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Account disabled")
+        except fb_auth.UserNotFoundError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Session revoked. Sign in again.")
+
     header = request.headers.get("Authorization", "")
     if header.startswith("Bearer "):
+        token = header[7:]
+
+        # Mobile client: the API's own access token needs no Firebase hop.
+        user_id = decode_access_token(token)
+        if user_id is not None:
+            return "local", user_id
+
         try:
-            return fb_auth.verify_id_token(header[7:], check_revoked=True)
+            return "firebase", fb_auth.verify_id_token(token, check_revoked=True)
         except fb_auth.ExpiredIdTokenError:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token expired")
         except fb_auth.RevokedIdTokenError:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token revoked")
         except fb_auth.InvalidIdTokenError:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid ID token")
+        except fb_auth.UserDisabledError:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Account disabled")
+        except fb_auth.UserNotFoundError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token revoked")
+        except ValueError:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid ID token")
 
     raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Authentication required")
 
 
-
-async def get_current_user(
-    request: Request,
-    session: AsyncSession = Depends(get_db),
-) -> User:
-    claims = _verify(request)
+async def ensure_user(claims: dict, session: AsyncSession) -> User:
+    """Upsert the local user row for verified Firebase claims."""
     uid = claims["uid"]
 
     user = await session.scalar(select(User).where(User.firebase_uid == uid))
@@ -87,6 +106,24 @@ async def get_current_user(
         raise HTTPException(403, "Account disabled")
 
     return user
+
+
+async def get_current_user(
+    request: Request,
+    session: AsyncSession = Depends(get_db),
+) -> User:
+    kind, payload = _verify(request)
+
+    # Access-token path: the user id is already local, no Firebase lookup.
+    if kind == "local":
+        user = await session.get(User, int(payload))
+        if user is None:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Authentication required")
+        if not user.is_active:
+            raise HTTPException(403, "Account disabled")
+        return user
+
+    return await ensure_user(payload, session)
 
 
 async def require_admin(user: User = Depends(get_current_user)) -> User:

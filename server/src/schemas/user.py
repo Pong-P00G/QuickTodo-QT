@@ -13,7 +13,7 @@ class UserRole (str, Enum):
 class UserBase (BaseModel):
     email: EmailStr
     username: Optional[str] = None
-    photo_url: Optional[str] =None
+    photo_url: Optional[str] = None
     
     
 

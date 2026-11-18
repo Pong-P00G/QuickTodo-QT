@@ -12,8 +12,8 @@ class Tag(Base):
     tag_id = Column(Integer, primary_key=True, autoincrement=True)
     tag_name = Column(String(255), unique=True, nullable=False)
     description = Column(Text, nullable=True)
-    created_at = Column(DateTime, default=utcnow)
-    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
     # Relationships
     user_id = Column(Integer, ForeignKey("users.user_id", ondelete="CASCADE"), nullable=False)
@@ -27,7 +27,7 @@ class TodoTag(Base):
     todo_tag_id = Column(Integer, primary_key=True, autoincrement=True)
     todo_id = Column(Integer, ForeignKey("todos.todo_id", ondelete="CASCADE"), nullable=False)
     tag_id = Column(Integer, ForeignKey("tags.tag_id", ondelete="CASCADE"), nullable=False)
-    created_at = Column(DateTime, default=utcnow)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
 
     # Relationships
     todo = relationship("Todo", back_populates="todo_tags", foreign_keys=[todo_id])

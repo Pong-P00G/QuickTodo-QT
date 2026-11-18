@@ -6,5 +6,6 @@ from .todo import Todo
 from .notification import Notification
 from .subtask import Subtask
 from .refresh_token import RefreshToken
+from .device import Device
 
-__all__ = ["User", "UserRoleEnum", "Project", "Tag", "TodoTag", "Todo", "Notification", "Subtask", "RefreshToken"]
+__all__ = ["User", "UserRoleEnum", "Project", "Tag", "TodoTag", "Todo", "Notification", "Subtask", "RefreshToken", "Device"]

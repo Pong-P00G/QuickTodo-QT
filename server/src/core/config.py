@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
     cookie_secure: bool = False
     debug: bool = False
+    # Signs the API's own access tokens. Override in every real deployment.
+    secret_key: str = "dev-only-insecure-secret-change-me"
+    access_token_minutes: int = 15
+    refresh_token_days: int = 30
     
     model_config = SettingsConfigDict (
         env_file=".env",

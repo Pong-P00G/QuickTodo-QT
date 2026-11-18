@@ -11,8 +11,8 @@ class Subtask(Base):
     subtask_id = Column(Integer, primary_key=True, autoincrement=True)
     title = Column(String(255), nullable=False)
     is_completed = Column(Boolean, default=False)
-    created_at = Column(DateTime, default=utcnow)
-    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
     # Relationships
     todo_id = Column(Integer, ForeignKey("todos.todo_id", ondelete="CASCADE"), nullable=False)
