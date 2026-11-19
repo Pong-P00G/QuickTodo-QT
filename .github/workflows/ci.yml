@@ -19,10 +19,15 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
+      - name: Read Python version
+        id: python_version
+        run: |
+          echo "version=$(cat server/.python-version)" >> $GITHUB_OUTPUT
+
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v5
         with:
-          python-version-file: server/.python-version
+          python-version: ${{ steps.python_version.outputs.version }}
           enable-cache: true
 
       - name: Install server dependencies
