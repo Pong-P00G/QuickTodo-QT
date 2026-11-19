@@ -19,6 +19,94 @@ This template should help get you started developing with Vue 3 in Vite.
 
 TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
 
+## Firebase authentication setup
+
+Sign-in uses Firebase Authentication. The browser gets a Firebase ID token, then
+exchanges it once at `POST /auth/firebase` for the API's own access/refresh pair;
+after that the API never calls Firebase per request.
+
+### 1. Web config
+
+Copy `.env.example` to `.env` and fill in the values from the Firebase console →
+**Project settings → General → Your apps**. Only `VITE_`-prefixed variables reach
+the browser.
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_BASE_URL` | FastAPI origin, e.g. `http://localhost:8000` |
+| `VITE_FIREBASE_API_KEY` | Web API key; also gates the whole auth UI |
+| `VITE_FIREBASE_AUTH_DOMAIN` | `<project>.firebaseapp.com`; needed for the OAuth popup |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project id |
+| `VITE_FIREBASE_STORAGE_BUCKET` | `<project>.firebasestorage.app` |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Sender id from the app config |
+| `VITE_FIREBASE_APP_ID` | Firebase app id |
+
+These values are public — the API key is not a secret. `src/firebase.ts` falls
+back to the `quicktodo-qt` project when a variable is missing, so a typo in one
+value can silently point at the wrong project; check `projectId` in the console
+if tokens are rejected.
+
+### 2. Enable sign-in providers
+
+Firebase console → **Authentication → Sign-in method**:
+
+- **Google** — enable it (pick a support email) for *Continue with Google*.
+- **Email/Password** — enable it for the email form.
+
+A disabled provider answers `OPERATION_NOT_ALLOWED`; the page surfaces this as
+"Google sign-in is disabled for this Firebase project" or "Email sign-in is
+disabled for this Firebase project".
+
+### 3. Authorized domains
+
+**Authentication → Settings → Authorized domains** must list every host that
+serves the app, not just the API:
+
+- `localhost` (Vite dev server)
+- `quicktodo-qt.firebaseapp.com` and `quicktodo-qt.web.app` (Firebase Hosting)
+- your production domain, e.g. `app.example.com`
+
+An unlisted host fails the popup with `auth/unauthorized-domain`.
+
+### 4. Cross-Origin-Opener-Policy
+
+Firebase's popup sign-in polls `window.closed` on the Google window. The page
+must be served with:
+
+```
+Cross-Origin-Opener-Policy: same-origin-allow-popups
+```
+
+`vite.config.ts` sets it for `dev` and `preview`. A production host must send the
+same header (for Firebase Hosting, `firebase.json` → `hosting.headers`), or the
+popup callback never resolves and the console shows "Cross-Origin-Opener-Policy
+policy would block the window.closed call".
+
+### 5. API side
+
+`server/.env` needs `DATABASE_URL`, `FIREBASE_CREDENTIALS` (path to the service
+account JSON), and optionally `CORS_ORIGINS`. `CORS_ORIGINS` defaults to
+`http://localhost:3000`; it must include the app's origin or the browser blocks
+every request before auth even runs.
+
+### Verifying the setup
+
+With the app and API running, `npm run test:smoke` checks the COOP and CORS
+headers described above and exits non-zero, printing the expected vs actual
+value, when either is missing.
+
+### Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `OPERATION_NOT_ALLOWED` | Provider disabled in Firebase | Enable it under Sign-in method |
+| `auth/unauthorized-domain` | App host not authorized | Add the host to Authorized domains |
+| `auth/popup-blocked` | Browser blocked the popup | Allow popups for the site |
+| COOP / `window.closed` warning | Missing `same-origin-allow-popups` header | Set it on the host serving the app |
+| `ERR_NAME_NOT_RESOLVED ... /auth/firebase` | Bad `VITE_API_BASE_URL` | Point it at the real API origin |
+| 401 `Invalid ID token` after Google | API key/app id from another project | Re-copy the web config |
+| 401 on a fresh token; server logs "Token used too early" | API host clock runs ahead of Firebase | Sync the host clock; `token_clock_skew_seconds` (default 15s) absorbs small drift |
+
 ## Customize configuration
 
 See [Vite Configuration Reference](https://vite.dev/config/).

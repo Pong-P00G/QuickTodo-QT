@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Tests and config checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version-file: server/.python-version
+          enable-cache: true
+
+      - name: Install server dependencies
+        working-directory: server
+        run: uv sync --frozen
+
+      - name: Server tests with coverage
+        working-directory: server
+        run: |
+          uv run pytest -q \
+            --cov \
+            --cov-report=term-missing \
+            --cov-report=xml
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vue-project/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: vue-project
+        run: npm ci
+
+      - name: Type check
+        working-directory: vue-project
+        run: npm run type-check
+
+      - name: Unit tests with coverage
+        working-directory: vue-project
+        run: npm run test:coverage
+
+      # The COOP and CORS headers only exist at runtime, so the servers are
+      # started for real. The API runs with --lifespan off: no Firebase
+      # credentials or Postgres are needed to check the headers, and the smoke
+      # test's bogus ID token still produces the 401 it inspects.
+      - name: Smoke test headers
+        working-directory: vue-project
+        run: |
+          set -euo pipefail
+
+          (
+            cd ../server
+            DATABASE_URL=postgresql+asyncpg://ci:ci@localhost:5432/ci \
+              uv run uvicorn src.main:app --port 8000 --lifespan off > /tmp/api.log 2>&1
+          ) &
+          api_pid=$!
+
+          npm run dev -- --port 3000 --strictPort > /tmp/vite.log 2>&1 &
+          vite_pid=$!
+
+          trap 'kill "$api_pid" "$vite_pid" 2>/dev/null || true' EXIT
+
+          for _ in $(seq 1 60); do
+            if curl -sf http://localhost:3000/ > /dev/null \
+              && curl -sf http://localhost:8000/health > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          npm run test:smoke
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: |
+            server/coverage.xml
+            vue-project/coverage/
+          if-no-files-found: warn
+
+      - name: Show server logs
+        if: failure()
+        run: |
+          echo "--- API ---"
+          cat /tmp/api.log 2>/dev/null || true
+          echo "--- Vite ---"
+          cat /tmp/vite.log 2>/dev/null || true

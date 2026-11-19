@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     secret_key: str = "dev-only-insecure-secret-change-me"
     access_token_minutes: int = 15
     refresh_token_days: int = 30
+    # Firebase compares token issue times against the local clock with no leeway,
+    # so a host clock a few seconds fast rejects every freshly issued token with
+    # "Token used too early". Allow a small skew instead of failing sign-in.
+    token_clock_skew_seconds: int = 15
     
     model_config = SettingsConfigDict (
         env_file=".env",

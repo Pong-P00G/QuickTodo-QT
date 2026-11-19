@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ...core.config import settings
 from ...core.database import get_db, utcnow
 from ...core.security import decode_access_token
 from ...models import User
@@ -25,7 +26,11 @@ def _verify(request: Request) -> tuple[str, object]:
     # Web client: Firebase session cookie
     if cookie:
         try:
-            return "firebase", fb_auth.verify_session_cookie(cookie, check_revoked=True)
+            return "firebase", fb_auth.verify_session_cookie(
+                cookie,
+                check_revoked=True,
+                clock_skew_seconds=settings.token_clock_skew_seconds,
+            )
         except fb_auth.RevokedSessionCookieError:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Session revoked. Sign in again.")
         except fb_auth.ExpiredSessionCookieError:
@@ -47,7 +52,11 @@ def _verify(request: Request) -> tuple[str, object]:
             return "local", user_id
 
         try:
-            return "firebase", fb_auth.verify_id_token(token, check_revoked=True)
+            return "firebase", fb_auth.verify_id_token(
+                token,
+                check_revoked=True,
+                clock_skew_seconds=settings.token_clock_skew_seconds,
+            )
         except fb_auth.ExpiredIdTokenError:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token expired")
         except fb_auth.RevokedIdTokenError:

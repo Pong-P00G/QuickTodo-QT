@@ -3,5 +3,10 @@
     "python.analysis.extraPaths": ["./src", "./lib"],
     "python.analysis.diagnosticSeverityOverrides": {
         "reportMissingImports": "none"
-    }
+    },
+    // Vetur is deprecated and cannot parse <script setup> SFCs (it reports
+    // false "has no default export" errors). Use Vue - Official (Volar).
+    "vetur.validation.script": false,
+    "vetur.validation.template": false,
+    "vetur.validation.style": false
 }

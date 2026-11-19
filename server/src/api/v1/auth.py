@@ -85,7 +85,11 @@ async def login_with_firebase(
 ):
     """Exchange a Firebase ID token for our own token pair — once, per device."""
     try:
-        claims = fb_auth.verify_id_token(body.id_token, check_revoked=True)
+        claims = fb_auth.verify_id_token(
+            body.id_token,
+            check_revoked=True,
+            clock_skew_seconds=settings.token_clock_skew_seconds,
+        )
     except fb_auth.ExpiredIdTokenError:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token expired")
     except fb_auth.RevokedIdTokenError:

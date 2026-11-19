@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.v1.auth import router as auth_router
 from src.api.v1.insights import router as insights_router
@@ -14,6 +15,7 @@ from src.api.v1.todo import router as todo_router
 from src.api.v1.todos import router as todos_router
 from src.api.v1.user import admin_router, router as user_router
 from src.models import Todo, User  # importing the package registers every model
+from src.core.config import settings
 from src.core.database import Base, engine
 from src.core.firebase import init_firebase
 
@@ -29,6 +31,16 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+# The SPA calls the API cross-origin (Vite on :3000, API on :8000). Credentials
+# are allowed because auth also supports the same-origin session cookie.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(auth_router)
 app.include_router(user_router)

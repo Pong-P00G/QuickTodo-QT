@@ -1,17 +1,23 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 
+import TaskSheet from './components/TaskSheet.vue'
+import TaskDetailSheet from './components/TaskDetailSheet.vue'
+import ToastStack from './components/ToastStack.vue'
+import { useAuthStore } from './stores/auth'
+
+const auth = useAuthStore()
+
+onMounted(() => {
+  void auth.init()
+})
 </script>
 
 <template>
-  <div>
-    <h1>You did it!</h1>
-    <p>
-      Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-      documentation
-    </p>
+  <div class="min-h-screen bg-canvas font-ui text-ink antialiased">
+    <router-view />
+    <TaskSheet />
+    <TaskDetailSheet />
+    <ToastStack />
   </div>
 </template>
-
-<style scoped>
-
-</style>
