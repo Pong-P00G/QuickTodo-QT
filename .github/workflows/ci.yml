@@ -28,7 +28,10 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ steps.python_version.outputs.version }}
-          enable-cache: false
+          enable-cache: true
+          cache-dependency-glob: server/uv.lock
+        env:
+          UV_LOCK_TIMEOUT: "120"
 
       - name: Install server dependencies
         working-directory: server
