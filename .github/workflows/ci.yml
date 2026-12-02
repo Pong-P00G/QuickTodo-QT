@@ -28,7 +28,7 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ steps.python_version.outputs.version }}
-          enable-cache: true
+          enable-cache: false
 
       - name: Install server dependencies
         working-directory: server
