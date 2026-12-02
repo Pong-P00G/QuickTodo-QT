@@ -74,25 +74,48 @@ jobs:
 
           (
             cd ../server
-            DATABASE_URL=postgresql+asyncpg://ci:ci@localhost:5432/ci \
-              uv run uvicorn src.main:app --port 8000 --lifespan off > /tmp/api.log 2>&1
-          ) &
+            exec uv run --frozen uvicorn src.main:app --host 127.0.0.1 --port 8000 --lifespan off
+          ) > /tmp/api.log 2>&1 &
           api_pid=$!
 
-          npm run dev -- --port 3000 --strictPort > /tmp/vite.log 2>&1 &
+          npm run dev -- --host 127.0.0.1 --port 3000 --strictPort > /tmp/vite.log 2>&1 &
           vite_pid=$!
 
           trap 'kill "$api_pid" "$vite_pid" 2>/dev/null || true' EXIT
 
+          ready=false
           for _ in $(seq 1 60); do
-            if curl -sf http://localhost:3000/ > /dev/null \
-              && curl -sf http://localhost:8000/health > /dev/null; then
+            if ! kill -0 "$api_pid" 2>/dev/null; then
+              echo "API server exited before becoming ready:" >&2
+              cat /tmp/api.log >&2
+              exit 1
+            fi
+            if ! kill -0 "$vite_pid" 2>/dev/null; then
+              echo "Vite exited before becoming ready:" >&2
+              cat /tmp/vite.log >&2
+              exit 1
+            fi
+            if curl -sf http://127.0.0.1:3000/ > /dev/null \
+              && curl -sf http://127.0.0.1:8000/health > /dev/null; then
+              ready=true
               break
             fi
             sleep 1
           done
 
-          npm run test:smoke
+          if [ "$ready" != true ]; then
+            echo "Servers did not become ready within 60 seconds:" >&2
+            echo "--- API ---" >&2
+            cat /tmp/api.log >&2
+            echo "--- Vite ---" >&2
+            cat /tmp/vite.log >&2
+            exit 1
+          fi
+
+          APP_URL=http://127.0.0.1:3000 \
+          API_URL=http://127.0.0.1:8000 \
+          APP_ORIGIN=http://127.0.0.1:3000 \
+            npm run test:smoke
 
       - name: Upload coverage reports
         if: always()
@@ -102,7 +125,7 @@ jobs:
           path: |
             server/coverage.xml
             vue-project/coverage/
-          if-no-files-found: warn
+            if-no-files-found: warn
 
       - name: Show server logs
         if: failure()
