@@ -6,8 +6,8 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from functools import lru_cache
 
 class Settings(BaseSettings):
-    
-    database_url: str
+
+    database_url: str = "postgresql+asyncpg://localhost:5432/todo_db"
     # Optional: only needed when the Firebase-backed API actually starts.
     firebase_credentials: str | None = None
     # NoDecode: keep the env value as a raw string so split_origins can parse
