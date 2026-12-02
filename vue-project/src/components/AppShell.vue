@@ -85,9 +85,9 @@ async function signOut(): Promise<void> {
 </script>
 
 <template>
-  <div class="min-h-screen lg:pl-[248px]">
+  <div class="min-h-screen lg:pl-62">
     <aside
-      class="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-line bg-surface px-3 py-5 lg:flex"
+      class="fixed inset-y-0 left-0 z-30 hidden w-62 flex-col border-r border-line bg-surface px-3 py-5 lg:flex"
     >
       <router-link
         to="/home"
@@ -101,7 +101,7 @@ async function signOut(): Promise<void> {
       </router-link>
 
       <div class="mt-5 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pb-2 no-scrollbar">
-        <nav class="flex flex-col gap-[3px]" aria-label="Main">
+        <nav class="flex flex-col gap-0.75" aria-label="Main">
           <router-link
             v-for="item in nav"
             :key="item.name"
@@ -133,7 +133,7 @@ async function signOut(): Promise<void> {
 
         <div>
           <div class="flex items-center justify-between px-2.5 pb-0.5">
-            <p class="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-ink4">
+            <p class="font-mono text-[0.58rem] uppercase tracking-widest text-ink4">
               Projects
             </p>
             <router-link
@@ -143,7 +143,7 @@ async function signOut(): Promise<void> {
               All
             </router-link>
           </div>
-          <div v-if="projectRows.length" class="flex flex-col gap-[2px]">
+          <div v-if="projectRows.length" class="flex flex-col gap-0.5">
             <router-link
               v-for="project in projectRows"
               :key="project.project_id"
@@ -156,7 +156,7 @@ async function signOut(): Promise<void> {
               "
             >
               <span
-                class="h-[7px] w-[7px] flex-none rounded-[2px]"
+                class="h-1.5 w-1.5 flex-none rounded-xs"
                 :style="{ backgroundColor: project.color }"
                 aria-hidden="true"
               />

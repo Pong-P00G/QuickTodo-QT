@@ -122,7 +122,7 @@ SUPPLY_RULES: dict[str, dict[str, int]] = {
     "food": {"cap": FOOD_CAP, "regen_hours": 4, "cost_moments": 8, "cost_points": 2},
 }
 
-SUPPLY_PURCHASE_DAILY_CAP = 7
+SUPPLY_PURCHASE_DAILY_CAP = 5
 SPECIES_SALE_DAILY_CAP = 15
 BACKPACK_CAPACITY: dict[int, int] = {1: 8, 2: 12, 3: 16, 4: 20}
 BACKPACK_MAX_TIER = max(BACKPACK_CAPACITY)

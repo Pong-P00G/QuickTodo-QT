@@ -39,8 +39,8 @@ def make_profile(**overrides) -> GardenUserProfile:
         "streak_last_date": None,
         "secret_pity": 0,
         "backpack_tier": 1,
-        "water": 20,
-        "food": 15,
+        "water": 50,
+        "food": 50,
         # Anchored "now" so regen cannot change the numbers mid-test.
         "water_regen_at": now,
         "food_regen_at": now,
@@ -161,9 +161,9 @@ async def test_state_returns_progression_supplies_and_collection(client, session
     assert body["progression"]["points"] == 45
     assert body["progression"]["supplies"] == {
         "water": 14,
-        "water_cap": 20,
+        "water_cap": 50,
         "food": 9,
-        "food_cap": 15,
+        "food_cap": 50,
     }
     assert body["progression"]["backpack_tier"] == 2
     assert body["progression"]["backpack_capacity"] == 12
@@ -372,15 +372,15 @@ async def test_restock_supply(client, session, as_user):
     assert response.status_code == 200
     body = response.json()
     assert body["restocked"] is True
-    assert profile.water == 20
+    assert profile.water == 50
     assert profile.supply_purchases_today == 1
 
 
 async def test_restock_respects_daily_cap(client, session, as_user):
     as_user()
     session.get_result = make_profile(
-        water=3,
-        supply_purchases_today=3,
+        water=50,
+        supply_purchases_today=5,
         supply_purchases_date=utcnow().date(),
     )
     session.scalar_result = 100

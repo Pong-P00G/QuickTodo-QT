@@ -86,7 +86,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="mx-auto w-full max-w-[1190px] px-4 pb-12 pt-4 sm:px-6">
+  <section class="mx-auto w-full max-w-1190px px-4 pb-12 pt-4 sm:px-6">
     <!-- Field note strip -->
     <div
       class="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b-2 border-ink pb-2.5 font-mono text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-ink3 sm:text-[0.6rem]"
