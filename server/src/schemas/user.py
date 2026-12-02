@@ -1,6 +1,6 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, EmailStr, HttpUrl
-from typing import List, Optional
+from pydantic import BaseModel, ConfigDict, EmailStr
+from typing import Optional
 from enum import Enum
 
 

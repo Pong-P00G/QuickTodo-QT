@@ -65,54 +65,54 @@ function goToday(): void {
 
 <template>
   <section aria-label="Choose a day">
-    <div class="mb-2.5 flex items-center justify-between gap-3">
-      <p class="font-display text-[0.86rem] font-semibold text-ink">{{ monthLabel }}</p>
-      <div class="flex items-center gap-1">
+    <div class="mb-2 flex items-center justify-between gap-3">
+      <p class="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-ink3">{{ monthLabel }}</p>
+      <div class="flex items-center gap-0.5">
         <button
           type="button"
-          class="rounded-lg px-2 py-1 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-ink3 transition hover:bg-white hover:text-ink"
+          class="rounded-md px-1.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.08em] text-ink3 transition hover:bg-white hover:text-ink"
           @click="goToday"
         >
           Today
         </button>
         <button
           type="button"
-          class="grid h-7 w-7 place-items-center rounded-lg border border-line bg-surface text-ink2 transition hover:border-ink4"
+          class="grid h-6 w-6 place-items-center rounded-md text-ink3 transition hover:bg-white hover:text-ink"
           aria-label="Previous week"
           @click="shift(-1)"
         >
-          <QtIcon name="chevron-left" :size="14" />
+          <QtIcon name="chevron-left" :size="13" />
         </button>
         <button
           type="button"
-          class="grid h-7 w-7 place-items-center rounded-lg border border-line bg-surface text-ink2 transition hover:border-ink4"
+          class="grid h-6 w-6 place-items-center rounded-md text-ink3 transition hover:bg-white hover:text-ink"
           aria-label="Next week"
           @click="shift(1)"
         >
-          <QtIcon name="chevron-right" :size="14" />
+          <QtIcon name="chevron-right" :size="13" />
         </button>
       </div>
     </div>
 
-    <div class="flex gap-1.5">
+    <div class="flex gap-1">
       <button
         v-for="day in week"
         :key="day.toISOString()"
         type="button"
-        class="group flex flex-1 flex-col items-center rounded-xl py-2 transition"
+        class="group flex min-h-[3.1rem] flex-1 flex-col items-center justify-center rounded-[10px] border py-1.5 transition"
         :class="
           dayKey(day) === modelValue
-            ? 'bg-ink text-white shadow-1'
-            : 'text-ink3 hover:bg-white hover:text-ink2'
+            ? 'border-ink bg-ink text-white shadow-1'
+            : 'border-line bg-surface text-ink3 hover:border-ink4 hover:text-ink2'
         "
         :aria-pressed="dayKey(day) === modelValue"
         @click="emit('update:modelValue', dayKey(day) ?? modelValue)"
       >
-        <span class="font-mono text-[0.56rem] uppercase tracking-[0.06em]">
+        <span class="font-mono text-[0.52rem] uppercase tracking-[0.06em]">
           {{ weekdayShort(day) }}
         </span>
         <span
-          class="mt-0.5 font-display text-[0.95rem] font-semibold"
+          class="mt-0.5 font-display text-[0.9rem] font-semibold"
           :class="dayKey(day) === modelValue ? 'text-white' : 'text-ink2'"
         >
           {{ day.getDate() }}

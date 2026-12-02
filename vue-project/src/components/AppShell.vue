@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import Navbar from './Navbar.vue'
+import WorkspaceNavbar from './WorkspaceNavbar.vue'
 import type { IconName } from '../lib/icons'
 import QtIcon from './QtIcon.vue'
 import QtMark from './QtMark.vue'
@@ -25,12 +26,51 @@ const router = useRouter()
 
 const nav: { name: string; to: string; label: string; icon: IconName }[] = [
   { name: 'home', to: '/home', label: 'Today', icon: 'home' },
+  { name: 'calendar', to: '/calendar', label: 'Calendar', icon: 'calendar' },
+  { name: 'habits', to: '/habits', label: 'Habits', icon: 'habit' },
+  { name: 'templates', to: '/templates', label: 'Templates', icon: 'template' },
   { name: 'insights', to: '/insights', label: 'Insights', icon: 'chart' },
+  { name: 'garden-landing', to: '/garden', label: 'The Garden', icon: 'garden' },
+  { name: 'inbox', to: '/inbox', label: 'Inbox', icon: 'inbox' },
   { name: 'profile', to: '/profile', label: 'Profile', icon: 'user' },
 ]
 
+function isActive(name: string, to: string): boolean {
+  if (to === '/garden') return route.path.startsWith('/garden')
+  return route.name === name
+}
+
+const projectRows = computed(() =>
+  [...projects.projects]
+    .filter((project) => !project.archived_at)
+    .sort((a, b) => a.position - b.position)
+    .map((project) => ({
+      ...project,
+      open: tasks.tasks.filter(
+        (task) => task.project_id === project.project_id && !task.is_completed,
+      ).length,
+    })),
+)
+
+const openCount = computed(() => tasks.tasks.filter((task) => !task.is_completed).length)
+
+function projectActive(projectId: number): boolean {
+  return route.path === '/projects' && Number(route.query.project) === projectId
+}
+
+// The sidebar shows live counts, so it needs the same data the page displays.
+onMounted(() => {
+  if (!auth.isAuthenticated) return
+  if (!tasks.loaded) void tasks.fetchTasks().catch(() => undefined)
+  if (!projects.loaded) void projects.fetchProjects().catch(() => undefined)
+})
+
 const avatarLabel = computed(() =>
   initials(auth.user?.username || auth.user?.email || 'QuickTodo'),
+)
+
+const inboxCount = computed(
+  () => tasks.tasks.filter((task) => task.project_id === null && !task.is_completed).length,
 )
 
 async function signOut(): Promise<void> {
@@ -47,64 +87,103 @@ async function signOut(): Promise<void> {
 <template>
   <div class="min-h-screen lg:pl-[248px]">
     <aside
-      class="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-line bg-surface px-5 py-7 lg:flex"
+      class="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-line bg-surface px-3 py-5 lg:flex"
     >
-      <router-link to="/home" class="flex items-center gap-2.5" aria-label="QuickTodo home">
-        <QtMark :size="30" />
-        <span class="font-display text-xl font-semibold tracking-[-0.04em]">
+      <router-link
+        to="/home"
+        class="flex items-center gap-2.5 px-2 pb-1"
+        aria-label="QuickTodo home"
+      >
+        <QtMark :size="28" />
+        <span class="font-display text-[1.06rem] font-semibold tracking-[-0.04em]">
           Quick<span class="text-lime-ink">Todo</span>
         </span>
       </router-link>
 
-      <button
-        type="button"
-        class="qt-btn qt-btn-lime mt-7 w-full"
-        @click="ui.openCreate()"
-      >
-        <QtIcon name="plus" :size="16" />
-        New task
-      </button>
-
-      <nav class="mt-7 flex flex-col gap-0.5" aria-label="Main">
-        <router-link
-          v-for="item in nav"
-          :key="item.name"
-          :to="item.to"
-          class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition"
-          :class="
-            route.name === item.name
-              ? 'bg-canvas font-semibold text-ink'
-              : 'text-ink3 hover:bg-canvas hover:text-ink'
-          "
-          :aria-current="route.name === item.name ? 'page' : undefined"
-        >
-          <QtIcon :name="item.icon" :size="17" />
-          {{ item.label }}
-          <span
-            v-if="item.name === 'home' && tasks.tasks.length"
-            class="ml-auto rounded-full bg-white px-2 py-0.5 font-mono text-[0.63rem] text-ink3"
+      <div class="mt-5 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pb-2 no-scrollbar">
+        <nav class="flex flex-col gap-[3px]" aria-label="Main">
+          <router-link
+            v-for="item in nav"
+            :key="item.name"
+            :to="item.to"
+            class="flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[0.82rem] font-medium transition"
+            :class="
+              isActive(item.name, item.to)
+                ? 'bg-canvas font-semibold text-ink'
+                : 'text-ink3 hover:bg-canvas hover:text-ink'
+            "
+            :aria-current="isActive(item.name, item.to) ? 'page' : undefined"
           >
-            {{ tasks.tasks.filter((task) => !task.is_completed).length }}
-          </span>
-        </router-link>
-      </nav>
+            <QtIcon :name="item.icon" :size="16" />
+            {{ item.label }}
+            <span
+              v-if="item.name === 'home' && openCount"
+              class="ml-auto font-mono text-[0.6rem] text-ink4"
+            >
+              {{ openCount }}
+            </span>
+            <span
+              v-else-if="item.name === 'inbox' && inboxCount"
+              class="ml-auto font-mono text-[0.6rem] text-ink4"
+            >
+              {{ inboxCount }}
+            </span>
+          </router-link>
+        </nav>
 
-      <div class="mt-8 rounded-2xl bg-canvas p-3.5">
-        <p class="font-display text-[0.82rem] font-semibold text-ink">Since you are here</p>
-        <p class="mt-1 text-[0.72rem] leading-relaxed text-ink3">
+        <div>
+          <div class="flex items-center justify-between px-2.5 pb-0.5">
+            <p class="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-ink4">
+              Projects
+            </p>
+            <router-link
+              to="/projects"
+              class="text-[0.64rem] font-medium text-ink4 transition hover:text-ink"
+            >
+              All
+            </router-link>
+          </div>
+          <div v-if="projectRows.length" class="flex flex-col gap-[2px]">
+            <router-link
+              v-for="project in projectRows"
+              :key="project.project_id"
+              :to="{ path: '/projects', query: { project: project.project_id } }"
+              class="flex items-center gap-2.5 rounded-[9px] px-2.5 py-1.5 text-[0.8rem] transition"
+              :class="
+                projectActive(project.project_id)
+                  ? 'bg-canvas font-semibold text-ink'
+                  : 'text-ink3 hover:bg-canvas hover:text-ink'
+              "
+            >
+              <span
+                class="h-[7px] w-[7px] flex-none rounded-[2px]"
+                :style="{ backgroundColor: project.color }"
+                aria-hidden="true"
+              />
+              <span class="min-w-0 flex-1 truncate">{{ project.project_name }}</span>
+              <span class="font-mono text-[0.58rem] text-ink4">{{ project.open }}</span>
+            </router-link>
+          </div>
+          <p v-else class="px-2.5 text-[0.72rem] leading-relaxed text-ink4">No projects yet.</p>
+        </div>
+      </div>
+
+      <div class="mt-3 rounded-xl bg-canvas p-3">
+        <p class="font-display text-[0.78rem] font-semibold text-ink">Since you are here</p>
+        <p class="mt-0.5 text-[0.68rem] leading-relaxed text-ink3">
           Capture first, organise later. Every task is three seconds away.
         </p>
         <button
           type="button"
-          class="mt-2.5 inline-flex items-center gap-1 text-[0.72rem] font-semibold text-ink underline decoration-lime-deep decoration-2 underline-offset-4"
+          class="mt-1.5 inline-flex items-center gap-1 text-[0.68rem] font-semibold text-ink underline decoration-lime-deep decoration-2 underline-offset-4"
           @click="ui.openCreate()"
         >
           Add a task
-          <QtIcon name="arrow-right" :size="13" />
+          <QtIcon name="arrow-right" :size="12" />
         </button>
       </div>
 
-      <div class="mt-auto flex items-center gap-2.5 border-t border-line pt-4">
+      <div class="mt-auto flex items-center gap-2.5 border-t border-line px-1 pt-3">
         <router-link
           to="/profile"
           class="flex-none rounded-xl transition hover:opacity-85"
@@ -119,16 +198,16 @@ async function signOut(): Promise<void> {
           />
           <div
             v-else
-            class="grid h-9 w-9 place-items-center rounded-xl bg-ink font-display text-xs font-semibold text-white"
+            class="grid h-9 w-9 place-items-center rounded-[9px] bg-ink font-display text-[0.7rem] font-semibold text-white"
           >
             {{ avatarLabel }}
           </div>
         </router-link>
         <div class="min-w-0 flex-1">
-          <p class="truncate text-[0.8rem] font-semibold text-ink">
+          <p class="truncate text-[0.78rem] font-semibold text-ink">
             {{ auth.displayName }}
           </p>
-          <p class="truncate text-[0.67rem] text-ink3">
+          <p class="truncate text-[0.64rem] text-ink3">
             {{ auth.demoMode ? 'Demo workspace' : auth.user?.email }}
           </p>
         </div>
@@ -144,6 +223,7 @@ async function signOut(): Promise<void> {
     </aside>
 
     <main class="min-h-screen pb-28 lg:pb-0">
+      <WorkspaceNavbar />
       <slot />
     </main>
 

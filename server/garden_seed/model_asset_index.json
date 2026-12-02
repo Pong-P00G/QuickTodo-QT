@@ -1,0 +1,4019 @@
+{
+  "world_model": "/garden/models/world/garden_world_full.glb",
+  "environment_model": "/garden/models/environment/garden_environment.glb",
+  "character_model": "/garden/models/characters/character_aster.glb",
+  "species": [
+    {
+      "asset_id": "tree.oak",
+      "name": "Oak",
+      "category": "tree",
+      "rarity": "common",
+      "model_path": "/garden/models/species/tree_oak.glb",
+      "world_position": [
+        -38.0,
+        0.0,
+        -27.0
+      ]
+    },
+    {
+      "asset_id": "tree.pine",
+      "name": "Pine",
+      "category": "tree",
+      "rarity": "common",
+      "model_path": "/garden/models/species/tree_pine.glb",
+      "world_position": [
+        -51.0,
+        0.0,
+        -17.0
+      ]
+    },
+    {
+      "asset_id": "tree.maple",
+      "name": "Maple",
+      "category": "tree",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/tree_maple.glb",
+      "world_position": [
+        -36.0,
+        0.0,
+        -11.0
+      ]
+    },
+    {
+      "asset_id": "tree.cherry",
+      "name": "Cherry Blossom",
+      "category": "tree",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/tree_cherry.glb",
+      "world_position": [
+        -27.0,
+        0.0,
+        -29.0
+      ]
+    },
+    {
+      "asset_id": "tree.bamboo",
+      "name": "Bamboo",
+      "category": "tree",
+      "rarity": "rare",
+      "model_path": "/garden/models/species/tree_bamboo.glb",
+      "world_position": [
+        -52.0,
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "asset_id": "tree.willow",
+      "name": "Willow",
+      "category": "tree",
+      "rarity": "rare",
+      "model_path": "/garden/models/species/tree_willow.glb",
+      "world_position": [
+        39.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "asset_id": "tree.crystal",
+      "name": "Crystal Tree",
+      "category": "tree",
+      "rarity": "epic",
+      "model_path": "/garden/models/species/tree_crystal.glb",
+      "world_position": [
+        21.0,
+        0.34,
+        -32.0
+      ]
+    },
+    {
+      "asset_id": "tree.autumn",
+      "name": "Autumn Spirit",
+      "category": "tree",
+      "rarity": "epic",
+      "model_path": "/garden/models/species/tree_autumn.glb",
+      "world_position": [
+        -30.0,
+        0.0,
+        32.0
+      ]
+    },
+    {
+      "asset_id": "tree.world",
+      "name": "World Tree",
+      "category": "tree",
+      "rarity": "legendary",
+      "model_path": "/garden/models/species/tree_world.glb",
+      "world_position": [
+        0.0,
+        0.72,
+        0.0
+      ]
+    },
+    {
+      "asset_id": "tree.golden",
+      "name": "Golden Tree",
+      "category": "tree",
+      "rarity": "legendary",
+      "model_path": "/garden/models/species/tree_golden.glb",
+      "world_position": [
+        -12.0,
+        0.0,
+        29.0
+      ]
+    },
+    {
+      "asset_id": "tree.celestial",
+      "name": "Celestial Tree",
+      "category": "tree",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/tree_celestial.glb",
+      "world_position": [
+        36.0,
+        1.25,
+        25.0
+      ]
+    },
+    {
+      "asset_id": "tree.void",
+      "name": "Void Bloom",
+      "category": "tree",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/tree_void.glb",
+      "world_position": [
+        48.0,
+        1.25,
+        19.0
+      ]
+    },
+    {
+      "asset_id": "pet.dog",
+      "name": "Dog",
+      "category": "pet",
+      "rarity": "common",
+      "model_path": "/garden/models/species/pet_dog.glb",
+      "world_position": [
+        -34.0,
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "asset_id": "pet.cat",
+      "name": "Cat",
+      "category": "pet",
+      "rarity": "common",
+      "model_path": "/garden/models/species/pet_cat.glb",
+      "world_position": [
+        -27.0,
+        0.0,
+        11.0
+      ]
+    },
+    {
+      "asset_id": "pet.rabbit",
+      "name": "Rabbit",
+      "category": "pet",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/pet_rabbit.glb",
+      "world_position": [
+        -42.0,
+        0.0,
+        19.0
+      ]
+    },
+    {
+      "asset_id": "pet.hamster",
+      "name": "Hamster",
+      "category": "pet",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/pet_hamster.glb",
+      "world_position": [
+        -19.0,
+        0.0,
+        14.0
+      ]
+    },
+    {
+      "asset_id": "pet.fox",
+      "name": "Fox",
+      "category": "pet",
+      "rarity": "rare",
+      "model_path": "/garden/models/species/pet_fox.glb",
+      "world_position": [
+        -17.0,
+        0.0,
+        -15.0
+      ]
+    },
+    {
+      "asset_id": "pet.owl",
+      "name": "Owl",
+      "category": "pet",
+      "rarity": "rare",
+      "model_path": "/garden/models/species/pet_owl.glb",
+      "world_position": [
+        3.0,
+        0.0,
+        -22.0
+      ]
+    },
+    {
+      "asset_id": "pet.wolf",
+      "name": "Wolf",
+      "category": "pet",
+      "rarity": "epic",
+      "model_path": "/garden/models/species/pet_wolf.glb",
+      "world_position": [
+        4.0,
+        0.0,
+        -31.0
+      ]
+    },
+    {
+      "asset_id": "pet.panda",
+      "name": "Panda",
+      "category": "pet",
+      "rarity": "epic",
+      "model_path": "/garden/models/species/pet_panda.glb",
+      "world_position": [
+        -10.0,
+        0.0,
+        23.0
+      ]
+    },
+    {
+      "asset_id": "pet.dragon",
+      "name": "Dragon",
+      "category": "pet",
+      "rarity": "legendary",
+      "model_path": "/garden/models/species/pet_dragon.glb",
+      "world_position": [
+        15.0,
+        0.0,
+        23.0
+      ]
+    },
+    {
+      "asset_id": "pet.unicorn",
+      "name": "Unicorn",
+      "category": "pet",
+      "rarity": "legendary",
+      "model_path": "/garden/models/species/pet_unicorn.glb",
+      "world_position": [
+        20.0,
+        0.0,
+        31.0
+      ]
+    },
+    {
+      "asset_id": "pet.celestial-dragon",
+      "name": "Celestial Dragon",
+      "category": "pet",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/pet_celestial_dragon.glb",
+      "world_position": [
+        37.0,
+        1.25,
+        48.0
+      ]
+    },
+    {
+      "asset_id": "pet.shadow-unicorn",
+      "name": "Shadow Unicorn",
+      "category": "pet",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/pet_shadow_unicorn.glb",
+      "world_position": [
+        47.0,
+        1.25,
+        46.0
+      ]
+    },
+    {
+      "asset_id": "tree.palm",
+      "name": "Palm Tree",
+      "category": "tree",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/tree_palm.glb",
+      "world_position": [
+        37.0,
+        0.0,
+        8.0
+      ]
+    },
+    {
+      "asset_id": "tree.mushroom",
+      "name": "Mushroom Grove",
+      "category": "tree",
+      "rarity": "rare",
+      "model_path": "/garden/models/species/tree_mushroom.glb",
+      "world_position": [
+        -51.0,
+        0.0,
+        20.0
+      ]
+    },
+    {
+      "asset_id": "tree.bonsai",
+      "name": "Sakura Bonsai",
+      "category": "tree",
+      "rarity": "epic",
+      "model_path": "/garden/models/species/tree_bonsai.glb",
+      "world_position": [
+        -24.0,
+        0.0,
+        -5.0
+      ]
+    },
+    {
+      "asset_id": "tree.cypress",
+      "name": "Cypress Sentinel",
+      "category": "tree",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/tree_cypress.glb",
+      "world_position": [
+        9.0,
+        0.34,
+        -37.0
+      ]
+    },
+    {
+      "asset_id": "tree.lantern",
+      "name": "Lantern Tree",
+      "category": "tree",
+      "rarity": "legendary",
+      "model_path": "/garden/models/species/tree_lantern.glb",
+      "world_position": [
+        10.0,
+        0.0,
+        30.0
+      ]
+    },
+    {
+      "asset_id": "tree.aurora",
+      "name": "Aurora Spire",
+      "category": "tree",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/tree_aurora.glb",
+      "world_position": [
+        58.0,
+        1.25,
+        25.0
+      ]
+    },
+    {
+      "asset_id": "tree.eclipse-lotus",
+      "name": "Eclipse Lotus",
+      "category": "tree",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/tree_eclipse_lotus.glb",
+      "world_position": [
+        49.0,
+        1.25,
+        39.0
+      ]
+    },
+    {
+      "asset_id": "tree.chrono",
+      "name": "Chrono Tree",
+      "category": "tree",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/tree_chrono.glb",
+      "world_position": [
+        62.0,
+        1.25,
+        38.0
+      ]
+    },
+    {
+      "asset_id": "pet.hedgehog",
+      "name": "Hedgehog",
+      "category": "pet",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/pet_hedgehog.glb",
+      "world_position": [
+        -48.0,
+        0.0,
+        -3.0
+      ]
+    },
+    {
+      "asset_id": "pet.turtle",
+      "name": "Turtle",
+      "category": "pet",
+      "rarity": "rare",
+      "model_path": "/garden/models/species/pet_turtle.glb",
+      "world_position": [
+        27.0,
+        0.0,
+        5.0
+      ]
+    },
+    {
+      "asset_id": "pet.axolotl",
+      "name": "Axolotl",
+      "category": "pet",
+      "rarity": "epic",
+      "model_path": "/garden/models/species/pet_axolotl.glb",
+      "world_position": [
+        29.0,
+        0.0,
+        -8.0
+      ]
+    },
+    {
+      "asset_id": "pet.koala",
+      "name": "Koala",
+      "category": "pet",
+      "rarity": "epic",
+      "model_path": "/garden/models/species/pet_koala.glb",
+      "world_position": [
+        -2.0,
+        0.0,
+        27.0
+      ]
+    },
+    {
+      "asset_id": "pet.penguin",
+      "name": "Penguin",
+      "category": "pet",
+      "rarity": "uncommon",
+      "model_path": "/garden/models/species/pet_penguin.glb",
+      "world_position": [
+        19.0,
+        0.0,
+        -17.0
+      ]
+    },
+    {
+      "asset_id": "pet.nebula-moth",
+      "name": "Nebula Moth",
+      "category": "pet",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/pet_nebula_moth.glb",
+      "world_position": [
+        61.0,
+        1.25,
+        39.0
+      ]
+    },
+    {
+      "asset_id": "pet.rift-kitsune",
+      "name": "Rift Kitsune",
+      "category": "pet",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/pet_rift_kitsune.glb",
+      "world_position": [
+        65.0,
+        1.25,
+        34.0
+      ]
+    },
+    {
+      "asset_id": "pet.solar-phoenix",
+      "name": "Solar Phoenix",
+      "category": "pet",
+      "rarity": "secret",
+      "model_path": "/garden/models/species/pet_solar_phoenix.glb",
+      "world_position": [
+        38.0,
+        1.25,
+        39.0
+      ]
+    }
+  ],
+  "growth_models": [
+    {
+      "asset_id": "growth.solar-phoenix.elder",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_elder.glb",
+      "dimensions": [
+        7.5,
+        12.9,
+        6.9
+      ],
+      "vertex_count": 7952,
+      "face_count": 3976
+    },
+    {
+      "asset_id": "growth.solar-phoenix.adult",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_adult.glb",
+      "dimensions": [
+        6.3,
+        8.7,
+        6.3
+      ],
+      "vertex_count": 4464,
+      "face_count": 2232
+    },
+    {
+      "asset_id": "growth.solar-phoenix.young-adult",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_young_adult.glb",
+      "dimensions": [
+        5.7,
+        5.7,
+        3.9
+      ],
+      "vertex_count": 3424,
+      "face_count": 1712
+    },
+    {
+      "asset_id": "growth.solar-phoenix.juvenile",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_juvenile.glb",
+      "dimensions": [
+        5.1,
+        4.8,
+        3.3
+      ],
+      "vertex_count": 2576,
+      "face_count": 1288
+    },
+    {
+      "asset_id": "growth.solar-phoenix.youngling",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_youngling.glb",
+      "dimensions": [
+        5.1,
+        4.2,
+        2.7
+      ],
+      "vertex_count": 2008,
+      "face_count": 1004
+    },
+    {
+      "asset_id": "growth.solar-phoenix.baby",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_baby.glb",
+      "dimensions": [
+        2.7,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1240,
+      "face_count": 620
+    },
+    {
+      "asset_id": "growth.solar-phoenix.hatchling",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_hatchling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        3.6
+      ],
+      "vertex_count": 1664,
+      "face_count": 832
+    },
+    {
+      "asset_id": "growth.solar-phoenix.egg",
+      "model_path": "/garden/models/growth/growth_solar_phoenix_egg.glb",
+      "dimensions": [
+        3.9,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 1840,
+      "face_count": 920
+    },
+    {
+      "asset_id": "growth.rift-kitsune.elder",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_elder.glb",
+      "dimensions": [
+        6.9,
+        12.0,
+        8.7
+      ],
+      "vertex_count": 10344,
+      "face_count": 5172
+    },
+    {
+      "asset_id": "growth.rift-kitsune.adult",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_adult.glb",
+      "dimensions": [
+        6.3,
+        7.8,
+        7.5
+      ],
+      "vertex_count": 6376,
+      "face_count": 3188
+    },
+    {
+      "asset_id": "growth.rift-kitsune.young-adult",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_young_adult.glb",
+      "dimensions": [
+        5.1,
+        5.1,
+        6.3
+      ],
+      "vertex_count": 4704,
+      "face_count": 2352
+    },
+    {
+      "asset_id": "growth.rift-kitsune.juvenile",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_juvenile.glb",
+      "dimensions": [
+        4.5,
+        4.2,
+        5.1
+      ],
+      "vertex_count": 3680,
+      "face_count": 1840
+    },
+    {
+      "asset_id": "growth.rift-kitsune.youngling",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_youngling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        4.2
+      ],
+      "vertex_count": 2672,
+      "face_count": 1336
+    },
+    {
+      "asset_id": "growth.rift-kitsune.baby",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_baby.glb",
+      "dimensions": [
+        2.7,
+        3.0,
+        3.3
+      ],
+      "vertex_count": 1760,
+      "face_count": 880
+    },
+    {
+      "asset_id": "growth.rift-kitsune.hatchling",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_hatchling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        4.2
+      ],
+      "vertex_count": 1888,
+      "face_count": 944
+    },
+    {
+      "asset_id": "growth.rift-kitsune.egg",
+      "model_path": "/garden/models/growth/growth_rift_kitsune_egg.glb",
+      "dimensions": [
+        3.9,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 1840,
+      "face_count": 920
+    },
+    {
+      "asset_id": "growth.nebula-moth.elder",
+      "model_path": "/garden/models/growth/growth_nebula_moth_elder.glb",
+      "dimensions": [
+        6.9,
+        10.2,
+        6.9
+      ],
+      "vertex_count": 8008,
+      "face_count": 4004
+    },
+    {
+      "asset_id": "growth.nebula-moth.adult",
+      "model_path": "/garden/models/growth/growth_nebula_moth_adult.glb",
+      "dimensions": [
+        6.3,
+        6.3,
+        6.3
+      ],
+      "vertex_count": 4776,
+      "face_count": 2388
+    },
+    {
+      "asset_id": "growth.nebula-moth.young-adult",
+      "model_path": "/garden/models/growth/growth_nebula_moth_young_adult.glb",
+      "dimensions": [
+        5.1,
+        3.9,
+        4.5
+      ],
+      "vertex_count": 3464,
+      "face_count": 1732
+    },
+    {
+      "asset_id": "growth.nebula-moth.juvenile",
+      "model_path": "/garden/models/growth/growth_nebula_moth_juvenile.glb",
+      "dimensions": [
+        4.5,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 2640,
+      "face_count": 1320
+    },
+    {
+      "asset_id": "growth.nebula-moth.youngling",
+      "model_path": "/garden/models/growth/growth_nebula_moth_youngling.glb",
+      "dimensions": [
+        3.3,
+        2.7,
+        3.3
+      ],
+      "vertex_count": 1768,
+      "face_count": 884
+    },
+    {
+      "asset_id": "growth.nebula-moth.baby",
+      "model_path": "/garden/models/growth/growth_nebula_moth_baby.glb",
+      "dimensions": [
+        2.7,
+        2.4,
+        2.7
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.nebula-moth.hatchling",
+      "model_path": "/garden/models/growth/growth_nebula_moth_hatchling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        3.6
+      ],
+      "vertex_count": 1664,
+      "face_count": 832
+    },
+    {
+      "asset_id": "growth.nebula-moth.egg",
+      "model_path": "/garden/models/growth/growth_nebula_moth_egg.glb",
+      "dimensions": [
+        3.9,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 1840,
+      "face_count": 920
+    },
+    {
+      "asset_id": "growth.penguin.elder",
+      "model_path": "/garden/models/growth/growth_penguin_elder.glb",
+      "dimensions": [
+        6.9,
+        6.0,
+        3.3
+      ],
+      "vertex_count": 5056,
+      "face_count": 2528
+    },
+    {
+      "asset_id": "growth.penguin.adult",
+      "model_path": "/garden/models/growth/growth_penguin_adult.glb",
+      "dimensions": [
+        5.7,
+        4.5,
+        3.0
+      ],
+      "vertex_count": 2840,
+      "face_count": 1420
+    },
+    {
+      "asset_id": "growth.penguin.young-adult",
+      "model_path": "/garden/models/growth/growth_penguin_young_adult.glb",
+      "dimensions": [
+        5.1,
+        3.9,
+        3.0
+      ],
+      "vertex_count": 2256,
+      "face_count": 1128
+    },
+    {
+      "asset_id": "growth.penguin.juvenile",
+      "model_path": "/garden/models/growth/growth_penguin_juvenile.glb",
+      "dimensions": [
+        4.5,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1536,
+      "face_count": 768
+    },
+    {
+      "asset_id": "growth.penguin.youngling",
+      "model_path": "/garden/models/growth/growth_penguin_youngling.glb",
+      "dimensions": [
+        3.3,
+        2.7,
+        1.5
+      ],
+      "vertex_count": 1104,
+      "face_count": 552
+    },
+    {
+      "asset_id": "growth.penguin.baby",
+      "model_path": "/garden/models/growth/growth_penguin_baby.glb",
+      "dimensions": [
+        1.5,
+        2.4,
+        1.5
+      ],
+      "vertex_count": 560,
+      "face_count": 280
+    },
+    {
+      "asset_id": "growth.penguin.hatchling",
+      "model_path": "/garden/models/growth/growth_penguin_hatchling.glb",
+      "dimensions": [
+        2.7,
+        3.0,
+        2.7
+      ],
+      "vertex_count": 1408,
+      "face_count": 704
+    },
+    {
+      "asset_id": "growth.penguin.egg",
+      "model_path": "/garden/models/growth/growth_penguin_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.koala.elder",
+      "model_path": "/garden/models/growth/growth_koala_elder.glb",
+      "dimensions": [
+        3.9,
+        6.3,
+        3.3
+      ],
+      "vertex_count": 4640,
+      "face_count": 2320
+    },
+    {
+      "asset_id": "growth.koala.adult",
+      "model_path": "/garden/models/growth/growth_koala_adult.glb",
+      "dimensions": [
+        3.9,
+        4.8,
+        3.0
+      ],
+      "vertex_count": 2624,
+      "face_count": 1312
+    },
+    {
+      "asset_id": "growth.koala.young-adult",
+      "model_path": "/garden/models/growth/growth_koala_young_adult.glb",
+      "dimensions": [
+        3.3,
+        4.2,
+        3.0
+      ],
+      "vertex_count": 2016,
+      "face_count": 1008
+    },
+    {
+      "asset_id": "growth.koala.juvenile",
+      "model_path": "/garden/models/growth/growth_koala_juvenile.glb",
+      "dimensions": [
+        2.7,
+        3.6,
+        2.1
+      ],
+      "vertex_count": 1480,
+      "face_count": 740
+    },
+    {
+      "asset_id": "growth.koala.youngling",
+      "model_path": "/garden/models/growth/growth_koala_youngling.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 1000,
+      "face_count": 500
+    },
+    {
+      "asset_id": "growth.koala.baby",
+      "model_path": "/garden/models/growth/growth_koala_baby.glb",
+      "dimensions": [
+        1.5,
+        2.4,
+        1.5
+      ],
+      "vertex_count": 696,
+      "face_count": 348
+    },
+    {
+      "asset_id": "growth.koala.hatchling",
+      "model_path": "/garden/models/growth/growth_koala_hatchling.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        3.6
+      ],
+      "vertex_count": 1504,
+      "face_count": 752
+    },
+    {
+      "asset_id": "growth.koala.egg",
+      "model_path": "/garden/models/growth/growth_koala_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.axolotl.elder",
+      "model_path": "/garden/models/growth/growth_axolotl_elder.glb",
+      "dimensions": [
+        4.5,
+        4.2,
+        5.7
+      ],
+      "vertex_count": 3712,
+      "face_count": 1856
+    },
+    {
+      "asset_id": "growth.axolotl.adult",
+      "model_path": "/garden/models/growth/growth_axolotl_adult.glb",
+      "dimensions": [
+        3.9,
+        2.7,
+        5.1
+      ],
+      "vertex_count": 2080,
+      "face_count": 1040
+    },
+    {
+      "asset_id": "growth.axolotl.young-adult",
+      "model_path": "/garden/models/growth/growth_axolotl_young_adult.glb",
+      "dimensions": [
+        3.3,
+        2.4,
+        4.5
+      ],
+      "vertex_count": 1760,
+      "face_count": 880
+    },
+    {
+      "asset_id": "growth.axolotl.juvenile",
+      "model_path": "/garden/models/growth/growth_axolotl_juvenile.glb",
+      "dimensions": [
+        2.7,
+        2.1,
+        3.9
+      ],
+      "vertex_count": 1352,
+      "face_count": 676
+    },
+    {
+      "asset_id": "growth.axolotl.youngling",
+      "model_path": "/garden/models/growth/growth_axolotl_youngling.glb",
+      "dimensions": [
+        2.1,
+        1.8,
+        2.7
+      ],
+      "vertex_count": 856,
+      "face_count": 428
+    },
+    {
+      "asset_id": "growth.axolotl.baby",
+      "model_path": "/garden/models/growth/growth_axolotl_baby.glb",
+      "dimensions": [
+        2.1,
+        1.5,
+        2.1
+      ],
+      "vertex_count": 608,
+      "face_count": 304
+    },
+    {
+      "asset_id": "growth.axolotl.hatchling",
+      "model_path": "/garden/models/growth/growth_axolotl_hatchling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        3.3
+      ],
+      "vertex_count": 1616,
+      "face_count": 808
+    },
+    {
+      "asset_id": "growth.axolotl.egg",
+      "model_path": "/garden/models/growth/growth_axolotl_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.turtle.elder",
+      "model_path": "/garden/models/growth/growth_turtle_elder.glb",
+      "dimensions": [
+        3.9,
+        4.2,
+        5.7
+      ],
+      "vertex_count": 3912,
+      "face_count": 1956
+    },
+    {
+      "asset_id": "growth.turtle.adult",
+      "model_path": "/garden/models/growth/growth_turtle_adult.glb",
+      "dimensions": [
+        3.3,
+        2.7,
+        5.1
+      ],
+      "vertex_count": 2848,
+      "face_count": 1424
+    },
+    {
+      "asset_id": "growth.turtle.young-adult",
+      "model_path": "/garden/models/growth/growth_turtle_young_adult.glb",
+      "dimensions": [
+        2.7,
+        2.4,
+        3.9
+      ],
+      "vertex_count": 1944,
+      "face_count": 972
+    },
+    {
+      "asset_id": "growth.turtle.juvenile",
+      "model_path": "/garden/models/growth/growth_turtle_juvenile.glb",
+      "dimensions": [
+        2.7,
+        2.1,
+        3.6
+      ],
+      "vertex_count": 1608,
+      "face_count": 804
+    },
+    {
+      "asset_id": "growth.turtle.youngling",
+      "model_path": "/garden/models/growth/growth_turtle_youngling.glb",
+      "dimensions": [
+        2.7,
+        1.8,
+        3.3
+      ],
+      "vertex_count": 1296,
+      "face_count": 648
+    },
+    {
+      "asset_id": "growth.turtle.baby",
+      "model_path": "/garden/models/growth/growth_turtle_baby.glb",
+      "dimensions": [
+        1.5,
+        1.5,
+        2.1
+      ],
+      "vertex_count": 648,
+      "face_count": 324
+    },
+    {
+      "asset_id": "growth.turtle.hatchling",
+      "model_path": "/garden/models/growth/growth_turtle_hatchling.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        3.3
+      ],
+      "vertex_count": 1504,
+      "face_count": 752
+    },
+    {
+      "asset_id": "growth.turtle.egg",
+      "model_path": "/garden/models/growth/growth_turtle_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.hedgehog.elder",
+      "model_path": "/garden/models/growth/growth_hedgehog_elder.glb",
+      "dimensions": [
+        3.9,
+        4.8,
+        5.1
+      ],
+      "vertex_count": 4288,
+      "face_count": 2144
+    },
+    {
+      "asset_id": "growth.hedgehog.adult",
+      "model_path": "/garden/models/growth/growth_hedgehog_adult.glb",
+      "dimensions": [
+        2.7,
+        3.3,
+        4.5
+      ],
+      "vertex_count": 2848,
+      "face_count": 1424
+    },
+    {
+      "asset_id": "growth.hedgehog.young-adult",
+      "model_path": "/garden/models/growth/growth_hedgehog_young_adult.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        3.9
+      ],
+      "vertex_count": 2168,
+      "face_count": 1084
+    },
+    {
+      "asset_id": "growth.hedgehog.juvenile",
+      "model_path": "/garden/models/growth/growth_hedgehog_juvenile.glb",
+      "dimensions": [
+        2.1,
+        2.4,
+        3.3
+      ],
+      "vertex_count": 1720,
+      "face_count": 860
+    },
+    {
+      "asset_id": "growth.hedgehog.youngling",
+      "model_path": "/garden/models/growth/growth_hedgehog_youngling.glb",
+      "dimensions": [
+        2.1,
+        2.1,
+        2.7
+      ],
+      "vertex_count": 1256,
+      "face_count": 628
+    },
+    {
+      "asset_id": "growth.hedgehog.baby",
+      "model_path": "/garden/models/growth/growth_hedgehog_baby.glb",
+      "dimensions": [
+        1.5,
+        1.8,
+        2.1
+      ],
+      "vertex_count": 720,
+      "face_count": 360
+    },
+    {
+      "asset_id": "growth.hedgehog.hatchling",
+      "model_path": "/garden/models/growth/growth_hedgehog_hatchling.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        3.3
+      ],
+      "vertex_count": 1600,
+      "face_count": 800
+    },
+    {
+      "asset_id": "growth.hedgehog.egg",
+      "model_path": "/garden/models/growth/growth_hedgehog_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.chrono.elder",
+      "model_path": "/garden/models/growth/growth_chrono_elder.glb",
+      "dimensions": [
+        8.1,
+        12.3,
+        8.1
+      ],
+      "vertex_count": 14664,
+      "face_count": 7332
+    },
+    {
+      "asset_id": "growth.chrono.mature",
+      "model_path": "/garden/models/growth/growth_chrono_mature.glb",
+      "dimensions": [
+        6.9,
+        9.3,
+        6.9
+      ],
+      "vertex_count": 10216,
+      "face_count": 5108
+    },
+    {
+      "asset_id": "growth.chrono.young-tree",
+      "model_path": "/garden/models/growth/growth_chrono_young_tree.glb",
+      "dimensions": [
+        6.3,
+        7.8,
+        6.3
+      ],
+      "vertex_count": 6608,
+      "face_count": 3304
+    },
+    {
+      "asset_id": "growth.chrono.sapling",
+      "model_path": "/garden/models/growth/growth_chrono_sapling.glb",
+      "dimensions": [
+        5.7,
+        5.1,
+        5.7
+      ],
+      "vertex_count": 3408,
+      "face_count": 1704
+    },
+    {
+      "asset_id": "growth.chrono.seedling",
+      "model_path": "/garden/models/growth/growth_chrono_seedling.glb",
+      "dimensions": [
+        5.1,
+        3.9,
+        5.1
+      ],
+      "vertex_count": 1928,
+      "face_count": 964
+    },
+    {
+      "asset_id": "growth.chrono.sprout",
+      "model_path": "/garden/models/growth/growth_chrono_sprout.glb",
+      "dimensions": [
+        3.3,
+        3.3,
+        2.7
+      ],
+      "vertex_count": 872,
+      "face_count": 436
+    },
+    {
+      "asset_id": "growth.chrono.germinating-seed",
+      "model_path": "/garden/models/growth/growth_chrono_germinating_seed.glb",
+      "dimensions": [
+        4.2,
+        4.8,
+        3.9
+      ],
+      "vertex_count": 1784,
+      "face_count": 892
+    },
+    {
+      "asset_id": "growth.chrono.seed",
+      "model_path": "/garden/models/growth/growth_chrono_seed.glb",
+      "dimensions": [
+        3.3,
+        3.0,
+        3.3
+      ],
+      "vertex_count": 1192,
+      "face_count": 596
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.elder",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_elder.glb",
+      "dimensions": [
+        7.5,
+        11.4,
+        7.5
+      ],
+      "vertex_count": 12152,
+      "face_count": 6076
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.mature",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_mature.glb",
+      "dimensions": [
+        6.9,
+        8.4,
+        6.9
+      ],
+      "vertex_count": 7760,
+      "face_count": 3880
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.young-tree",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_young_tree.glb",
+      "dimensions": [
+        6.3,
+        7.2,
+        6.3
+      ],
+      "vertex_count": 5456,
+      "face_count": 2728
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.sapling",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_sapling.glb",
+      "dimensions": [
+        5.7,
+        4.8,
+        5.7
+      ],
+      "vertex_count": 2776,
+      "face_count": 1388
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.seedling",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_seedling.glb",
+      "dimensions": [
+        5.1,
+        3.9,
+        5.1
+      ],
+      "vertex_count": 2072,
+      "face_count": 1036
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.sprout",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_sprout.glb",
+      "dimensions": [
+        3.9,
+        2.7,
+        3.9
+      ],
+      "vertex_count": 1208,
+      "face_count": 604
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.germinating-seed",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_germinating_seed.glb",
+      "dimensions": [
+        4.2,
+        4.8,
+        3.9
+      ],
+      "vertex_count": 1784,
+      "face_count": 892
+    },
+    {
+      "asset_id": "growth.eclipse-lotus.seed",
+      "model_path": "/garden/models/growth/growth_eclipse_lotus_seed.glb",
+      "dimensions": [
+        3.3,
+        3.0,
+        3.3
+      ],
+      "vertex_count": 1192,
+      "face_count": 596
+    },
+    {
+      "asset_id": "growth.aurora.elder",
+      "model_path": "/garden/models/growth/growth_aurora_elder.glb",
+      "dimensions": [
+        7.5,
+        16.8,
+        7.5
+      ],
+      "vertex_count": 16152,
+      "face_count": 8076
+    },
+    {
+      "asset_id": "growth.aurora.mature",
+      "model_path": "/garden/models/growth/growth_aurora_mature.glb",
+      "dimensions": [
+        6.9,
+        11.7,
+        6.9
+      ],
+      "vertex_count": 9064,
+      "face_count": 4532
+    },
+    {
+      "asset_id": "growth.aurora.young-tree",
+      "model_path": "/garden/models/growth/growth_aurora_young_tree.glb",
+      "dimensions": [
+        6.3,
+        10.2,
+        6.3
+      ],
+      "vertex_count": 6928,
+      "face_count": 3464
+    },
+    {
+      "asset_id": "growth.aurora.sapling",
+      "model_path": "/garden/models/growth/growth_aurora_sapling.glb",
+      "dimensions": [
+        5.7,
+        6.6,
+        5.7
+      ],
+      "vertex_count": 3696,
+      "face_count": 1848
+    },
+    {
+      "asset_id": "growth.aurora.seedling",
+      "model_path": "/garden/models/growth/growth_aurora_seedling.glb",
+      "dimensions": [
+        5.1,
+        5.4,
+        5.1
+      ],
+      "vertex_count": 2192,
+      "face_count": 1096
+    },
+    {
+      "asset_id": "growth.aurora.sprout",
+      "model_path": "/garden/models/growth/growth_aurora_sprout.glb",
+      "dimensions": [
+        3.9,
+        5.1,
+        2.1
+      ],
+      "vertex_count": 1608,
+      "face_count": 804
+    },
+    {
+      "asset_id": "growth.aurora.germinating-seed",
+      "model_path": "/garden/models/growth/growth_aurora_germinating_seed.glb",
+      "dimensions": [
+        4.2,
+        4.8,
+        3.9
+      ],
+      "vertex_count": 1784,
+      "face_count": 892
+    },
+    {
+      "asset_id": "growth.aurora.seed",
+      "model_path": "/garden/models/growth/growth_aurora_seed.glb",
+      "dimensions": [
+        3.3,
+        3.9,
+        3.3
+      ],
+      "vertex_count": 1240,
+      "face_count": 620
+    },
+    {
+      "asset_id": "growth.lantern.elder",
+      "model_path": "/garden/models/growth/growth_lantern_elder.glb",
+      "dimensions": [
+        8.1,
+        9.3,
+        8.1
+      ],
+      "vertex_count": 14120,
+      "face_count": 7060
+    },
+    {
+      "asset_id": "growth.lantern.mature",
+      "model_path": "/garden/models/growth/growth_lantern_mature.glb",
+      "dimensions": [
+        6.9,
+        7.2,
+        6.9
+      ],
+      "vertex_count": 8856,
+      "face_count": 4428
+    },
+    {
+      "asset_id": "growth.lantern.young-tree",
+      "model_path": "/garden/models/growth/growth_lantern_young_tree.glb",
+      "dimensions": [
+        6.3,
+        6.0,
+        6.3
+      ],
+      "vertex_count": 5528,
+      "face_count": 2764
+    },
+    {
+      "asset_id": "growth.lantern.sapling",
+      "model_path": "/garden/models/growth/growth_lantern_sapling.glb",
+      "dimensions": [
+        5.1,
+        4.2,
+        4.8
+      ],
+      "vertex_count": 3352,
+      "face_count": 1676
+    },
+    {
+      "asset_id": "growth.lantern.seedling",
+      "model_path": "/garden/models/growth/growth_lantern_seedling.glb",
+      "dimensions": [
+        3.6,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 1448,
+      "face_count": 724
+    },
+    {
+      "asset_id": "growth.lantern.sprout",
+      "model_path": "/garden/models/growth/growth_lantern_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.lantern.germinating-seed",
+      "model_path": "/garden/models/growth/growth_lantern_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.lantern.seed",
+      "model_path": "/garden/models/growth/growth_lantern_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.cypress.elder",
+      "model_path": "/garden/models/growth/growth_cypress_elder.glb",
+      "dimensions": [
+        8.1,
+        9.6,
+        8.1
+      ],
+      "vertex_count": 16520,
+      "face_count": 8260
+    },
+    {
+      "asset_id": "growth.cypress.mature",
+      "model_path": "/garden/models/growth/growth_cypress_mature.glb",
+      "dimensions": [
+        6.9,
+        7.5,
+        6.9
+      ],
+      "vertex_count": 11664,
+      "face_count": 5832
+    },
+    {
+      "asset_id": "growth.cypress.young-tree",
+      "model_path": "/garden/models/growth/growth_cypress_young_tree.glb",
+      "dimensions": [
+        6.3,
+        6.3,
+        6.3
+      ],
+      "vertex_count": 6568,
+      "face_count": 3284
+    },
+    {
+      "asset_id": "growth.cypress.sapling",
+      "model_path": "/garden/models/growth/growth_cypress_sapling.glb",
+      "dimensions": [
+        4.8,
+        4.5,
+        4.8
+      ],
+      "vertex_count": 2872,
+      "face_count": 1436
+    },
+    {
+      "asset_id": "growth.cypress.seedling",
+      "model_path": "/garden/models/growth/growth_cypress_seedling.glb",
+      "dimensions": [
+        3.3,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1256,
+      "face_count": 628
+    },
+    {
+      "asset_id": "growth.cypress.sprout",
+      "model_path": "/garden/models/growth/growth_cypress_sprout.glb",
+      "dimensions": [
+        3.3,
+        4.5,
+        3.3
+      ],
+      "vertex_count": 1560,
+      "face_count": 780
+    },
+    {
+      "asset_id": "growth.cypress.germinating-seed",
+      "model_path": "/garden/models/growth/growth_cypress_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.cypress.seed",
+      "model_path": "/garden/models/growth/growth_cypress_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.bonsai.elder",
+      "model_path": "/garden/models/growth/growth_bonsai_elder.glb",
+      "dimensions": [
+        8.1,
+        11.4,
+        8.1
+      ],
+      "vertex_count": 13072,
+      "face_count": 6536
+    },
+    {
+      "asset_id": "growth.bonsai.mature",
+      "model_path": "/garden/models/growth/growth_bonsai_mature.glb",
+      "dimensions": [
+        6.9,
+        8.1,
+        6.9
+      ],
+      "vertex_count": 8280,
+      "face_count": 4140
+    },
+    {
+      "asset_id": "growth.bonsai.young-tree",
+      "model_path": "/garden/models/growth/growth_bonsai_young_tree.glb",
+      "dimensions": [
+        6.3,
+        6.9,
+        6.3
+      ],
+      "vertex_count": 5232,
+      "face_count": 2616
+    },
+    {
+      "asset_id": "growth.bonsai.sapling",
+      "model_path": "/garden/models/growth/growth_bonsai_sapling.glb",
+      "dimensions": [
+        5.1,
+        5.1,
+        4.8
+      ],
+      "vertex_count": 2960,
+      "face_count": 1480
+    },
+    {
+      "asset_id": "growth.bonsai.seedling",
+      "model_path": "/garden/models/growth/growth_bonsai_seedling.glb",
+      "dimensions": [
+        3.9,
+        3.9,
+        3.9
+      ],
+      "vertex_count": 1200,
+      "face_count": 600
+    },
+    {
+      "asset_id": "growth.bonsai.sprout",
+      "model_path": "/garden/models/growth/growth_bonsai_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.bonsai.germinating-seed",
+      "model_path": "/garden/models/growth/growth_bonsai_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.bonsai.seed",
+      "model_path": "/garden/models/growth/growth_bonsai_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.mushroom.elder",
+      "model_path": "/garden/models/growth/growth_mushroom_elder.glb",
+      "dimensions": [
+        6.9,
+        7.8,
+        6.9
+      ],
+      "vertex_count": 13216,
+      "face_count": 6608
+    },
+    {
+      "asset_id": "growth.mushroom.mature",
+      "model_path": "/garden/models/growth/growth_mushroom_mature.glb",
+      "dimensions": [
+        6.3,
+        5.7,
+        6.3
+      ],
+      "vertex_count": 6072,
+      "face_count": 3036
+    },
+    {
+      "asset_id": "growth.mushroom.young-tree",
+      "model_path": "/garden/models/growth/growth_mushroom_young_tree.glb",
+      "dimensions": [
+        5.7,
+        4.5,
+        5.7
+      ],
+      "vertex_count": 3856,
+      "face_count": 1928
+    },
+    {
+      "asset_id": "growth.mushroom.sapling",
+      "model_path": "/garden/models/growth/growth_mushroom_sapling.glb",
+      "dimensions": [
+        5.1,
+        3.3,
+        5.1
+      ],
+      "vertex_count": 2088,
+      "face_count": 1044
+    },
+    {
+      "asset_id": "growth.mushroom.seedling",
+      "model_path": "/garden/models/growth/growth_mushroom_seedling.glb",
+      "dimensions": [
+        4.5,
+        2.7,
+        4.5
+      ],
+      "vertex_count": 1152,
+      "face_count": 576
+    },
+    {
+      "asset_id": "growth.mushroom.sprout",
+      "model_path": "/garden/models/growth/growth_mushroom_sprout.glb",
+      "dimensions": [
+        3.9,
+        4.2,
+        3.3
+      ],
+      "vertex_count": 1800,
+      "face_count": 900
+    },
+    {
+      "asset_id": "growth.mushroom.germinating-seed",
+      "model_path": "/garden/models/growth/growth_mushroom_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.mushroom.seed",
+      "model_path": "/garden/models/growth/growth_mushroom_seed.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1176,
+      "face_count": 588
+    },
+    {
+      "asset_id": "growth.palm.elder",
+      "model_path": "/garden/models/growth/growth_palm_elder.glb",
+      "dimensions": [
+        7.5,
+        9.3,
+        7.5
+      ],
+      "vertex_count": 10024,
+      "face_count": 5012
+    },
+    {
+      "asset_id": "growth.palm.mature",
+      "model_path": "/garden/models/growth/growth_palm_mature.glb",
+      "dimensions": [
+        6.3,
+        7.2,
+        6.3
+      ],
+      "vertex_count": 6016,
+      "face_count": 3008
+    },
+    {
+      "asset_id": "growth.palm.young-tree",
+      "model_path": "/garden/models/growth/growth_palm_young_tree.glb",
+      "dimensions": [
+        5.7,
+        5.7,
+        5.7
+      ],
+      "vertex_count": 4000,
+      "face_count": 2000
+    },
+    {
+      "asset_id": "growth.palm.sapling",
+      "model_path": "/garden/models/growth/growth_palm_sapling.glb",
+      "dimensions": [
+        5.1,
+        4.2,
+        5.1
+      ],
+      "vertex_count": 2048,
+      "face_count": 1024
+    },
+    {
+      "asset_id": "growth.palm.seedling",
+      "model_path": "/garden/models/growth/growth_palm_seedling.glb",
+      "dimensions": [
+        4.2,
+        3.3,
+        4.5
+      ],
+      "vertex_count": 1288,
+      "face_count": 644
+    },
+    {
+      "asset_id": "growth.palm.sprout",
+      "model_path": "/garden/models/growth/growth_palm_sprout.glb",
+      "dimensions": [
+        4.5,
+        3.9,
+        3.9
+      ],
+      "vertex_count": 1048,
+      "face_count": 524
+    },
+    {
+      "asset_id": "growth.palm.germinating-seed",
+      "model_path": "/garden/models/growth/growth_palm_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.palm.seed",
+      "model_path": "/garden/models/growth/growth_palm_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.elder",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_elder.glb",
+      "dimensions": [
+        6.9,
+        12.0,
+        7.5
+      ],
+      "vertex_count": 8136,
+      "face_count": 4068
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.adult",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_adult.glb",
+      "dimensions": [
+        6.3,
+        7.8,
+        6.9
+      ],
+      "vertex_count": 4392,
+      "face_count": 2196
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.young-adult",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_young_adult.glb",
+      "dimensions": [
+        3.9,
+        5.1,
+        5.7
+      ],
+      "vertex_count": 3056,
+      "face_count": 1528
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.juvenile",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_juvenile.glb",
+      "dimensions": [
+        3.3,
+        4.2,
+        5.1
+      ],
+      "vertex_count": 2320,
+      "face_count": 1160
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.youngling",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_youngling.glb",
+      "dimensions": [
+        2.7,
+        3.6,
+        3.9
+      ],
+      "vertex_count": 1760,
+      "face_count": 880
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.baby",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_baby.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        3.3
+      ],
+      "vertex_count": 1288,
+      "face_count": 644
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.hatchling",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_hatchling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        3.6
+      ],
+      "vertex_count": 1712,
+      "face_count": 856
+    },
+    {
+      "asset_id": "growth.shadow-unicorn.egg",
+      "model_path": "/garden/models/growth/growth_shadow_unicorn_egg.glb",
+      "dimensions": [
+        3.9,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 1840,
+      "face_count": 920
+    },
+    {
+      "asset_id": "growth.celestial-dragon.elder",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_elder.glb",
+      "dimensions": [
+        8.1,
+        11.1,
+        8.7
+      ],
+      "vertex_count": 10664,
+      "face_count": 5332
+    },
+    {
+      "asset_id": "growth.celestial-dragon.adult",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_adult.glb",
+      "dimensions": [
+        6.9,
+        7.2,
+        7.5
+      ],
+      "vertex_count": 6672,
+      "face_count": 3336
+    },
+    {
+      "asset_id": "growth.celestial-dragon.young-adult",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_young_adult.glb",
+      "dimensions": [
+        6.3,
+        4.5,
+        6.3
+      ],
+      "vertex_count": 5104,
+      "face_count": 2552
+    },
+    {
+      "asset_id": "growth.celestial-dragon.juvenile",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_juvenile.glb",
+      "dimensions": [
+        5.1,
+        3.9,
+        5.7
+      ],
+      "vertex_count": 3784,
+      "face_count": 1892
+    },
+    {
+      "asset_id": "growth.celestial-dragon.youngling",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_youngling.glb",
+      "dimensions": [
+        3.9,
+        3.3,
+        4.5
+      ],
+      "vertex_count": 2864,
+      "face_count": 1432
+    },
+    {
+      "asset_id": "growth.celestial-dragon.baby",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_baby.glb",
+      "dimensions": [
+        3.3,
+        2.7,
+        3.3
+      ],
+      "vertex_count": 1808,
+      "face_count": 904
+    },
+    {
+      "asset_id": "growth.celestial-dragon.hatchling",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_hatchling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        3.6
+      ],
+      "vertex_count": 2112,
+      "face_count": 1056
+    },
+    {
+      "asset_id": "growth.celestial-dragon.egg",
+      "model_path": "/garden/models/growth/growth_celestial_dragon_egg.glb",
+      "dimensions": [
+        3.9,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 1840,
+      "face_count": 920
+    },
+    {
+      "asset_id": "growth.unicorn.elder",
+      "model_path": "/garden/models/growth/growth_unicorn_elder.glb",
+      "dimensions": [
+        5.1,
+        10.8,
+        8.7
+      ],
+      "vertex_count": 11160,
+      "face_count": 5580
+    },
+    {
+      "asset_id": "growth.unicorn.adult",
+      "model_path": "/garden/models/growth/growth_unicorn_adult.glb",
+      "dimensions": [
+        4.5,
+        8.4,
+        7.5
+      ],
+      "vertex_count": 6672,
+      "face_count": 3336
+    },
+    {
+      "asset_id": "growth.unicorn.young-adult",
+      "model_path": "/garden/models/growth/growth_unicorn_young_adult.glb",
+      "dimensions": [
+        3.9,
+        7.2,
+        6.3
+      ],
+      "vertex_count": 4888,
+      "face_count": 2444
+    },
+    {
+      "asset_id": "growth.unicorn.juvenile",
+      "model_path": "/garden/models/growth/growth_unicorn_juvenile.glb",
+      "dimensions": [
+        3.3,
+        6.0,
+        5.7
+      ],
+      "vertex_count": 3576,
+      "face_count": 1788
+    },
+    {
+      "asset_id": "growth.unicorn.youngling",
+      "model_path": "/garden/models/growth/growth_unicorn_youngling.glb",
+      "dimensions": [
+        2.7,
+        5.1,
+        4.5
+      ],
+      "vertex_count": 2416,
+      "face_count": 1208
+    },
+    {
+      "asset_id": "growth.unicorn.baby",
+      "model_path": "/garden/models/growth/growth_unicorn_baby.glb",
+      "dimensions": [
+        2.1,
+        4.2,
+        3.3
+      ],
+      "vertex_count": 1624,
+      "face_count": 812
+    },
+    {
+      "asset_id": "growth.unicorn.hatchling",
+      "model_path": "/garden/models/growth/growth_unicorn_hatchling.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        3.3
+      ],
+      "vertex_count": 1456,
+      "face_count": 728
+    },
+    {
+      "asset_id": "growth.unicorn.egg",
+      "model_path": "/garden/models/growth/growth_unicorn_egg.glb",
+      "dimensions": [
+        2.1,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1384,
+      "face_count": 692
+    },
+    {
+      "asset_id": "growth.dragon.elder",
+      "model_path": "/garden/models/growth/growth_dragon_elder.glb",
+      "dimensions": [
+        9.3,
+        8.4,
+        9.9
+      ],
+      "vertex_count": 14552,
+      "face_count": 7276
+    },
+    {
+      "asset_id": "growth.dragon.adult",
+      "model_path": "/garden/models/growth/growth_dragon_adult.glb",
+      "dimensions": [
+        8.1,
+        7.5,
+        8.7
+      ],
+      "vertex_count": 9936,
+      "face_count": 4968
+    },
+    {
+      "asset_id": "growth.dragon.young-adult",
+      "model_path": "/garden/models/growth/growth_dragon_young_adult.glb",
+      "dimensions": [
+        6.9,
+        6.3,
+        7.5
+      ],
+      "vertex_count": 7288,
+      "face_count": 3644
+    },
+    {
+      "asset_id": "growth.dragon.juvenile",
+      "model_path": "/garden/models/growth/growth_dragon_juvenile.glb",
+      "dimensions": [
+        5.7,
+        5.1,
+        6.3
+      ],
+      "vertex_count": 5432,
+      "face_count": 2716
+    },
+    {
+      "asset_id": "growth.dragon.youngling",
+      "model_path": "/garden/models/growth/growth_dragon_youngling.glb",
+      "dimensions": [
+        4.5,
+        4.5,
+        5.1
+      ],
+      "vertex_count": 3720,
+      "face_count": 1860
+    },
+    {
+      "asset_id": "growth.dragon.baby",
+      "model_path": "/garden/models/growth/growth_dragon_baby.glb",
+      "dimensions": [
+        3.9,
+        3.6,
+        3.9
+      ],
+      "vertex_count": 2200,
+      "face_count": 1100
+    },
+    {
+      "asset_id": "growth.dragon.hatchling",
+      "model_path": "/garden/models/growth/growth_dragon_hatchling.glb",
+      "dimensions": [
+        3.3,
+        3.6,
+        3.3
+      ],
+      "vertex_count": 1856,
+      "face_count": 928
+    },
+    {
+      "asset_id": "growth.dragon.egg",
+      "model_path": "/garden/models/growth/growth_dragon_egg.glb",
+      "dimensions": [
+        3.3,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1472,
+      "face_count": 736
+    },
+    {
+      "asset_id": "growth.panda.elder",
+      "model_path": "/garden/models/growth/growth_panda_elder.glb",
+      "dimensions": [
+        5.1,
+        6.9,
+        7.5
+      ],
+      "vertex_count": 10312,
+      "face_count": 5156
+    },
+    {
+      "asset_id": "growth.panda.adult",
+      "model_path": "/garden/models/growth/growth_panda_adult.glb",
+      "dimensions": [
+        4.5,
+        5.4,
+        6.3
+      ],
+      "vertex_count": 5296,
+      "face_count": 2648
+    },
+    {
+      "asset_id": "growth.panda.young-adult",
+      "model_path": "/garden/models/growth/growth_panda_young_adult.glb",
+      "dimensions": [
+        3.9,
+        4.5,
+        5.7
+      ],
+      "vertex_count": 4184,
+      "face_count": 2092
+    },
+    {
+      "asset_id": "growth.panda.juvenile",
+      "model_path": "/garden/models/growth/growth_panda_juvenile.glb",
+      "dimensions": [
+        3.3,
+        3.9,
+        4.5
+      ],
+      "vertex_count": 2912,
+      "face_count": 1456
+    },
+    {
+      "asset_id": "growth.panda.youngling",
+      "model_path": "/garden/models/growth/growth_panda_youngling.glb",
+      "dimensions": [
+        2.7,
+        3.3,
+        3.9
+      ],
+      "vertex_count": 1976,
+      "face_count": 988
+    },
+    {
+      "asset_id": "growth.panda.baby",
+      "model_path": "/garden/models/growth/growth_panda_baby.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        2.7
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.panda.hatchling",
+      "model_path": "/garden/models/growth/growth_panda_hatchling.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        3.3
+      ],
+      "vertex_count": 1456,
+      "face_count": 728
+    },
+    {
+      "asset_id": "growth.panda.egg",
+      "model_path": "/garden/models/growth/growth_panda_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.wolf.elder",
+      "model_path": "/garden/models/growth/growth_wolf_elder.glb",
+      "dimensions": [
+        3.9,
+        9.0,
+        9.3
+      ],
+      "vertex_count": 10664,
+      "face_count": 5332
+    },
+    {
+      "asset_id": "growth.wolf.adult",
+      "model_path": "/garden/models/growth/growth_wolf_adult.glb",
+      "dimensions": [
+        3.9,
+        7.2,
+        8.1
+      ],
+      "vertex_count": 6736,
+      "face_count": 3368
+    },
+    {
+      "asset_id": "growth.wolf.young-adult",
+      "model_path": "/garden/models/growth/growth_wolf_young_adult.glb",
+      "dimensions": [
+        3.3,
+        6.0,
+        6.9
+      ],
+      "vertex_count": 5032,
+      "face_count": 2516
+    },
+    {
+      "asset_id": "growth.wolf.juvenile",
+      "model_path": "/garden/models/growth/growth_wolf_juvenile.glb",
+      "dimensions": [
+        2.7,
+        5.1,
+        5.7
+      ],
+      "vertex_count": 3728,
+      "face_count": 1864
+    },
+    {
+      "asset_id": "growth.wolf.youngling",
+      "model_path": "/garden/models/growth/growth_wolf_youngling.glb",
+      "dimensions": [
+        2.4,
+        4.2,
+        4.5
+      ],
+      "vertex_count": 2752,
+      "face_count": 1376
+    },
+    {
+      "asset_id": "growth.wolf.baby",
+      "model_path": "/garden/models/growth/growth_wolf_baby.glb",
+      "dimensions": [
+        1.5,
+        3.6,
+        3.9
+      ],
+      "vertex_count": 1512,
+      "face_count": 756
+    },
+    {
+      "asset_id": "growth.wolf.hatchling",
+      "model_path": "/garden/models/growth/growth_wolf_hatchling.glb",
+      "dimensions": [
+        2.4,
+        2.7,
+        4.2
+      ],
+      "vertex_count": 1632,
+      "face_count": 816
+    },
+    {
+      "asset_id": "growth.wolf.egg",
+      "model_path": "/garden/models/growth/growth_wolf_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.owl.elder",
+      "model_path": "/garden/models/growth/growth_owl_elder.glb",
+      "dimensions": [
+        6.9,
+        7.2,
+        3.3
+      ],
+      "vertex_count": 6776,
+      "face_count": 3388
+    },
+    {
+      "asset_id": "growth.owl.adult",
+      "model_path": "/garden/models/growth/growth_owl_adult.glb",
+      "dimensions": [
+        5.7,
+        6.3,
+        3.3
+      ],
+      "vertex_count": 4744,
+      "face_count": 2372
+    },
+    {
+      "asset_id": "growth.owl.young-adult",
+      "model_path": "/garden/models/growth/growth_owl_young_adult.glb",
+      "dimensions": [
+        5.1,
+        5.4,
+        3.0
+      ],
+      "vertex_count": 3224,
+      "face_count": 1612
+    },
+    {
+      "asset_id": "growth.owl.juvenile",
+      "model_path": "/garden/models/growth/growth_owl_juvenile.glb",
+      "dimensions": [
+        3.9,
+        4.5,
+        2.1
+      ],
+      "vertex_count": 2272,
+      "face_count": 1136
+    },
+    {
+      "asset_id": "growth.owl.youngling",
+      "model_path": "/garden/models/growth/growth_owl_youngling.glb",
+      "dimensions": [
+        3.3,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1760,
+      "face_count": 880
+    },
+    {
+      "asset_id": "growth.owl.baby",
+      "model_path": "/garden/models/growth/growth_owl_baby.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 984,
+      "face_count": 492
+    },
+    {
+      "asset_id": "growth.owl.hatchling",
+      "model_path": "/garden/models/growth/growth_owl_hatchling.glb",
+      "dimensions": [
+        2.7,
+        3.0,
+        2.7
+      ],
+      "vertex_count": 1408,
+      "face_count": 704
+    },
+    {
+      "asset_id": "growth.owl.egg",
+      "model_path": "/garden/models/growth/growth_owl_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.fox.elder",
+      "model_path": "/garden/models/growth/growth_fox_elder.glb",
+      "dimensions": [
+        3.9,
+        9.0,
+        9.3
+      ],
+      "vertex_count": 11080,
+      "face_count": 5540
+    },
+    {
+      "asset_id": "growth.fox.adult",
+      "model_path": "/garden/models/growth/growth_fox_adult.glb",
+      "dimensions": [
+        3.9,
+        7.2,
+        8.1
+      ],
+      "vertex_count": 7000,
+      "face_count": 3500
+    },
+    {
+      "asset_id": "growth.fox.young-adult",
+      "model_path": "/garden/models/growth/growth_fox_young_adult.glb",
+      "dimensions": [
+        3.3,
+        6.0,
+        6.9
+      ],
+      "vertex_count": 5296,
+      "face_count": 2648
+    },
+    {
+      "asset_id": "growth.fox.juvenile",
+      "model_path": "/garden/models/growth/growth_fox_juvenile.glb",
+      "dimensions": [
+        2.7,
+        5.1,
+        5.7
+      ],
+      "vertex_count": 3768,
+      "face_count": 1884
+    },
+    {
+      "asset_id": "growth.fox.youngling",
+      "model_path": "/garden/models/growth/growth_fox_youngling.glb",
+      "dimensions": [
+        2.4,
+        4.2,
+        4.5
+      ],
+      "vertex_count": 2792,
+      "face_count": 1396
+    },
+    {
+      "asset_id": "growth.fox.baby",
+      "model_path": "/garden/models/growth/growth_fox_baby.glb",
+      "dimensions": [
+        1.5,
+        3.6,
+        3.9
+      ],
+      "vertex_count": 1608,
+      "face_count": 804
+    },
+    {
+      "asset_id": "growth.fox.hatchling",
+      "model_path": "/garden/models/growth/growth_fox_hatchling.glb",
+      "dimensions": [
+        2.4,
+        2.7,
+        4.2
+      ],
+      "vertex_count": 1632,
+      "face_count": 816
+    },
+    {
+      "asset_id": "growth.fox.egg",
+      "model_path": "/garden/models/growth/growth_fox_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.hamster.elder",
+      "model_path": "/garden/models/growth/growth_hamster_elder.glb",
+      "dimensions": [
+        3.9,
+        6.9,
+        6.9
+      ],
+      "vertex_count": 8232,
+      "face_count": 4116
+    },
+    {
+      "asset_id": "growth.hamster.adult",
+      "model_path": "/garden/models/growth/growth_hamster_adult.glb",
+      "dimensions": [
+        3.9,
+        5.4,
+        6.3
+      ],
+      "vertex_count": 5512,
+      "face_count": 2756
+    },
+    {
+      "asset_id": "growth.hamster.young-adult",
+      "model_path": "/garden/models/growth/growth_hamster_young_adult.glb",
+      "dimensions": [
+        3.3,
+        4.5,
+        5.1
+      ],
+      "vertex_count": 3856,
+      "face_count": 1928
+    },
+    {
+      "asset_id": "growth.hamster.juvenile",
+      "model_path": "/garden/models/growth/growth_hamster_juvenile.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        4.5
+      ],
+      "vertex_count": 2768,
+      "face_count": 1384
+    },
+    {
+      "asset_id": "growth.hamster.youngling",
+      "model_path": "/garden/models/growth/growth_hamster_youngling.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        3.3
+      ],
+      "vertex_count": 1912,
+      "face_count": 956
+    },
+    {
+      "asset_id": "growth.hamster.baby",
+      "model_path": "/garden/models/growth/growth_hamster_baby.glb",
+      "dimensions": [
+        1.5,
+        2.7,
+        2.7
+      ],
+      "vertex_count": 1312,
+      "face_count": 656
+    },
+    {
+      "asset_id": "growth.hamster.hatchling",
+      "model_path": "/garden/models/growth/growth_hamster_hatchling.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        3.6
+      ],
+      "vertex_count": 1504,
+      "face_count": 752
+    },
+    {
+      "asset_id": "growth.hamster.egg",
+      "model_path": "/garden/models/growth/growth_hamster_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.rabbit.elder",
+      "model_path": "/garden/models/growth/growth_rabbit_elder.glb",
+      "dimensions": [
+        3.9,
+        9.9,
+        7.5
+      ],
+      "vertex_count": 9432,
+      "face_count": 4716
+    },
+    {
+      "asset_id": "growth.rabbit.adult",
+      "model_path": "/garden/models/growth/growth_rabbit_adult.glb",
+      "dimensions": [
+        3.9,
+        7.8,
+        6.9
+      ],
+      "vertex_count": 6424,
+      "face_count": 3212
+    },
+    {
+      "asset_id": "growth.rabbit.young-adult",
+      "model_path": "/garden/models/growth/growth_rabbit_young_adult.glb",
+      "dimensions": [
+        3.3,
+        6.9,
+        5.7
+      ],
+      "vertex_count": 4648,
+      "face_count": 2324
+    },
+    {
+      "asset_id": "growth.rabbit.juvenile",
+      "model_path": "/garden/models/growth/growth_rabbit_juvenile.glb",
+      "dimensions": [
+        2.7,
+        5.7,
+        5.1
+      ],
+      "vertex_count": 3344,
+      "face_count": 1672
+    },
+    {
+      "asset_id": "growth.rabbit.youngling",
+      "model_path": "/garden/models/growth/growth_rabbit_youngling.glb",
+      "dimensions": [
+        2.1,
+        4.8,
+        3.9
+      ],
+      "vertex_count": 2424,
+      "face_count": 1212
+    },
+    {
+      "asset_id": "growth.rabbit.baby",
+      "model_path": "/garden/models/growth/growth_rabbit_baby.glb",
+      "dimensions": [
+        1.5,
+        3.9,
+        3.3
+      ],
+      "vertex_count": 1472,
+      "face_count": 736
+    },
+    {
+      "asset_id": "growth.rabbit.hatchling",
+      "model_path": "/garden/models/growth/growth_rabbit_hatchling.glb",
+      "dimensions": [
+        2.1,
+        3.9,
+        3.3
+      ],
+      "vertex_count": 1584,
+      "face_count": 792
+    },
+    {
+      "asset_id": "growth.rabbit.egg",
+      "model_path": "/garden/models/growth/growth_rabbit_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.cat.elder",
+      "model_path": "/garden/models/growth/growth_cat_elder.glb",
+      "dimensions": [
+        3.9,
+        8.7,
+        8.7
+      ],
+      "vertex_count": 10400,
+      "face_count": 5200
+    },
+    {
+      "asset_id": "growth.cat.adult",
+      "model_path": "/garden/models/growth/growth_cat_adult.glb",
+      "dimensions": [
+        3.9,
+        6.9,
+        7.5
+      ],
+      "vertex_count": 7280,
+      "face_count": 3640
+    },
+    {
+      "asset_id": "growth.cat.juvenile",
+      "model_path": "/garden/models/growth/growth_cat_juvenile.glb",
+      "dimensions": [
+        3.3,
+        5.7,
+        6.3
+      ],
+      "vertex_count": 5256,
+      "face_count": 2628
+    },
+    {
+      "asset_id": "growth.cat.young",
+      "model_path": "/garden/models/growth/growth_cat_young.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        5.1
+      ],
+      "vertex_count": 3712,
+      "face_count": 1856
+    },
+    {
+      "asset_id": "growth.cat.kitten",
+      "model_path": "/garden/models/growth/growth_cat_kitten.glb",
+      "dimensions": [
+        2.1,
+        4.2,
+        3.9
+      ],
+      "vertex_count": 2624,
+      "face_count": 1312
+    },
+    {
+      "asset_id": "growth.cat.baby",
+      "model_path": "/garden/models/growth/growth_cat_baby.glb",
+      "dimensions": [
+        1.5,
+        3.3,
+        3.3
+      ],
+      "vertex_count": 1592,
+      "face_count": 796
+    },
+    {
+      "asset_id": "growth.cat.hatchling",
+      "model_path": "/garden/models/growth/growth_cat_hatchling.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        3.6
+      ],
+      "vertex_count": 1504,
+      "face_count": 752
+    },
+    {
+      "asset_id": "growth.cat.egg",
+      "model_path": "/garden/models/growth/growth_cat_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.dog.elder",
+      "model_path": "/garden/models/growth/growth_dog_elder.glb",
+      "dimensions": [
+        3.9,
+        6.9,
+        8.7
+      ],
+      "vertex_count": 9456,
+      "face_count": 4728
+    },
+    {
+      "asset_id": "growth.dog.adult",
+      "model_path": "/garden/models/growth/growth_dog_adult.glb",
+      "dimensions": [
+        3.9,
+        5.4,
+        7.5
+      ],
+      "vertex_count": 5992,
+      "face_count": 2996
+    },
+    {
+      "asset_id": "growth.dog.young-adult",
+      "model_path": "/garden/models/growth/growth_dog_young_adult.glb",
+      "dimensions": [
+        3.3,
+        4.8,
+        6.3
+      ],
+      "vertex_count": 4432,
+      "face_count": 2216
+    },
+    {
+      "asset_id": "growth.dog.juvenile",
+      "model_path": "/garden/models/growth/growth_dog_juvenile.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        5.7
+      ],
+      "vertex_count": 3144,
+      "face_count": 1572
+    },
+    {
+      "asset_id": "growth.dog.youngling",
+      "model_path": "/garden/models/growth/growth_dog_youngling.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        4.5
+      ],
+      "vertex_count": 2344,
+      "face_count": 1172
+    },
+    {
+      "asset_id": "growth.dog.baby",
+      "model_path": "/garden/models/growth/growth_dog_baby.glb",
+      "dimensions": [
+        1.5,
+        2.7,
+        3.3
+      ],
+      "vertex_count": 1392,
+      "face_count": 696
+    },
+    {
+      "asset_id": "growth.dog.hatchling",
+      "model_path": "/garden/models/growth/growth_dog_hatchling.glb",
+      "dimensions": [
+        2.1,
+        2.7,
+        3.6
+      ],
+      "vertex_count": 1504,
+      "face_count": 752
+    },
+    {
+      "asset_id": "growth.dog.egg",
+      "model_path": "/garden/models/growth/growth_dog_egg.glb",
+      "dimensions": [
+        2.1,
+        3.3,
+        2.1
+      ],
+      "vertex_count": 1344,
+      "face_count": 672
+    },
+    {
+      "asset_id": "growth.void.elder",
+      "model_path": "/garden/models/growth/growth_void_elder.glb",
+      "dimensions": [
+        8.7,
+        12.3,
+        7.5
+      ],
+      "vertex_count": 13400,
+      "face_count": 6700
+    },
+    {
+      "asset_id": "growth.void.mature",
+      "model_path": "/garden/models/growth/growth_void_mature.glb",
+      "dimensions": [
+        6.9,
+        9.3,
+        6.9
+      ],
+      "vertex_count": 8024,
+      "face_count": 4012
+    },
+    {
+      "asset_id": "growth.void.young-tree",
+      "model_path": "/garden/models/growth/growth_void_young_tree.glb",
+      "dimensions": [
+        6.3,
+        7.8,
+        6.3
+      ],
+      "vertex_count": 5592,
+      "face_count": 2796
+    },
+    {
+      "asset_id": "growth.void.sapling",
+      "model_path": "/garden/models/growth/growth_void_sapling.glb",
+      "dimensions": [
+        5.7,
+        5.1,
+        5.7
+      ],
+      "vertex_count": 3232,
+      "face_count": 1616
+    },
+    {
+      "asset_id": "growth.void.seedling",
+      "model_path": "/garden/models/growth/growth_void_seedling.glb",
+      "dimensions": [
+        5.1,
+        4.2,
+        5.1
+      ],
+      "vertex_count": 2472,
+      "face_count": 1236
+    },
+    {
+      "asset_id": "growth.void.sprout",
+      "model_path": "/garden/models/growth/growth_void_sprout.glb",
+      "dimensions": [
+        3.9,
+        2.7,
+        3.9
+      ],
+      "vertex_count": 1208,
+      "face_count": 604
+    },
+    {
+      "asset_id": "growth.void.germinating-seed",
+      "model_path": "/garden/models/growth/growth_void_germinating_seed.glb",
+      "dimensions": [
+        4.2,
+        4.8,
+        3.9
+      ],
+      "vertex_count": 1784,
+      "face_count": 892
+    },
+    {
+      "asset_id": "growth.void.seed",
+      "model_path": "/garden/models/growth/growth_void_seed.glb",
+      "dimensions": [
+        3.3,
+        3.0,
+        3.3
+      ],
+      "vertex_count": 1192,
+      "face_count": 596
+    },
+    {
+      "asset_id": "growth.celestial.elder",
+      "model_path": "/garden/models/growth/growth_celestial_elder.glb",
+      "dimensions": [
+        8.1,
+        17.1,
+        8.1
+      ],
+      "vertex_count": 17600,
+      "face_count": 8800
+    },
+    {
+      "asset_id": "growth.celestial.mature",
+      "model_path": "/garden/models/growth/growth_celestial_mature.glb",
+      "dimensions": [
+        6.9,
+        12.0,
+        6.9
+      ],
+      "vertex_count": 12400,
+      "face_count": 6200
+    },
+    {
+      "asset_id": "growth.celestial.young-tree",
+      "model_path": "/garden/models/growth/growth_celestial_young_tree.glb",
+      "dimensions": [
+        6.3,
+        10.2,
+        6.3
+      ],
+      "vertex_count": 8368,
+      "face_count": 4184
+    },
+    {
+      "asset_id": "growth.celestial.sapling",
+      "model_path": "/garden/models/growth/growth_celestial_sapling.glb",
+      "dimensions": [
+        5.7,
+        6.9,
+        5.7
+      ],
+      "vertex_count": 4344,
+      "face_count": 2172
+    },
+    {
+      "asset_id": "growth.celestial.seedling",
+      "model_path": "/garden/models/growth/growth_celestial_seedling.glb",
+      "dimensions": [
+        5.1,
+        5.4,
+        5.1
+      ],
+      "vertex_count": 2176,
+      "face_count": 1088
+    },
+    {
+      "asset_id": "growth.celestial.sprout",
+      "model_path": "/garden/models/growth/growth_celestial_sprout.glb",
+      "dimensions": [
+        3.9,
+        5.1,
+        2.1
+      ],
+      "vertex_count": 1608,
+      "face_count": 804
+    },
+    {
+      "asset_id": "growth.celestial.germinating-seed",
+      "model_path": "/garden/models/growth/growth_celestial_germinating_seed.glb",
+      "dimensions": [
+        4.2,
+        4.8,
+        3.9
+      ],
+      "vertex_count": 1784,
+      "face_count": 892
+    },
+    {
+      "asset_id": "growth.celestial.seed",
+      "model_path": "/garden/models/growth/growth_celestial_seed.glb",
+      "dimensions": [
+        3.3,
+        3.0,
+        3.3
+      ],
+      "vertex_count": 1192,
+      "face_count": 596
+    },
+    {
+      "asset_id": "growth.golden.elder",
+      "model_path": "/garden/models/growth/growth_golden_elder.glb",
+      "dimensions": [
+        8.1,
+        12.9,
+        8.1
+      ],
+      "vertex_count": 14928,
+      "face_count": 7464
+    },
+    {
+      "asset_id": "growth.golden.mature",
+      "model_path": "/garden/models/growth/growth_golden_mature.glb",
+      "dimensions": [
+        6.9,
+        10.2,
+        6.9
+      ],
+      "vertex_count": 9544,
+      "face_count": 4772
+    },
+    {
+      "asset_id": "growth.golden.young-tree",
+      "model_path": "/garden/models/growth/growth_golden_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.1,
+        6.3
+      ],
+      "vertex_count": 5784,
+      "face_count": 2892
+    },
+    {
+      "asset_id": "growth.golden.sapling",
+      "model_path": "/garden/models/growth/growth_golden_sapling.glb",
+      "dimensions": [
+        4.8,
+        6.0,
+        4.8
+      ],
+      "vertex_count": 3056,
+      "face_count": 1528
+    },
+    {
+      "asset_id": "growth.golden.seedling",
+      "model_path": "/garden/models/growth/growth_golden_seedling.glb",
+      "dimensions": [
+        3.3,
+        4.2,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.golden.sprout",
+      "model_path": "/garden/models/growth/growth_golden_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.golden.germinating-seed",
+      "model_path": "/garden/models/growth/growth_golden_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.golden.seed",
+      "model_path": "/garden/models/growth/growth_golden_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.world.elder",
+      "model_path": "/garden/models/growth/growth_world_elder.glb",
+      "dimensions": [
+        8.1,
+        13.5,
+        8.1
+      ],
+      "vertex_count": 21432,
+      "face_count": 10716
+    },
+    {
+      "asset_id": "growth.world.mature",
+      "model_path": "/garden/models/growth/growth_world_mature.glb",
+      "dimensions": [
+        6.9,
+        10.8,
+        6.9
+      ],
+      "vertex_count": 11288,
+      "face_count": 5644
+    },
+    {
+      "asset_id": "growth.world.young-tree",
+      "model_path": "/garden/models/growth/growth_world_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.7,
+        6.3
+      ],
+      "vertex_count": 7152,
+      "face_count": 3576
+    },
+    {
+      "asset_id": "growth.world.sapling",
+      "model_path": "/garden/models/growth/growth_world_sapling.glb",
+      "dimensions": [
+        4.8,
+        6.3,
+        4.8
+      ],
+      "vertex_count": 3912,
+      "face_count": 1956
+    },
+    {
+      "asset_id": "growth.world.seedling",
+      "model_path": "/garden/models/growth/growth_world_seedling.glb",
+      "dimensions": [
+        3.3,
+        4.5,
+        1.5
+      ],
+      "vertex_count": 1632,
+      "face_count": 816
+    },
+    {
+      "asset_id": "growth.world.sprout",
+      "model_path": "/garden/models/growth/growth_world_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.world.germinating-seed",
+      "model_path": "/garden/models/growth/growth_world_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.world.seed",
+      "model_path": "/garden/models/growth/growth_world_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.autumn.elder",
+      "model_path": "/garden/models/growth/growth_autumn_elder.glb",
+      "dimensions": [
+        8.1,
+        14.4,
+        8.1
+      ],
+      "vertex_count": 17128,
+      "face_count": 8564
+    },
+    {
+      "asset_id": "growth.autumn.mature",
+      "model_path": "/garden/models/growth/growth_autumn_mature.glb",
+      "dimensions": [
+        6.9,
+        10.8,
+        6.9
+      ],
+      "vertex_count": 10512,
+      "face_count": 5256
+    },
+    {
+      "asset_id": "growth.autumn.young-tree",
+      "model_path": "/garden/models/growth/growth_autumn_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.7,
+        6.3
+      ],
+      "vertex_count": 6400,
+      "face_count": 3200
+    },
+    {
+      "asset_id": "growth.autumn.sapling",
+      "model_path": "/garden/models/growth/growth_autumn_sapling.glb",
+      "dimensions": [
+        4.8,
+        6.3,
+        4.8
+      ],
+      "vertex_count": 3480,
+      "face_count": 1740
+    },
+    {
+      "asset_id": "growth.autumn.seedling",
+      "model_path": "/garden/models/growth/growth_autumn_seedling.glb",
+      "dimensions": [
+        3.3,
+        4.8,
+        3.3
+      ],
+      "vertex_count": 1528,
+      "face_count": 764
+    },
+    {
+      "asset_id": "growth.autumn.sprout",
+      "model_path": "/garden/models/growth/growth_autumn_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.autumn.germinating-seed",
+      "model_path": "/garden/models/growth/growth_autumn_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.autumn.seed",
+      "model_path": "/garden/models/growth/growth_autumn_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.crystal.elder",
+      "model_path": "/garden/models/growth/growth_crystal_elder.glb",
+      "dimensions": [
+        6.3,
+        18.9,
+        6.3
+      ],
+      "vertex_count": 14272,
+      "face_count": 7136
+    },
+    {
+      "asset_id": "growth.crystal.mature",
+      "model_path": "/garden/models/growth/growth_crystal_mature.glb",
+      "dimensions": [
+        5.7,
+        12.9,
+        5.7
+      ],
+      "vertex_count": 7776,
+      "face_count": 3888
+    },
+    {
+      "asset_id": "growth.crystal.young-tree",
+      "model_path": "/garden/models/growth/growth_crystal_young_tree.glb",
+      "dimensions": [
+        5.1,
+        10.8,
+        5.1
+      ],
+      "vertex_count": 5400,
+      "face_count": 2700
+    },
+    {
+      "asset_id": "growth.crystal.sapling",
+      "model_path": "/garden/models/growth/growth_crystal_sapling.glb",
+      "dimensions": [
+        4.2,
+        7.8,
+        4.5
+      ],
+      "vertex_count": 2728,
+      "face_count": 1364
+    },
+    {
+      "asset_id": "growth.crystal.seedling",
+      "model_path": "/garden/models/growth/growth_crystal_seedling.glb",
+      "dimensions": [
+        3.9,
+        6.0,
+        3.3
+      ],
+      "vertex_count": 1536,
+      "face_count": 768
+    },
+    {
+      "asset_id": "growth.crystal.sprout",
+      "model_path": "/garden/models/growth/growth_crystal_sprout.glb",
+      "dimensions": [
+        1.8,
+        5.1,
+        2.1
+      ],
+      "vertex_count": 1400,
+      "face_count": 700
+    },
+    {
+      "asset_id": "growth.crystal.germinating-seed",
+      "model_path": "/garden/models/growth/growth_crystal_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.crystal.seed",
+      "model_path": "/garden/models/growth/growth_crystal_seed.glb",
+      "dimensions": [
+        2.1,
+        3.9,
+        1.5
+      ],
+      "vertex_count": 984,
+      "face_count": 492
+    },
+    {
+      "asset_id": "growth.willow.elder",
+      "model_path": "/garden/models/growth/growth_willow_elder.glb",
+      "dimensions": [
+        8.1,
+        12.9,
+        8.1
+      ],
+      "vertex_count": 19512,
+      "face_count": 9756
+    },
+    {
+      "asset_id": "growth.willow.mature",
+      "model_path": "/garden/models/growth/growth_willow_mature.glb",
+      "dimensions": [
+        6.9,
+        10.2,
+        6.9
+      ],
+      "vertex_count": 11216,
+      "face_count": 5608
+    },
+    {
+      "asset_id": "growth.willow.young-tree",
+      "model_path": "/garden/models/growth/growth_willow_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.1,
+        6.3
+      ],
+      "vertex_count": 7008,
+      "face_count": 3504
+    },
+    {
+      "asset_id": "growth.willow.sapling",
+      "model_path": "/garden/models/growth/growth_willow_sapling.glb",
+      "dimensions": [
+        5.7,
+        6.0,
+        5.7
+      ],
+      "vertex_count": 4296,
+      "face_count": 2148
+    },
+    {
+      "asset_id": "growth.willow.seedling",
+      "model_path": "/garden/models/growth/growth_willow_seedling.glb",
+      "dimensions": [
+        4.8,
+        4.2,
+        5.1
+      ],
+      "vertex_count": 1856,
+      "face_count": 928
+    },
+    {
+      "asset_id": "growth.willow.sprout",
+      "model_path": "/garden/models/growth/growth_willow_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.6,
+        2.7
+      ],
+      "vertex_count": 1352,
+      "face_count": 676
+    },
+    {
+      "asset_id": "growth.willow.germinating-seed",
+      "model_path": "/garden/models/growth/growth_willow_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.willow.seed",
+      "model_path": "/garden/models/growth/growth_willow_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.bamboo.elder",
+      "model_path": "/garden/models/growth/growth_bamboo_elder.glb",
+      "dimensions": [
+        6.9,
+        10.8,
+        5.7
+      ],
+      "vertex_count": 12600,
+      "face_count": 6300
+    },
+    {
+      "asset_id": "growth.bamboo.mature",
+      "model_path": "/garden/models/growth/growth_bamboo_mature.glb",
+      "dimensions": [
+        5.7,
+        8.7,
+        5.7
+      ],
+      "vertex_count": 5816,
+      "face_count": 2908
+    },
+    {
+      "asset_id": "growth.bamboo.young-tree",
+      "model_path": "/garden/models/growth/growth_bamboo_young_tree.glb",
+      "dimensions": [
+        5.1,
+        6.9,
+        5.1
+      ],
+      "vertex_count": 4080,
+      "face_count": 2040
+    },
+    {
+      "asset_id": "growth.bamboo.sapling",
+      "model_path": "/garden/models/growth/growth_bamboo_sapling.glb",
+      "dimensions": [
+        3.3,
+        5.1,
+        2.1
+      ],
+      "vertex_count": 2216,
+      "face_count": 1108
+    },
+    {
+      "asset_id": "growth.bamboo.seedling",
+      "model_path": "/garden/models/growth/growth_bamboo_seedling.glb",
+      "dimensions": [
+        2.7,
+        3.6,
+        0.9
+      ],
+      "vertex_count": 1072,
+      "face_count": 536
+    },
+    {
+      "asset_id": "growth.bamboo.sprout",
+      "model_path": "/garden/models/growth/growth_bamboo_sprout.glb",
+      "dimensions": [
+        2.1,
+        3.6,
+        0.9
+      ],
+      "vertex_count": 744,
+      "face_count": 372
+    },
+    {
+      "asset_id": "growth.bamboo.germinating-seed",
+      "model_path": "/garden/models/growth/growth_bamboo_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.bamboo.seed",
+      "model_path": "/garden/models/growth/growth_bamboo_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.cherry.elder",
+      "model_path": "/garden/models/growth/growth_cherry_elder.glb",
+      "dimensions": [
+        8.1,
+        14.7,
+        8.1
+      ],
+      "vertex_count": 15640,
+      "face_count": 7820
+    },
+    {
+      "asset_id": "growth.cherry.mature",
+      "model_path": "/garden/models/growth/growth_cherry_mature.glb",
+      "dimensions": [
+        6.9,
+        10.8,
+        6.9
+      ],
+      "vertex_count": 9984,
+      "face_count": 4992
+    },
+    {
+      "asset_id": "growth.cherry.young-tree",
+      "model_path": "/garden/models/growth/growth_cherry_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.7,
+        6.3
+      ],
+      "vertex_count": 6136,
+      "face_count": 3068
+    },
+    {
+      "asset_id": "growth.cherry.sapling",
+      "model_path": "/garden/models/growth/growth_cherry_sapling.glb",
+      "dimensions": [
+        5.1,
+        6.6,
+        4.8
+      ],
+      "vertex_count": 3304,
+      "face_count": 1652
+    },
+    {
+      "asset_id": "growth.cherry.seedling",
+      "model_path": "/garden/models/growth/growth_cherry_seedling.glb",
+      "dimensions": [
+        3.9,
+        4.8,
+        3.9
+      ],
+      "vertex_count": 1648,
+      "face_count": 824
+    },
+    {
+      "asset_id": "growth.cherry.sprout",
+      "model_path": "/garden/models/growth/growth_cherry_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.cherry.germinating-seed",
+      "model_path": "/garden/models/growth/growth_cherry_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.cherry.seed",
+      "model_path": "/garden/models/growth/growth_cherry_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.maple.elder",
+      "model_path": "/garden/models/growth/growth_maple_elder.glb",
+      "dimensions": [
+        8.1,
+        14.4,
+        8.1
+      ],
+      "vertex_count": 16824,
+      "face_count": 8412
+    },
+    {
+      "asset_id": "growth.maple.mature",
+      "model_path": "/garden/models/growth/growth_maple_mature.glb",
+      "dimensions": [
+        6.9,
+        10.8,
+        6.9
+      ],
+      "vertex_count": 10200,
+      "face_count": 5100
+    },
+    {
+      "asset_id": "growth.maple.young-tree",
+      "model_path": "/garden/models/growth/growth_maple_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.7,
+        6.3
+      ],
+      "vertex_count": 6408,
+      "face_count": 3204
+    },
+    {
+      "asset_id": "growth.maple.sapling",
+      "model_path": "/garden/models/growth/growth_maple_sapling.glb",
+      "dimensions": [
+        4.8,
+        6.3,
+        4.8
+      ],
+      "vertex_count": 3496,
+      "face_count": 1748
+    },
+    {
+      "asset_id": "growth.maple.seedling",
+      "model_path": "/garden/models/growth/growth_maple_seedling.glb",
+      "dimensions": [
+        3.3,
+        4.8,
+        3.3
+      ],
+      "vertex_count": 1616,
+      "face_count": 808
+    },
+    {
+      "asset_id": "growth.maple.sprout",
+      "model_path": "/garden/models/growth/growth_maple_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.maple.germinating-seed",
+      "model_path": "/garden/models/growth/growth_maple_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.maple.seed",
+      "model_path": "/garden/models/growth/growth_maple_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.pine.elder",
+      "model_path": "/garden/models/growth/growth_pine_elder.glb",
+      "dimensions": [
+        8.1,
+        13.2,
+        8.1
+      ],
+      "vertex_count": 21192,
+      "face_count": 10596
+    },
+    {
+      "asset_id": "growth.pine.mature",
+      "model_path": "/garden/models/growth/growth_pine_mature.glb",
+      "dimensions": [
+        6.9,
+        10.5,
+        6.9
+      ],
+      "vertex_count": 10008,
+      "face_count": 5004
+    },
+    {
+      "asset_id": "growth.pine.young-tree",
+      "model_path": "/garden/models/growth/growth_pine_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.4,
+        6.3
+      ],
+      "vertex_count": 6400,
+      "face_count": 3200
+    },
+    {
+      "asset_id": "growth.pine.sapling",
+      "model_path": "/garden/models/growth/growth_pine_sapling.glb",
+      "dimensions": [
+        4.8,
+        6.0,
+        4.8
+      ],
+      "vertex_count": 3272,
+      "face_count": 1636
+    },
+    {
+      "asset_id": "growth.pine.seedling",
+      "model_path": "/garden/models/growth/growth_pine_seedling.glb",
+      "dimensions": [
+        3.3,
+        4.5,
+        2.1
+      ],
+      "vertex_count": 1448,
+      "face_count": 724
+    },
+    {
+      "asset_id": "growth.pine.sprout",
+      "model_path": "/garden/models/growth/growth_pine_sprout.glb",
+      "dimensions": [
+        3.3,
+        4.5,
+        3.3
+      ],
+      "vertex_count": 1560,
+      "face_count": 780
+    },
+    {
+      "asset_id": "growth.pine.germinating-seed",
+      "model_path": "/garden/models/growth/growth_pine_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.pine.seed",
+      "model_path": "/garden/models/growth/growth_pine_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    },
+    {
+      "asset_id": "growth.oak.elder-oak",
+      "model_path": "/garden/models/growth/growth_oak_elder_oak.glb",
+      "dimensions": [
+        8.1,
+        13.2,
+        8.1
+      ],
+      "vertex_count": 15504,
+      "face_count": 7752
+    },
+    {
+      "asset_id": "growth.oak.mature",
+      "model_path": "/garden/models/growth/growth_oak_mature.glb",
+      "dimensions": [
+        6.9,
+        10.5,
+        6.9
+      ],
+      "vertex_count": 9744,
+      "face_count": 4872
+    },
+    {
+      "asset_id": "growth.oak.young-tree",
+      "model_path": "/garden/models/growth/growth_oak_young_tree.glb",
+      "dimensions": [
+        6.3,
+        8.4,
+        6.3
+      ],
+      "vertex_count": 5856,
+      "face_count": 2928
+    },
+    {
+      "asset_id": "growth.oak.sapling",
+      "model_path": "/garden/models/growth/growth_oak_sapling.glb",
+      "dimensions": [
+        4.8,
+        6.0,
+        4.8
+      ],
+      "vertex_count": 3224,
+      "face_count": 1612
+    },
+    {
+      "asset_id": "growth.oak.seedling",
+      "model_path": "/garden/models/growth/growth_oak_seedling.glb",
+      "dimensions": [
+        3.3,
+        4.5,
+        1.5
+      ],
+      "vertex_count": 1272,
+      "face_count": 636
+    },
+    {
+      "asset_id": "growth.oak.sprout",
+      "model_path": "/garden/models/growth/growth_oak_sprout.glb",
+      "dimensions": [
+        2.7,
+        3.9,
+        2.1
+      ],
+      "vertex_count": 1096,
+      "face_count": 548
+    },
+    {
+      "asset_id": "growth.oak.germinating-seed",
+      "model_path": "/garden/models/growth/growth_oak_germinating_seed.glb",
+      "dimensions": [
+        2.7,
+        4.8,
+        1.5
+      ],
+      "vertex_count": 1368,
+      "face_count": 684
+    },
+    {
+      "asset_id": "growth.oak.seed",
+      "model_path": "/garden/models/growth/growth_oak_seed.glb",
+      "dimensions": [
+        2.1,
+        3.0,
+        1.5
+      ],
+      "vertex_count": 936,
+      "face_count": 468
+    }
+  ],
+  "moment_thresholds": [
+    0,
+    4,
+    10,
+    20,
+    35,
+    55,
+    80,
+    120
+  ]
+}

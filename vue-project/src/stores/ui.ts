@@ -2,6 +2,7 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
 export type ToastTone = 'success' | 'error' | 'info'
+export type TaskView = 'list' | 'board'
 
 export interface Toast {
   id: number
@@ -11,9 +12,11 @@ export interface Toast {
 
 export const useUiStore = defineStore('ui', () => {
   const toasts = ref<Toast[]>([])
+  const taskView = ref<TaskView>('list')
   const taskSheetOpen = ref(false)
   const editingTaskId = ref<number | null>(null)
   const detailTaskId = ref<number | null>(null)
+  const draftDueDate = ref<string | null>(null)
 
   let nextToastId = 1
 
@@ -27,14 +30,24 @@ export const useUiStore = defineStore('ui', () => {
     window.setTimeout(() => dismissToast(id), timeout)
   }
 
-  function openCreate(): void {
+  function setTaskView(value: TaskView): void {
+    taskView.value = value
+  }
+
+  function toggleTaskView(): void {
+    taskView.value = taskView.value === 'list' ? 'board' : 'list'
+  }
+
+  function openCreate(dueDate: string | null = null): void {
     editingTaskId.value = null
     detailTaskId.value = null
+    draftDueDate.value = dueDate
     taskSheetOpen.value = true
   }
 
   function openEdit(todoId: number): void {
     detailTaskId.value = null
+    draftDueDate.value = null
     editingTaskId.value = todoId
     taskSheetOpen.value = true
   }
@@ -42,11 +55,13 @@ export const useUiStore = defineStore('ui', () => {
   function closeTaskSheet(): void {
     taskSheetOpen.value = false
     editingTaskId.value = null
+    draftDueDate.value = null
   }
 
   function openDetail(todoId: number): void {
     taskSheetOpen.value = false
     editingTaskId.value = null
+    draftDueDate.value = null
     detailTaskId.value = todoId
   }
 
@@ -61,9 +76,13 @@ export const useUiStore = defineStore('ui', () => {
 
   return {
     toasts,
+    taskView,
+    setTaskView,
+    toggleTaskView,
     taskSheetOpen,
     editingTaskId,
     detailTaskId,
+    draftDueDate,
     notify,
     dismissToast,
     openCreate,

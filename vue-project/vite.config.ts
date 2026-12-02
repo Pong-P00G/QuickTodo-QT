@@ -31,4 +31,17 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // three ships its core and renderer as separate modules. Keeping them
+        // in separate chunks stops the 3D code from becoming one oversized
+        // blob and lets the core stay cached when the renderer changes.
+        manualChunks(id) {
+          if (!id.includes('node_modules/three/')) return
+          return /[\\/]three[\\/]build[\\/]three\.core\./.test(id) ? 'three-core' : 'three'
+        },
+      },
+    },
+  },
 })

@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.v1.auth import router as auth_router
+from src.api.v1.garden import router as garden_router
 from src.api.v1.insights import router as insights_router
 from src.api.v1.me import router as me_router
 from src.api.v1.notifications import router as notifications_router
@@ -14,10 +15,11 @@ from src.api.v1.tags import router as tags_router
 from src.api.v1.todo import router as todo_router
 from src.api.v1.todos import router as todos_router
 from src.api.v1.user import admin_router, router as user_router
-from src.models import Todo, User  # importing the package registers every model
+import src.models  # noqa: F401 - importing the package registers every model
 from src.core.config import settings
-from src.core.database import Base, engine
+from src.core.database import Base, async_session, engine
 from src.core.firebase import init_firebase
+from src.core.garden import seed_catalog
 
 
 
@@ -26,6 +28,9 @@ async def lifespan(app: FastAPI):
     init_firebase()
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    # Species and shop rows are catalog data, upserted on every boot.
+    async with async_session() as session:
+        await seed_catalog(session)
     yield
     await engine.dispose()
 
@@ -54,6 +59,7 @@ app.include_router(notifications_router)
 app.include_router(insights_router)
 app.include_router(sync_router)
 app.include_router(me_router)
+app.include_router(garden_router)
 
 
 @app.get("/")

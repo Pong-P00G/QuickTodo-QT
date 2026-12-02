@@ -1,0 +1,13 @@
+{
+  "characterModel": "/garden/models/characters/character_aster.glb",
+  "catalog": "/garden/data/garden_catalog.json",
+  "growthManifest": "/garden/data/growth_manifest.json",
+  "modelAssetIndex": "/garden/data/model_asset_index.json",
+  "counts": {
+    "collectibleSpecies": 40,
+    "trees": 20,
+    "pets": 20,
+    "growthModels": 320,
+    "characters": 1
+  }
+}

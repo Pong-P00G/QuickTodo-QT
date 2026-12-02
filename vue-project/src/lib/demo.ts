@@ -1,3 +1,4 @@
+import { handleGardenDemo } from './garden-demo'
 import { ApiError } from './http'
 import { dayKey, startOfDay } from './format'
 import type {
@@ -364,6 +365,11 @@ export function createDemoAdapter(): (path: string, init: RequestInit) => Promis
       ? (JSON.parse(String(init.body)) as Record<string, unknown>)
       : ({} as Record<string, unknown>)
     const now = timestamp()
+
+    // The Garden keeps its own slice of demo storage.
+    if (rawPath === '/garden' || rawPath.startsWith('/garden/')) {
+      return handleGardenDemo(rawPath, method, body, query)
+    }
 
     if (rawPath === '/auth/firebase' && method === 'POST') {
       return {

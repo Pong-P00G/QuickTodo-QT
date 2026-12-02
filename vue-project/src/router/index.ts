@@ -24,6 +24,82 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/garden',
+      component: () => import('../layouts/GardenLayout.vue'),
+      children: [
+        {
+          path: '',
+          name: 'garden-landing',
+          component: () => import('../views/gardens/GardenLandingPage.vue'),
+        },
+        {
+          path: 'browse',
+          name: 'garden-browse',
+          component: () => import('../views/gardens/Browse.vue'),
+        },
+        {
+          path: 'world',
+          name: 'garden-world',
+          component: () => import('../views/gardens/World.vue'),
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'garden',
+          name: 'garden-home',
+          component: () => import('../views/gardens/Garden.vue'),
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'inventory',
+          name: 'garden-inventory',
+          component: () => import('../views/gardens/Inventory.vue'),
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'shop',
+          name: 'garden-shop',
+          component: () => import('../views/gardens/Shop.vue'),
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'story',
+          name: 'garden-story',
+          component: () => import('../views/gardens/Story.vue'),
+          meta: { requiresAuth: true },
+        },
+      ],
+    },
+    {
+      path: '/calendar',
+      name: 'calendar',
+      component: () => import('../views/CalendarPage.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/habits',
+      name: 'habits',
+      component: () => import('../views/HabitsPage.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/templates',
+      name: 'templates',
+      component: () => import('../views/TemplatesPage.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/inbox',
+      name: 'inbox',
+      component: () => import('../views/InboxPage.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/projects',
+      name: 'projects',
+      component: () => import('../views/ProjectsPage.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
       path: '/insights',
       name: 'insights',
       component: () => import('../views/InsightsPage.vue'),

@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
 
   --color-ink: #0e0e10;
   --color-ink2: #3f3f46;
@@ -20,6 +23,13 @@
   --color-lime-ink: #5e7010;
   --color-danger: #b3261e;
   --color-danger-wash: #fdedeb;
+  --color-garden-scene: #141418;
+  --color-rarity-common: #98a58a;
+  --color-rarity-uncommon: #62a878;
+  --color-rarity-rare: #4f9bb5;
+  --color-rarity-epic: #9675c7;
+  --color-rarity-legendary: #d5a83e;
+  --color-rarity-secret: #8d6eaa;
 
   --radius-input: 12px;
   --radius-card: 16px;
@@ -28,6 +38,8 @@
   --shadow-1: 0 1px 2px rgba(16, 16, 20, 0.04), 0 4px 12px -8px rgba(16, 16, 20, 0.16);
   --shadow-2: 0 1px 3px rgba(16, 16, 20, 0.05), 0 14px 40px -18px rgba(16, 16, 20, 0.24);
   --shadow-3: 0 2px 6px rgba(16, 16, 20, 0.06), 0 30px 70px -30px rgba(16, 16, 20, 0.34);
+  --shadow-pixel: 4px 4px 0 var(--garden-shadow, rgba(29, 48, 45, 0.2));
+  --shadow-pixel-lg: 5px 5px 0 var(--garden-shadow, rgba(29, 48, 45, 0.2));
 
   --animate-rise: rise 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
@@ -230,6 +242,22 @@
   transform: translateY(18px);
 }
 
+@utility garden-grid {
+  background-color: #e8e4d3;
+  background-image:
+    linear-gradient(to right, rgba(52, 78, 67, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 78, 67, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@utility garden-grid-secret {
+  background-color: #241a35;
+  background-image:
+    linear-gradient(to right, rgba(214, 243, 106, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 243, 106, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -237,4 +265,139 @@
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Garden theme — ported from the Garden core architecture reference.
+   Tailwind color/font/shadow utilities resolve against these overrides.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  .garden-shell {
+    --color-ink: #1d302d;
+    --color-ink2: #3d5148;
+    --color-ink3: #65766a;
+    --color-ink4: #a6ad91;
+    --color-line: #344e43;
+    --color-line-soft: #beb8a1;
+    --color-surface: #fff9e9;
+    --color-canvas: #e9e6d8;
+    --color-canvas-deep: #ded8c3;
+    --color-lime: #d6f36a;
+    --color-lime-deep: #91b742;
+    --color-lime-wash: #eaf2d0;
+    --color-lime-ink: #48633b;
+    --color-garden-scene: #1b3433;
+    --color-rarity-common: #98a58a;
+    --color-rarity-uncommon: #62a878;
+    --color-rarity-rare: #4f9bb5;
+    --color-rarity-epic: #9675c7;
+    --color-rarity-legendary: #d5a83e;
+    --color-rarity-secret: #8d6eaa;
+    --garden-shadow: rgba(29, 48, 45, 0.2);
+
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(to right, rgba(52, 78, 67, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(52, 78, 67, 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .garden-shell.dark {
+    --color-ink: #f4f0d9;
+    --color-ink2: #d1d8b9;
+    --color-ink3: #aab99d;
+    --color-ink4: #718779;
+    --color-line: #789078;
+    --color-line-soft: #43584f;
+    --color-surface: #1c2d2b;
+    --color-canvas: #111c1d;
+    --color-canvas-deep: #0b1514;
+    --color-lime: #d6f36a;
+    --color-lime-deep: #a8cc55;
+    --color-lime-wash: #2b3b2b;
+    --color-lime-ink: #d6f36a;
+    --color-garden-scene: #101d20;
+    --color-danger: #f2a496;
+    --color-danger-wash: #3a211f;
+    --garden-shadow: rgba(0, 0, 0, 0.3);
+
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(to right, rgba(170, 207, 128, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(170, 207, 128, 0.05) 1px, transparent 1px);
+    color: var(--color-ink);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Workspace dark theme — toggled by the theme store on <html class="dark">.
+   The Garden shell declares its own tokens, so these overrides stop at it.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  html.dark {
+    --color-ink: #f4f0d9;
+    --color-ink2: #d1d8b9;
+    --color-ink3: #aab99d;
+    --color-ink4: #718779;
+    --color-line: #789078;
+    --color-line-soft: #43584f;
+    --color-surface: #1c2d2b;
+    --color-canvas: #111c1d;
+    --color-canvas-deep: #223633;
+    --color-lime: #d6f36a;
+    --color-lime-deep: #a8cc55;
+    --color-lime-wash: #2b3b2b;
+    --color-lime-ink: #d6f36a;
+    --color-danger: #f2a496;
+    --color-danger-wash: #3a211f;
+    --color-garden-scene: #101d20;
+    color-scheme: dark;
+  }
+}
+
+html.dark body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+html.dark ::selection {
+  color: #111c1d;
+}
+
+/* Solid ink fills stay dark so white and lime text on them keeps contrast. */
+html.dark .bg-ink {
+  background-color: #223633;
+}
+
+html.dark .garden-shell .bg-ink {
+  background-color: var(--color-ink);
+}
+
+html.dark .bg-ink\/20 {
+  background-color: rgb(16 29 32 / 0.72);
+}
+
+/* Literal whites in the workspace read as raised surfaces. */
+html.dark .bg-white {
+  background-color: var(--color-surface);
+}
+
+html.dark .hover\:bg-white:hover {
+  background-color: var(--color-surface);
+}
+
+html.dark .bg-white\/60 {
+  background-color: color-mix(in srgb, var(--color-surface) 60%, transparent);
+}
+
+/* Ink text on lime and on inverted primary buttons needs to stay dark. */
+html.dark .bg-lime.text-ink,
+html.dark .qt-btn-ink,
+html.dark .qt-btn-lime {
+  color: #111c1d;
 }

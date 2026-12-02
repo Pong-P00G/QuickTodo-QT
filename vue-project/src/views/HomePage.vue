@@ -1,29 +1,19 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import AppShell from '../components/AppShell.vue'
 import EmptyState from '../components/EmptyState.vue'
-import PriorityMeter from '../components/PriorityMeter.vue'
+import HomeTaskCard from '../components/HomeTaskCard.vue'
 import ProgressRing from '../components/ProgressRing.vue'
 import QtIcon from '../components/QtIcon.vue'
 import StatusTabs from '../components/StatusTabs.vue'
-import TaskRow from '../components/TaskRow.vue'
 import WeekStrip from '../components/WeekStrip.vue'
 import { useAuthStore } from '../stores/auth'
 import { useProjectStore } from '../stores/projects'
 import { useTaskStore } from '../stores/task'
 import { useUiStore } from '../stores/ui'
-import {
-  dayKey,
-  errorMessage,
-  formatDue,
-  formatShortDate,
-  greeting,
-  initials,
-  isOverdue,
-  priorityLabel,
-  todayKey,
-} from '../lib/format'
+import { dayKey, errorMessage, formatShortDate, isOverdue, todayKey } from '../lib/format'
+import { completionRate, completionStreak } from '../lib/stats'
 import type { StatusFilter, Todo } from '../lib/types'
 
 interface TaskGroup {
@@ -38,26 +28,36 @@ const tasks = useTaskStore()
 const projects = useProjectStore()
 const ui = useUiStore()
 
-const avatarLabel = computed(() =>
-  initials(auth.user?.username || auth.user?.email || 'QuickTodo'),
-)
-
 const today = todayKey()
 const selectedDay = ref(today)
 const status = ref<StatusFilter>('todo')
-const view = ref<'list' | 'board'>('list')
-const search = ref('')
-const searchOpen = ref(false)
+const view = computed<'list' | 'board'>({
+  get: () => ui.taskView,
+  set: (value) => ui.setTaskView(value),
+})
+const sortMode = ref<'group' | 'priority'>('group')
 const loadError = ref<string | null>(null)
 
-const todayLabel = new Date().toLocaleDateString('en-US', {
-  weekday: 'long',
-  month: 'long',
-  day: 'numeric',
+const selectedDayDate = computed(() => {
+  const date = new Date(`${selectedDay.value}T00:00:00`)
+  return Number.isNaN(date.getTime()) ? new Date() : date
 })
+
+const selectedDayLabel = computed(() =>
+  selectedDayDate.value.toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }),
+)
+
+const selectedDayWeekday = computed(() =>
+  selectedDayDate.value.toLocaleDateString('en-US', { weekday: 'long' }),
+)
 
 const selectedDayIsToday = computed(() => selectedDay.value === today)
 const pendingTasks = computed(() => tasks.tasks.filter((task) => isOverdue(task)))
+const pendingCount = computed(() => pendingTasks.value.length)
 
 const tasksForSelectedDay = computed(() =>
   tasks.tasks.filter((task) => {
@@ -84,33 +84,18 @@ const completedForDay = computed(() =>
   ),
 )
 
-const counts = computed<Record<StatusFilter, number>>(() => ({
-  todo: todoForDay.value.length,
-  completed: completedForDay.value.length,
-  pending: pendingTasks.value.length,
-}))
+const visibleTasks = computed(() => {
+  if (status.value === 'pending') return pendingTasks.value
+  if (status.value === 'completed') return completedForDay.value
+  return todoForDay.value
+})
 
-function matchesSearch(task: Todo, query: string): boolean {
-  if (!query) return true
-  return (
-    task.title.toLowerCase().includes(query) ||
-    (task.description ?? '').toLowerCase().includes(query)
+function orderedRows(rows: Todo[]): Todo[] {
+  if (sortMode.value !== 'priority') return rows
+  return [...rows].sort(
+    (a, b) => a.priority - b.priority || (a.due_date ?? '').localeCompare(b.due_date ?? ''),
   )
 }
-
-function withSearch(rows: Todo[]): Todo[] {
-  const query = search.value.trim().toLowerCase()
-  return query ? rows.filter((task) => matchesSearch(task, query)) : rows
-}
-
-const visibleTasks = computed(() => {
-  const query = search.value.trim().toLowerCase()
-  let rows: Todo[]
-  if (status.value === 'pending') rows = pendingTasks.value
-  else if (status.value === 'completed') rows = query ? tasks.tasks.filter((task) => task.is_completed) : completedForDay.value
-  else rows = query ? tasks.tasks.filter((task) => !task.is_completed) : todoForDay.value
-  return withSearch(rows)
-})
 
 const groups = computed<TaskGroup[]>(() => {
   const buckets = new Map<number | null, Todo[]>()
@@ -130,7 +115,7 @@ const groups = computed<TaskGroup[]>(() => {
         id: project.project_id,
         name: project.project_name,
         color: project.color,
-        tasks: rows,
+        tasks: orderedRows(rows),
       })
       buckets.delete(project.project_id)
     }
@@ -138,22 +123,48 @@ const groups = computed<TaskGroup[]>(() => {
 
   const inbox = buckets.get(null)
   if (inbox && inbox.length) {
-    result.push({ id: null, name: 'Inbox', color: '#A1A1AA', tasks: inbox })
+    result.push({ id: null, name: 'Inbox', color: '#A1A1AA', tasks: orderedRows(inbox) })
     buckets.delete(null)
   }
 
   for (const [key, rows] of buckets) {
     if (key === null || !rows.length) continue
-    result.push({ id: key, name: `Project #${key}`, color: '#A1A1AA', tasks: rows })
+    result.push({ id: key, name: `Project #${key}`, color: '#A1A1AA', tasks: orderedRows(rows) })
   }
   return result
 })
 
-const boardColumns = computed(() => [
-  { key: 'planned', title: 'Planned', tasks: withSearch(todoForDay.value) },
-  { key: 'overdue', title: 'Overdue', tasks: withSearch(pendingTasks.value) },
-  { key: 'done', title: 'Completed', tasks: withSearch(completedForDay.value) },
-])
+const priorityTasks = computed(() =>
+  [...visibleTasks.value].sort(
+    (a, b) => a.priority - b.priority || (a.due_date ?? '').localeCompare(b.due_date ?? ''),
+  ),
+)
+
+const boardTasks = computed(() =>
+  sortMode.value === 'group' ? groups.value.flatMap((group) => group.tasks) : priorityTasks.value,
+)
+
+const subtaskCounts = computed<Record<number, { done: number; total: number }>>(() => {
+  const counts: Record<number, { done: number; total: number }> = {}
+  for (const task of tasks.tasks) {
+    const rows = tasks.subtasksFor(task.todo_id)
+    if (!rows.length) continue
+    counts[task.todo_id] = {
+      done: rows.filter((row) => row.is_completed).length,
+      total: rows.length,
+    }
+  }
+  return counts
+})
+
+watch(
+  [view, boardTasks],
+  ([currentView, rows]) => {
+    if (currentView !== 'board') return
+    void tasks.fetchSubtasksFor(rows.map((task) => task.todo_id))
+  },
+  { immediate: true },
+)
 
 const taskDays = computed<Record<string, number>>(() => {
   const map: Record<string, number> = {}
@@ -167,7 +178,138 @@ const taskDays = computed<Record<string, number>>(() => {
 const dayDone = computed(() => tasksForSelectedDay.value.filter((task) => task.is_completed).length)
 const dayTotal = computed(() => tasksForSelectedDay.value.length)
 const dayProgress = computed(() => (dayTotal.value ? dayDone.value / dayTotal.value : 0))
-const openCount = computed(() => tasks.tasks.filter((task) => !task.is_completed).length)
+
+const dayMeta = computed(() => {
+  if (!dayTotal.value) return 'No tasks scheduled'
+  const noun = dayTotal.value === 1 ? 'task' : 'tasks'
+  const done = `${dayDone.value} done`
+  if (view.value === 'board')
+    return `${dayTotal.value} ${noun} · ${done} · ${
+      sortMode.value === 'group' ? 'grouped board' : 'priority board'
+    }`
+  return `${dayTotal.value} ${noun} · ${done} · sorted by ${sortMode.value}`
+})
+
+const addTaskLabel = computed(() =>
+  selectedDayIsToday.value ? 'Add a task to today' : `Add a task to ${selectedDayWeekday.value}`,
+)
+
+const syncLabel = computed(() => (auth.demoMode ? 'Demo workspace' : 'Synced'))
+
+const weekBars = computed(() => {
+  const cursor = new Date()
+  cursor.setHours(0, 0, 0, 0)
+  const offset = (cursor.getDay() + 6) % 7
+  const start = new Date(cursor)
+  start.setDate(start.getDate() - offset)
+
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(start)
+    date.setDate(start.getDate() + index)
+    const key = dayKey(date)
+    const count = tasks.tasks.filter(
+      (task) => task.is_completed && dayKey(task.completed_at) === key,
+    ).length
+    return {
+      key: key ?? '',
+      label: date.toLocaleDateString('en-US', { weekday: 'narrow' }),
+      count,
+      isToday: key === today,
+    }
+  })
+})
+
+const weekMax = computed(() => Math.max(1, ...weekBars.value.map((bar) => bar.count)))
+const weekDone = computed(() => weekBars.value.reduce((sum, bar) => sum + bar.count, 0))
+const rate = computed(() => completionRate(tasks.tasks))
+const streak = computed(() => completionStreak(tasks.tasks))
+
+const insight = computed(() => {
+  const buckets = [0, 0, 0, 0, 0, 0, 0]
+  for (const task of tasks.tasks) {
+    if (!task.is_completed || !task.completed_at) continue
+    const date = new Date(task.completed_at)
+    const index = (date.getDay() + 6) % 7
+    buckets[index] = (buckets[index] ?? 0) + 1
+  }
+  const max = Math.max(...buckets)
+  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+  if (!max) {
+    return {
+      title: 'Not enough signal yet',
+      body: 'Complete a few tasks and this panel will point at your strongest day.',
+    }
+  }
+  const best = buckets.indexOf(max)
+  const name = names[best] ?? 'One day'
+  return {
+    title: `${name} is your strongest day`,
+    body: `You finish the most work on ${name.toLowerCase()}. Move one high-priority task there and the week lands better.`,
+  }
+})
+
+const focusTotal = 25 * 60
+const focusLeft = ref(0)
+const focusRunning = ref(false)
+let focusTimer: number | undefined
+
+const focusTask = computed(() => visibleTasks.value.find((task) => !task.is_completed) ?? null)
+const focusProgress = computed(() => (focusTotal - focusLeft.value) / focusTotal)
+const focusLabel = computed(() => {
+  const minutes = Math.floor(focusLeft.value / 60)
+  const seconds = focusLeft.value % 60
+  return `${minutes}:${String(seconds).padStart(2, '0')}`
+})
+const focusButtonLabel = computed(() =>
+  focusRunning.value || focusLeft.value > 0 ? `Focus ${focusLabel.value}` : 'Focus',
+)
+
+function stopFocusTimer(): void {
+  if (focusTimer !== undefined) {
+    window.clearInterval(focusTimer)
+    focusTimer = undefined
+  }
+}
+
+function runFocusTimer(): void {
+  stopFocusTimer()
+  focusTimer = window.setInterval(() => {
+    if (focusLeft.value > 1) {
+      focusLeft.value -= 1
+      return
+    }
+    focusLeft.value = 0
+    focusRunning.value = false
+    stopFocusTimer()
+    ui.notify('Focus session complete', 'success')
+  }, 1000)
+}
+
+function startFocus(): void {
+  focusLeft.value = focusTotal
+  focusRunning.value = true
+  runFocusTimer()
+}
+
+function toggleFocusPause(): void {
+  if (focusRunning.value) {
+    focusRunning.value = false
+    stopFocusTimer()
+    return
+  }
+  if (focusLeft.value > 0) {
+    focusRunning.value = true
+    runFocusTimer()
+    return
+  }
+  startFocus()
+}
+
+function resetFocus(): void {
+  stopFocusTimer()
+  focusRunning.value = false
+  focusLeft.value = 0
+}
 
 const upNext = computed(() =>
   tasks.tasks
@@ -182,10 +324,6 @@ const upNext = computed(() =>
 )
 
 const emptyCopy = computed(() => {
-  const query = search.value.trim()
-  if (query) {
-    return { title: 'No matches', message: `Nothing matches “${query}”. Try a different word.` }
-  }
   if (status.value === 'completed') {
     return {
       title: 'Nothing completed yet',
@@ -203,6 +341,15 @@ const emptyCopy = computed(() => {
 
 function projectName(task: Todo): string {
   return task.project_id ? projects.byId.get(task.project_id)?.project_name ?? 'Inbox' : 'Inbox'
+}
+
+function projectColor(task: Todo): string {
+  return task.project_id ? projects.byId.get(task.project_id)?.color ?? '#A1A1AA' : '#A1A1AA'
+}
+
+function addTaskForSelectedDay(): void {
+  const due = new Date(`${selectedDay.value}T18:00:00`)
+  ui.openCreate(due.toISOString())
 }
 
 async function load(): Promise<void> {
@@ -225,114 +372,137 @@ async function toggleTask(todoId: number): Promise<void> {
   }
 }
 
-onMounted(load)
+function onShortcut(event: KeyboardEvent): void {
+  const tag = (document.activeElement?.tagName ?? '').toLowerCase()
+  if (['input', 'textarea', 'select'].includes(tag)) return
+  if (event.metaKey || event.ctrlKey || event.altKey) return
+  const key = event.key.toLowerCase()
+  if (key === 'n') {
+    event.preventDefault()
+    ui.openCreate()
+  } else if (key === 'f') {
+    event.preventDefault()
+    toggleFocusPause()
+  }
+}
+
+onMounted(() => {
+  void load()
+  window.addEventListener('keydown', onShortcut)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onShortcut)
+  stopFocusTimer()
+  focusRunning.value = false
+})
 </script>
 
 <template>
   <AppShell>
-    <div class="mx-auto w-full max-w-[1180px] px-4 pb-6 pt-6 sm:px-6 lg:px-9 lg:py-9">
-      <div class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_284px]">
+    <div class="mx-auto w-full max-w-[1680px] px-4 pb-6 pt-4 sm:px-6 lg:px-9 lg:py-6">
+      <div
+        class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px] xl:grid-cols-[minmax(0,1fr)_264px]"
+      >
         <div class="min-w-0">
-          <header class="flex items-start justify-between gap-4">
+          <header class="flex flex-wrap items-start justify-between gap-4">
             <div class="min-w-0">
-              <p class="qt-overline">{{ todayLabel }}</p>
-              <h1 class="mt-1.5 font-display text-[clamp(1.5rem,3.2vw,2rem)] font-semibold tracking-[-0.03em] text-ink">
-                {{ greeting() }}, {{ auth.displayName }}
+              <h1
+                class="font-display text-[clamp(1.45rem,2.4vw,1.75rem)] font-semibold tracking-[-0.03em] text-ink"
+              >
+                {{ selectedDayLabel }}
               </h1>
-              <p class="mt-1 text-[0.82rem] text-ink3">
-                Let’s make progress today — {{ counts.todo }} open, {{ counts.pending }} overdue.
-              </p>
+              <p class="mt-1 text-[0.8rem] text-ink3">{{ dayMeta }}</p>
             </div>
-            <div class="flex flex-none items-center gap-1.5">
-              <router-link
-                to="/profile"
-                class="grid h-10 w-10 flex-none place-items-center overflow-hidden rounded-xl border border-line bg-ink font-display text-[0.7rem] font-semibold text-white lg:hidden"
-                :aria-label="`Open ${auth.displayName}'s profile`"
-              >
-                <img
-                  v-if="auth.user?.photo_url"
-                  :src="auth.user.photo_url"
-                  :alt="auth.displayName"
-                  class="h-full w-full object-cover"
-                  referrerpolicy="no-referrer"
-                />
-                <template v-else>{{ avatarLabel }}</template>
-              </router-link>
-              <button
-                type="button"
-                class="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface text-ink2 transition hover:border-ink4 sm:hidden"
-                aria-label="Search tasks"
-                @click="searchOpen = !searchOpen"
-              >
-                <QtIcon name="search" :size="16" />
-              </button>
-              <button
-                type="button"
-                class="qt-btn qt-btn-ink hidden h-10 px-4 text-[0.8rem] sm:inline-flex xl:hidden"
-                @click="ui.openCreate()"
-              >
-                <QtIcon name="plus" :size="15" />
-                New task
-              </button>
-            </div>
+            <span class="hidden items-center gap-1.5 pt-1 text-[0.7rem] text-ink3 sm:inline-flex">
+              <span class="h-1.5 w-1.5 rounded-full bg-lime-deep" aria-hidden="true" />
+              {{ syncLabel }}
+            </span>
           </header>
 
-          <div class="relative mt-4 hidden sm:block sm:max-w-xs xl:max-w-sm">
-            <QtIcon
-              name="search"
-              :size="14"
-              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink3"
-            />
-            <input
-              v-model="search"
-              type="search"
-              class="qt-input h-9 pl-8 text-[0.8rem]"
-              placeholder="Search your tasks"
-              aria-label="Search tasks"
-            />
+          <div
+            class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3 shadow-1"
+          >
+            <ProgressRing :value="dayProgress" :size="40" :stroke="5" class="flex-none" />
+            <div class="min-w-0">
+              <p class="font-display text-base font-semibold leading-tight text-ink">
+                {{ Math.round(dayProgress * 100) }}%
+              </p>
+              <p class="text-[0.68rem] text-ink3">{{ dayDone }} of {{ dayTotal }} completed</p>
+            </div>
+            <div class="ml-auto flex flex-wrap items-center gap-2">
+              <span
+                class="rounded-full border border-lime-deep bg-lime-wash px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.06em] text-lime-ink"
+              >
+                {{ streak }}-day streak
+              </span>
+              <span
+                class="rounded-full bg-canvas px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.06em] text-ink3"
+              >
+                {{ pendingCount ? `${pendingCount} overdue` : 'Nothing overdue' }}
+              </span>
+            </div>
           </div>
 
-          <div v-if="searchOpen" class="relative mt-3 sm:hidden">
-            <QtIcon
-              name="search"
-              :size="14"
-              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink3"
-            />
-            <input
-              v-model="search"
-              type="search"
-              class="qt-input h-9 pl-8 text-[0.8rem]"
-              placeholder="Search your tasks"
-              aria-label="Search tasks"
-            />
-          </div>
-
-          <div class="mt-5">
+          <div class="mt-4">
             <WeekStrip v-model="selectedDay" :task-days="taskDays" />
           </div>
 
           <div class="mt-4 flex flex-wrap items-center gap-2">
-            <StatusTabs v-model="status" :counts="counts" class="min-w-[250px] flex-1" />
-            <div class="ml-auto hidden items-center gap-0.5 rounded-full border border-line bg-surface p-[3px] md:flex">
+            <StatusTabs v-model="status" />
+            <div class="ml-auto flex flex-wrap items-center gap-2">
+              <div
+                class="inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5 md:hidden"
+                role="group"
+                aria-label="Task view"
+              >
+                <button
+                  type="button"
+                  class="rounded-full px-2 py-1 text-[0.64rem] font-medium transition"
+                  :class="
+                    view === 'list'
+                      ? 'bg-ink text-white shadow-1'
+                      : 'text-ink3 hover:bg-canvas hover:text-ink'
+                  "
+                  :aria-pressed="view === 'list'"
+                  @click="view = 'list'"
+                >
+                  List
+                </button>
+                <button
+                  type="button"
+                  class="rounded-full px-2 py-1 text-[0.64rem] font-medium transition"
+                  :class="
+                    view === 'board'
+                      ? 'bg-ink text-white shadow-1'
+                      : 'text-ink3 hover:bg-canvas hover:text-ink'
+                  "
+                  :aria-pressed="view === 'board'"
+                  @click="view = 'board'"
+                >
+                  Board
+                </button>
+              </div>
               <button
                 type="button"
-                class="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[0.68rem] font-medium transition"
-                :class="view === 'list' ? 'bg-ink text-white' : 'text-ink3 hover:text-ink'"
-                :aria-pressed="view === 'list'"
-                @click="view = 'list'"
+                class="qt-btn qt-btn-ghost h-8 px-2.5 text-[0.72rem]"
+                :aria-pressed="sortMode === 'priority'"
+                :aria-label="sortMode === 'group' ? 'Sort by priority' : 'Sort by group'"
+                @click="sortMode = sortMode === 'group' ? 'priority' : 'group'"
               >
-                <QtIcon name="list" :size="13" />
-                List
+                <QtIcon name="flag" :size="12" />
+                {{ sortMode === 'group' ? 'Group' : 'Priority' }}
+                <QtIcon name="chevron-down" :size="11" class="text-ink4" />
               </button>
               <button
                 type="button"
-                class="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[0.68rem] font-medium transition"
-                :class="view === 'board' ? 'bg-ink text-white' : 'text-ink3 hover:text-ink'"
-                :aria-pressed="view === 'board'"
-                @click="view = 'board'"
+                class="qt-btn qt-btn-ghost h-8 px-2.5 text-[0.72rem]"
+                :class="focusRunning || focusLeft ? 'text-ink' : ''"
+                :aria-pressed="focusRunning"
+                @click="toggleFocusPause"
               >
-                <QtIcon name="board" :size="13" />
-                Board
+                <QtIcon name="clock" :size="12" />
+                {{ focusButtonLabel }}
               </button>
             </div>
           </div>
@@ -364,10 +534,10 @@ onMounted(load)
           <div v-else-if="!visibleTasks.length" class="mt-6">
             <EmptyState :title="emptyCopy.title" :message="emptyCopy.message">
               <button
-                v-if="status !== 'completed' && !search"
+                v-if="status !== 'completed'"
                 type="button"
                 class="qt-btn qt-btn-ink h-9 px-4 text-[0.78rem]"
-                @click="ui.openCreate()"
+                @click="addTaskForSelectedDay"
               >
                 <QtIcon name="plus" :size="14" />
                 Create task
@@ -376,27 +546,30 @@ onMounted(load)
           </div>
 
           <template v-else>
-            <div class="mt-5" :class="view === 'board' ? 'md:hidden' : ''">
-              <section v-for="group in groups" :key="group.id ?? 'inbox'" class="mb-5 last:mb-0">
-                <div class="mb-1.5 flex items-center gap-2 px-1">
+            <div v-if="view === 'list'" class="mt-5">
+              <section
+                v-for="group in groups"
+                :key="group.id ?? 'inbox'"
+                class="mb-5 last:mb-0"
+              >
+                <div class="mb-2 flex items-center gap-2 px-0.5">
                   <span
-                    class="h-2 w-2 rounded-[2px]"
+                    class="h-[7px] w-[7px] flex-none rounded-[2px]"
                     :style="{ backgroundColor: group.color }"
                     aria-hidden="true"
                   />
-                  <h2 class="text-[0.76rem] font-semibold text-ink">{{ group.name }}</h2>
-                  <span class="ml-auto font-mono text-[0.62rem] text-ink4">
-                    {{ group.tasks.length }}
-                  </span>
+                  <h2 class="text-[0.78rem] font-semibold text-ink2">{{ group.name }}</h2>
+                  <span class="font-mono text-[0.6rem] text-ink4">{{ group.tasks.length }}</span>
+                  <span class="h-px flex-1 bg-line-soft" aria-hidden="true" />
                 </div>
-                <div
-                  class="divide-y divide-line-soft rounded-2xl border border-line bg-white/55 p-1.5 sm:p-2"
-                >
-                  <TaskRow
+
+                <div class="space-y-1.5">
+                  <HomeTaskCard
                     v-for="task in group.tasks"
                     :key="task.todo_id"
                     :task="task"
                     :project-name="group.name"
+                    :project-color="group.color"
                     @toggle="toggleTask"
                     @open="ui.openDetail"
                   />
@@ -405,125 +578,153 @@ onMounted(load)
 
               <button
                 type="button"
-                class="mt-1 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-line py-2.5 text-[0.75rem] font-medium text-ink3 transition hover:border-ink4 hover:text-ink"
-                @click="ui.openCreate()"
+                class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-line py-2.5 text-[0.75rem] font-medium text-ink3 transition hover:border-ink4 hover:text-ink"
+                @click="addTaskForSelectedDay"
               >
                 <QtIcon name="plus" :size="13" />
-                Add a task
+                {{ addTaskLabel }}
               </button>
+
+              <p
+                class="mt-3 flex items-center gap-1.5 border-t border-line-soft pt-2.5 text-[0.66rem] text-ink4"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-lime-deep" aria-hidden="true" />
+                Every change is stored on this device first — sync runs in the background.
+              </p>
             </div>
 
-            <div v-if="view === 'board'" class="mt-5 hidden gap-3 md:grid md:grid-cols-3">
-              <section
-                v-for="column in boardColumns"
-                :key="column.key"
-                class="rounded-2xl border border-line-soft bg-canvas-deep/60 p-2.5"
-              >
-                <div class="flex items-center gap-2 px-1 pb-2">
-                  <h2 class="text-[0.76rem] font-semibold text-ink2">{{ column.title }}</h2>
-                  <span class="font-mono text-[0.6rem] text-ink3">{{ column.tasks.length }}</span>
-                  <button
-                    v-if="column.key === 'planned'"
-                    type="button"
-                    class="ml-auto grid h-6 w-6 place-items-center rounded-md text-ink3 transition hover:bg-white hover:text-ink"
-                    aria-label="Add task"
-                    @click="ui.openCreate()"
-                  >
-                    <QtIcon name="plus" :size="14" />
-                  </button>
-                </div>
+            <div
+              v-if="view === 'board'"
+              class="mt-5"
+              role="region"
+              aria-label="Task board"
+              tabindex="0"
+            >
+              <div v-if="sortMode === 'group'" class="grid gap-x-2.5 gap-y-2 md:grid-cols-2">
+                <template v-for="group in groups" :key="group.id ?? 'inbox'">
+                  <div class="col-span-full flex items-center gap-2 pb-0.5 pt-1.5 first:pt-0">
+                    <h2 class="text-[0.78rem] font-semibold text-ink">{{ group.name }}</h2>
+                    <span class="font-mono text-[0.6rem] text-ink4">{{ group.tasks.length }}</span>
+                    <span class="h-px flex-1 bg-line" aria-hidden="true" />
+                  </div>
 
-                <div class="space-y-2">
-                  <article
-                    v-for="task in column.tasks"
+                  <HomeTaskCard
+                    v-for="task in group.tasks"
                     :key="task.todo_id"
-                    class="rounded-xl border border-line-soft bg-white p-2.5 shadow-1"
-                  >
-                    <div class="flex items-start gap-2">
-                      <button
-                        type="button"
-                        role="checkbox"
-                        :aria-checked="task.is_completed"
-                        class="mt-0.5 grid h-4 w-4 flex-none place-items-center rounded-[5px] border-[1.4px] transition"
-                        :class="
-                          task.is_completed
-                            ? 'border-ink bg-ink text-lime'
-                            : 'border-ink4 text-transparent hover:border-ink'
-                        "
-                        :aria-label="task.is_completed ? 'Reopen task' : 'Complete task'"
-                        @click="toggleTask(task.todo_id)"
-                      >
-                        <QtIcon name="check" :size="9" />
-                      </button>
-                      <button
-                        type="button"
-                        class="min-w-0 flex-1 text-left"
-                        @click="ui.openDetail(task.todo_id)"
-                      >
-                        <p
-                          class="text-[0.8rem] font-semibold leading-snug"
-                          :class="task.is_completed ? 'text-ink4 line-through' : 'text-ink'"
-                        >
-                          {{ task.title }}
-                        </p>
-                        <p class="mt-1 truncate text-[0.66rem] text-ink3">
-                          {{ projectName(task) }} · {{ formatDue(task.due_date) }}
-                        </p>
-                      </button>
-                    </div>
-                    <div class="mt-2 flex items-center justify-between border-t border-line-soft pt-1.5">
-                      <span class="flex items-center gap-1.5 text-[0.62rem] text-ink3">
-                        <PriorityMeter :priority="task.priority" />
-                        {{ priorityLabel(task.priority) }}
-                      </span>
-                      <span
-                        v-if="isOverdue(task)"
-                        class="font-mono text-[0.55rem] uppercase tracking-[0.06em] text-danger"
-                      >
-                        Overdue
-                      </span>
-                    </div>
-                  </article>
-
-                  <EmptyState
-                    v-if="!column.tasks.length"
-                    compact
-                    title="Nothing here"
-                    :message="column.key === 'done' ? 'Complete a task to see it here.' : 'Add a task when you are ready.'"
+                    :task="task"
+                    :project-name="group.name"
+                    :project-color="group.color"
+                    :subtask-done="subtaskCounts[task.todo_id]?.done ?? 0"
+                    :subtask-total="subtaskCounts[task.todo_id]?.total ?? 0"
+                    variant="board"
+                    @toggle="toggleTask"
+                    @open="ui.openDetail"
                   />
-                </div>
-              </section>
+                </template>
+              </div>
+
+              <div v-else class="grid gap-2.5 md:grid-cols-2">
+                <HomeTaskCard
+                  v-for="task in priorityTasks"
+                  :key="task.todo_id"
+                  :task="task"
+                  :project-name="projectName(task)"
+                  :project-color="projectColor(task)"
+                  :subtask-done="subtaskCounts[task.todo_id]?.done ?? 0"
+                  :subtask-total="subtaskCounts[task.todo_id]?.total ?? 0"
+                  variant="board"
+                  @toggle="toggleTask"
+                  @open="ui.openDetail"
+                />
+              </div>
+
+              <p class="sr-only" aria-live="polite">
+                {{ sortMode === 'group' ? 'Grouped by project' : 'Sorted by priority' }}
+              </p>
+
+              <button
+                type="button"
+                class="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-line bg-surface/50 py-2.5 text-[0.75rem] font-medium text-ink3 transition hover:border-ink4 hover:text-ink"
+                @click="addTaskForSelectedDay"
+              >
+                <QtIcon name="plus" :size="13" />
+                {{ addTaskLabel }}
+              </button>
+
+              <p
+                class="mt-3 flex items-center gap-1.5 border-t border-line-soft pt-2.5 text-[0.66rem] text-ink4"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-lime-deep" aria-hidden="true" />
+                Every change is stored on this device first — sync runs in the background.
+              </p>
             </div>
           </template>
         </div>
 
-        <aside class="hidden space-y-3 xl:block">
-          <div class="qt-card p-5">
+        <aside class="hidden gap-3 md:grid md:grid-cols-2 lg:block lg:space-y-3">
+          <div class="qt-card p-4 md:col-span-2 lg:col-span-1">
             <div class="flex items-start justify-between gap-3">
-              <div>
-                <p class="qt-overline">Selected day</p>
-                <p class="mt-1 font-display text-lg font-semibold text-ink">
-                  {{ dayDone }} of {{ dayTotal }} done
-                </p>
-                <p class="mt-0.5 text-[0.72rem] text-ink3">Progress, not pressure.</p>
-              </div>
-              <ProgressRing :value="dayProgress" :size="54" :stroke="5" />
+              <p class="qt-overline">This week</p>
+              <span class="font-mono text-[0.58rem] text-ink4">{{ weekDone }} done</span>
             </div>
-            <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="mt-2 grid grid-cols-2 gap-2">
               <div class="rounded-xl bg-canvas p-2.5">
-                <p class="font-display text-lg font-semibold text-ink">{{ openCount }}</p>
-                <p class="font-mono text-[0.56rem] uppercase tracking-[0.08em] text-ink3">Open</p>
+                <p class="font-display text-xl font-semibold leading-tight text-ink">
+                  {{ weekDone }}
+                </p>
+                <p class="font-mono text-[0.54rem] uppercase tracking-[0.08em] text-ink3">Done</p>
               </div>
               <div class="rounded-xl bg-canvas p-2.5">
-                <p class="font-display text-lg font-semibold text-ink">{{ counts.pending }}</p>
-                <p class="font-mono text-[0.56rem] uppercase tracking-[0.08em] text-ink3">
+                <p class="font-display text-xl font-semibold leading-tight text-ink">{{ rate }}%</p>
+                <p class="font-mono text-[0.54rem] uppercase tracking-[0.08em] text-ink3">Rate</p>
+              </div>
+              <div class="rounded-xl bg-canvas p-2.5">
+                <p class="font-display text-xl font-semibold leading-tight text-ink">{{ streak }}</p>
+                <p class="font-mono text-[0.54rem] uppercase tracking-[0.08em] text-ink3">
+                  Streak
+                </p>
+              </div>
+              <div class="rounded-xl bg-canvas p-2.5">
+                <p class="font-display text-xl font-semibold leading-tight text-ink">
+                  {{ pendingCount }}
+                </p>
+                <p class="font-mono text-[0.54rem] uppercase tracking-[0.08em] text-ink3">
                   Overdue
                 </p>
               </div>
             </div>
+            <div class="mt-3 flex items-end gap-1.5">
+              <div v-for="bar in weekBars" :key="bar.key" class="flex h-10 flex-1 flex-col justify-end">
+                <div
+                  class="w-full rounded-[2px] transition-all"
+                  :class="bar.isToday ? 'bg-lime-deep' : 'bg-canvas-deep'"
+                  :style="{ height: `${Math.max((bar.count / weekMax) * 100, 6)}%` }"
+                  :title="`${bar.count} completed`"
+                />
+              </div>
+            </div>
+            <div class="mt-1 flex gap-1.5">
+              <span
+                v-for="bar in weekBars"
+                :key="bar.key"
+                class="flex-1 text-center font-mono text-[0.5rem] text-ink4"
+              >
+                {{ bar.label }}
+              </span>
+            </div>
           </div>
 
-          <div class="qt-card p-5">
+          <div class="rounded-2xl border border-lime-deep/40 bg-lime-wash p-4">
+            <p class="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-lime-ink">Insight</p>
+            <p class="mt-2 font-display text-[0.9rem] font-semibold leading-snug text-lime-ink">
+              {{ insight.title }}
+            </p>
+            <p class="mt-1 text-[0.72rem] leading-relaxed text-lime-ink">
+              {{ insight.body }}
+            </p>
+          </div>
+
+          <div class="qt-card p-4">
             <div class="flex items-center justify-between">
               <p class="qt-overline">Up next</p>
               <QtIcon name="clock" :size="13" class="text-ink4" />
@@ -550,19 +751,64 @@ onMounted(load)
             </p>
           </div>
 
-          <div class="rounded-2xl bg-ink p-5 text-white">
-            <p class="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-lime">Capture first</p>
-            <p class="mt-1.5 font-display text-base font-semibold">A title is enough.</p>
-            <p class="mt-1 text-[0.73rem] leading-relaxed text-white/60">
-              Due, project and priority can wait. Save the thought before it leaves.
-            </p>
-            <button
-              type="button"
-              class="qt-btn qt-btn-lime mt-3 h-9 px-4 text-[0.75rem]"
-              @click="ui.openCreate()"
-            >
-              New task
-            </button>
+          <div class="qt-card p-4">
+            <div class="flex items-center justify-between">
+              <p class="qt-overline">Focus</p>
+              <span class="font-mono text-[0.58rem] text-ink4">
+                {{ focusRunning ? 'Running' : focusLeft ? 'Paused' : '25:00' }}
+              </span>
+            </div>
+            <div class="mt-2 flex items-center gap-3">
+              <ProgressRing
+                :value="focusLeft ? focusProgress : 0"
+                :size="40"
+                :stroke="4"
+                class="flex-none"
+              />
+              <div class="min-w-0 flex-1">
+                <p class="font-display text-lg font-semibold leading-tight text-ink">
+                  {{ focusLeft ? focusLabel : '25:00' }}
+                </p>
+                <p class="truncate text-[0.68rem] text-ink3">
+                  {{ focusTask ? focusTask.title : 'Nothing open right now' }}
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button
+                type="button"
+                class="qt-btn qt-btn-ink h-8 flex-1 px-3 text-[0.72rem]"
+                @click="toggleFocusPause"
+              >
+                {{ focusRunning ? 'Pause' : focusLeft ? 'Resume' : 'Start focus' }}
+              </button>
+              <button
+                v-if="focusLeft"
+                type="button"
+                class="qt-btn qt-btn-outline h-8 px-3 text-[0.72rem]"
+                @click="resetFocus"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="qt-card p-4">
+            <p class="qt-overline">Keyboard</p>
+            <div class="mt-2 space-y-1.5 text-[0.72rem] text-ink3">
+              <div class="flex items-center justify-between">
+                <span>Quick add</span>
+                <kbd class="rounded border border-line bg-surface px-1.5 py-px font-mono text-[0.6rem]">N</kbd>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Search</span>
+                <kbd class="rounded border border-line bg-surface px-1.5 py-px font-mono text-[0.6rem]">⌘K</kbd>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Focus</span>
+                <kbd class="rounded border border-line bg-surface px-1.5 py-px font-mono text-[0.6rem]">F</kbd>
+              </div>
+            </div>
           </div>
         </aside>
       </div>

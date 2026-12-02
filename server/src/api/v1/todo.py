@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...core.database import get_db, utcnow
+from ...core.garden import award_task_moment
 from ...models import Project, Todo, User
 from ...schemas import TodoCreate, TodoRead, TodoUpdate
 from .deps import get_current_user
@@ -73,11 +74,13 @@ async def get_todo(
 async def update_todo(
     todo_id: int,
     payload: TodoUpdate,
+    background: BackgroundTasks,
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ):
     todo = await _get_owned_todo(todo_id, user, session)
     data = payload.model_dump(exclude_unset=True)
+    was_completed = todo.is_completed
 
     if "project_id" in data:
         await _check_project(data["project_id"], user, session)
@@ -91,6 +94,11 @@ async def update_todo(
 
     await session.flush()
     await session.commit()
+
+    # Garden grows from finished work, off the request's critical path.
+    if todo.is_completed and not was_completed:
+        background.add_task(award_task_moment, user.user_id, todo.title)
+
     return todo
 
 

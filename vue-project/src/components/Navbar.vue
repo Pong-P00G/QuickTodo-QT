@@ -11,8 +11,14 @@ const ui = useUiStore()
 const tabs: { name: string; to: string; label: string; icon: IconName }[] = [
     { name: 'home', to: '/home', label: 'Home', icon: 'home' },
     { name: 'insights', to: '/insights', label: 'Insights', icon: 'chart' },
+    { name: 'garden', to: '/garden', label: 'Garden', icon: 'garden' },
     { name: 'profile', to: '/profile', label: 'Profile', icon: 'user' },
 ]
+
+function isActive(name: string, to: string): boolean {
+    if (to === '/garden') return route.path.startsWith('/garden')
+    return route.name === name
+}
 </script>
 
 <template>
@@ -22,10 +28,10 @@ const tabs: { name: string; to: string; label: string; icon: IconName }[] = [
             class="mx-auto flex max-w-md items-center gap-0.5 rounded-full border border-line bg-canvas/95 p-1 shadow-2 backdrop-blur">
             <router-link v-for="tab in tabs" :key="tab.name" :to="tab.to"
                 class="flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-[0.6rem] font-medium transition"
-                :class="route.name === tab.name
+                :class="isActive(tab.name, tab.to)
                         ? 'bg-white font-semibold text-ink shadow-1'
                         : 'text-ink3 hover:text-ink2'
-                    " :aria-current="route.name === tab.name ? 'page' : undefined">
+                    " :aria-current="isActive(tab.name, tab.to) ? 'page' : undefined">
                 <QtIcon :name="tab.icon" :size="15" />
                 {{ tab.label }}
             </router-link>

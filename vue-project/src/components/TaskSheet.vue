@@ -62,7 +62,7 @@ function hydrate(): void {
   } else {
     form.title = ''
     form.description = ''
-    form.due = ''
+    form.due = ui.draftDueDate ? toDatetimeLocal(ui.draftDueDate) : ''
     form.priority = 2
     form.projectId = ''
   }
@@ -91,7 +91,7 @@ async function loadLookups(): Promise<void> {
 }
 
 watch(
-  () => [ui.taskSheetOpen, ui.editingTaskId] as const,
+  () => [ui.taskSheetOpen, ui.editingTaskId, ui.draftDueDate] as const,
   ([open]) => {
     if (!open) return
     hydrate()

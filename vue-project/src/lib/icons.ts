@@ -1,4 +1,6 @@
 export const icons = {
+  garden:
+    '<path d="M10 17.4c0-5.1 2.6-8.7 7.2-11.2-.4 5.3-3.1 8.4-7.2 9.2z" fill="currentColor"/><path d="M10 17.4C9.7 13.6 8.3 10.7 5.8 8.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
   home: '<path d="M3 8.3 10 2.7l7 5.6v7.9a1.2 1.2 0 0 1-1.2 1.2h-3.5v-5H7.7v5H4.2A1.2 1.2 0 0 1 3 16.2z" fill="currentColor"/>',
   chart:
     '<g fill="currentColor"><rect x="2.5" y="11" width="3" height="6" rx="1"/><rect x="8.5" y="7" width="3" height="10" rx="1"/><rect x="14.5" y="3" width="3" height="14" rx="1"/></g>',
@@ -35,9 +37,16 @@ export const icons = {
   alert:
     '<circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13.8" r="1" fill="currentColor"/>',
   sun: '<circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.5"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></g>',
+  moon: '<path d="M16.1 12.4A6.5 6.5 0 0 1 7.7 4a7.3 7.3 0 1 0 8.4 8.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   archive:
     '<rect x="3" y="4" width="14" height="4" rx="1.2" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 8v7a1.2 1.2 0 0 0 1.2 1.2h8.6A1.2 1.2 0 0 0 15.5 15V8M8 11.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   edit: '<path d="M4 16h4l9-9a2 2 0 0 0-2.8-2.8L5.2 13.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m12.5 5.5 2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  habit:
+    '<path d="M4.4 8.2a5.8 5.8 0 0 1 9.6-2.9M15.6 11.8a5.8 5.8 0 0 1-9.6 2.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 2.6v3.4h-3.4M6 17.4V14h3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  template:
+    '<path d="M10 2.6 17 6 10 9.4 3 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 10.2 10 13.6 17 10.2M3 14 10 17.4 17 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  inbox:
+    '<path d="M3 10.6h3.4a3.6 3.6 0 0 0 7.2 0H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 10.6 5.6 3.4h8.8L17 10.6V15a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 15z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
 } as const
 
 export type IconName = keyof typeof icons

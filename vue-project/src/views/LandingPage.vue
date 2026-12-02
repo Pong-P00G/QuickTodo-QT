@@ -66,7 +66,7 @@ async function openDemo(): Promise<void> {
 <template>
   <div class="min-h-screen overflow-x-hidden bg-canvas">
     <div
-      class="pointer-events-none absolute inset-x-0 top-0 h-120 bg-[radial-gradient(circle_at_78%_-10%,rgba(217,244,92,0.35),transparent_45%),radial-gradient(circle_at_5%_0%,rgba(255,255,255,0.9),transparent_38%)]"
+      class="pointer-events-none absolute inset-x-0 top-0 h-120 bg-[radial-gradient(circle_at_78%_-10%,rgba(217,244,92,0.35),transparent_45%),radial-gradient(circle_at_5%_0%,rgba(255,255,255,0.9),transparent_38%)] dark:bg-[radial-gradient(circle_at_78%_-10%,rgba(214,243,106,0.18),transparent_45%),radial-gradient(circle_at_5%_0%,rgba(214,243,106,0.07),transparent_38%)]"
       aria-hidden="true"
     />
 
@@ -78,6 +78,12 @@ async function openDemo(): Promise<void> {
         </span>
       </router-link>
       <div class="flex items-center gap-1.5">
+        <router-link
+          to="/garden"
+          class="qt-btn qt-btn-ghost hidden h-10 px-3 text-[0.8rem] sm:inline-flex"
+        >
+          The Garden
+        </router-link>
         <router-link
           v-if="auth.isAuthenticated"
           to="/home"
@@ -275,6 +281,12 @@ async function openDemo(): Promise<void> {
           <QtMark :size="22" />
           <span class="font-display text-sm font-semibold tracking-[-0.03em] text-ink">QuickTodo</span>
           <span class="text-ink4">Design &amp; build blueprint v3</span>
+          <router-link
+            to="/garden"
+            class="font-semibold text-ink underline decoration-lime-deep decoration-2 underline-offset-4"
+          >
+            The Garden →
+          </router-link>
         </div>
         <p class="font-mono text-[0.62rem] uppercase tracking-[0.08em]">
           Vue 3 · Tailwind · FastAPI · PostgreSQL

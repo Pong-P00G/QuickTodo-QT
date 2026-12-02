@@ -30,6 +30,7 @@ class User(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
 
+    # garden = relationship("Garde", back_populates="garden", cascade="all, dele")
     todos = relationship("Todo", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
     projects = relationship("Project", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
     tags = relationship("Tag", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)

@@ -162,6 +162,20 @@ export const useTaskStore = defineStore('tasks', () => {
     }
   }
 
+  async function fetchSubtasksFor(todoIds: number[]): Promise<void> {
+    const missing = todoIds.filter((todoId) => !(todoId in subtasksByTask.value))
+    await Promise.all(
+      missing.map(async (todoId) => {
+        try {
+          const rows = await auth.authenticatedRequest<Subtask[]>(`/todos/${todoId}/subtasks`)
+          setSubtasks(todoId, rows)
+        } catch {
+          // Progress is an enhancement — a missing subtask list should not break the card.
+        }
+      }),
+    )
+  }
+
   async function createSubtask(todoId: number, title: string): Promise<Subtask> {
     const row = await auth.authenticatedRequest<Subtask>(`/todos/${todoId}/subtasks`, {
       method: 'POST',
@@ -225,6 +239,7 @@ export const useTaskStore = defineStore('tasks', () => {
     deleteTask,
     subtasksFor,
     fetchSubtasks,
+    fetchSubtasksFor,
     createSubtask,
     toggleSubtask,
     deleteSubtask,

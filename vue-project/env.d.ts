@@ -8,6 +8,12 @@ declare module '*.vue' {
 }
 
 interface ImportMetaEnv {
+  readonly VITE_GARDEN_EQUIPMENT_ENDPOINT: string
+}
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}
+interface ImportMetaEnv {
   readonly VITE_API_BASE_URL?: string
   readonly VITE_FIREBASE_API_KEY?: string
   readonly VITE_FIREBASE_AUTH_DOMAIN?: string
