@@ -1,4 +1,3 @@
-# models/__init__.py
 from .user import User, UserRoleEnum
 from .project import Project
 from .tag import Tag, TodoTag
@@ -7,6 +6,7 @@ from .notification import Notification
 from .subtask import Subtask
 from .refresh_token import RefreshToken
 from .device import Device
+from .reminder import Reminder
 from .garden import (
     GardenBiome,
     GardenCharacter,
@@ -37,6 +37,7 @@ __all__ = [
     "Subtask",
     "RefreshToken",
     "Device",
+    "Reminder",
     "GardenBiome",
     "GardenSceneAsset",
     "GardenChronicleChapter",

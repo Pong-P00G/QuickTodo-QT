@@ -33,3 +33,4 @@ class Todo(Base):
     todo_tags = relationship("TodoTag", back_populates="todo", cascade="all, delete-orphan", passive_deletes=True)
     subtasks = relationship("Subtask", back_populates="todo", cascade="all, delete-orphan", passive_deletes=True)
     notifications = relationship("Notification", back_populates="todo", cascade="all, delete-orphan", passive_deletes=True)
+    reminders = relationship("Reminder", back_populates="todo", cascade="all, delete-orphan", passive_deletes=True)

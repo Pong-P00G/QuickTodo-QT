@@ -14,6 +14,7 @@ from src.models import (
     Notification,
     Project,
     RefreshToken,
+    Reminder,
     Subtask,
     Tag,
     Todo,
@@ -31,6 +32,7 @@ PRIMARY_KEYS = {
     "notifications": "notification_id",
     "todo_tags": "todo_tag_id",
     "refresh_tokens": "refresh_token_id",
+    "reminders": "reminder_id",
 }
 
 
@@ -90,6 +92,10 @@ class FakeSession:
 
     async def get(self, model, primary_key):
         return self.get_result
+
+    async def refresh(self, row):
+        """No-op for the fake; SQLAlchemy refresh is not needed here."""
+        return None
 
     # -- writes ------------------------------------------------------------
     def add(self, row):
@@ -232,6 +238,23 @@ def make_notification(**overrides) -> Notification:
     return Notification(**values)
 
 
+def make_reminder(**overrides) -> Reminder:
+    values = {
+        "reminder_id": 1,
+        "user_id": 7,
+        "todo_id": 1,
+        "title": "Take the trash out",
+        "message": "Bin goes to the curb tonight.",
+        "remind_at": utcnow(),
+        "is_active": True,
+        "sent_at": None,
+        "created_at": utcnow(),
+        "updated_at": utcnow(),
+    }
+    values.update(overrides)
+    return Reminder(**values)
+
+
 def make_device(**overrides) -> Device:
     now = utcnow()
     values = {
@@ -269,6 +292,7 @@ __all__ = [
     "make_notification",
     "make_project",
     "make_refresh_row",
+    "make_reminder",
     "make_subtask",
     "make_tag",
     "make_todo",

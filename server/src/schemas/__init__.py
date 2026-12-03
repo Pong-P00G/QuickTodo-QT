@@ -31,6 +31,7 @@ from .notification import (
 )
 from .subtask import SubtaskBase, SubtaskCreate, SubtaskUpdate, SubtaskRead
 from .refresh_token import RefreshTokenCreate, RefreshTokenRead
+from .reminder import ReminderBase, ReminderCreate, ReminderUpdate, ReminderRead
 from .auth import FirebaseLogin, RefreshRequest, TokenPair, SessionRead
 from .insights import InsightDay, InsightsSummary
 from .sync import SyncMeta, SyncResponse

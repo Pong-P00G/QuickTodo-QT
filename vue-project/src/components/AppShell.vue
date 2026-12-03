@@ -30,6 +30,7 @@ const nav: { name: string; to: string; label: string; icon: IconName }[] = [
   { name: 'habits', to: '/habits', label: 'Habits', icon: 'habit' },
   { name: 'templates', to: '/templates', label: 'Templates', icon: 'template' },
   { name: 'insights', to: '/insights', label: 'Insights', icon: 'chart' },
+  { name: 'reminders', to: '/reminders', label: 'Reminders', icon: 'alarm' },
   { name: 'garden-landing', to: '/garden', label: 'The Garden', icon: 'garden' },
   { name: 'inbox', to: '/inbox', label: 'Inbox', icon: 'inbox' },
   { name: 'profile', to: '/profile', label: 'Profile', icon: 'user' },

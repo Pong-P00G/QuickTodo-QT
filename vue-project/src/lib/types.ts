@@ -97,6 +97,33 @@ export interface Subtask {
   updated_at: string | null
 }
 
+export interface Reminder {
+  reminder_id: number
+  user_id: number
+  todo_id: number
+  title: string
+  message: string | null
+  remind_at: string
+  is_active: boolean
+  sent_at: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface ReminderCreateInput {
+  todo_id: number
+  title: string
+  message?: string | null
+  remind_at: string
+}
+
+export interface ReminderUpdateInput {
+  title?: string
+  message?: string | null
+  remind_at?: string | null
+  is_active?: boolean
+}
+
 export interface InsightDay {
   date: string
   completed: number

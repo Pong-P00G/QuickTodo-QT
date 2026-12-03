@@ -1,14 +1,12 @@
 import enum
 from sqlalchemy import Column, Enum, String, Boolean, DateTime, Integer
 from sqlalchemy.orm import relationship
-
 from ..core.database import Base, utcnow
 
 
 class UserRoleEnum(str, enum.Enum):
     ADMIN = "admin"
     USER = "user"
-
 
 class User(Base):
     __tablename__ = "users"
@@ -36,3 +34,4 @@ class User(Base):
     tags = relationship("Tag", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
     notifications = relationship("Notification", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
     refresh_tokens = relationship("RefreshToken", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
+    reminders = relationship("Reminder", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)

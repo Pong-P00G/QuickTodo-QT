@@ -47,6 +47,8 @@ export const icons = {
     '<path d="M10 2.6 17 6 10 9.4 3 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 10.2 10 13.6 17 10.2M3 14 10 17.4 17 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
   inbox:
     '<path d="M3 10.6h3.4a3.6 3.6 0 0 0 7.2 0H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 10.6 5.6 3.4h8.8L17 10.6V15a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 15z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  alarm:
+    '<circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 5v6M6 10h8M9 14a1 1 0 0 1-2 0 1 1 0 0 1 2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
 } as const
 
 export type IconName = keyof typeof icons

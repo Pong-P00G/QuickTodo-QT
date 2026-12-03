@@ -9,6 +9,7 @@ from src.api.v1.insights import router as insights_router
 from src.api.v1.me import router as me_router
 from src.api.v1.notifications import router as notifications_router
 from src.api.v1.projects import router as projects_router
+from src.api.v1.reminders import router as reminders_router
 from src.api.v1.subtasks import router as subtasks_router
 from src.api.v1.sync import router as sync_router
 from src.api.v1.tags import router as tags_router
@@ -60,6 +61,7 @@ app.include_router(insights_router)
 app.include_router(sync_router)
 app.include_router(me_router)
 app.include_router(garden_router)
+app.include_router(reminders_router)
 
 
 @app.get("/")
