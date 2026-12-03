@@ -66,3 +66,12 @@ onBeforeUnmount(() => observer?.disconnect())
     />
   </div>
 </template>
+
+<style scoped>
+/* Added scoped styles for the model thumbnail container */
+.host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+</style>

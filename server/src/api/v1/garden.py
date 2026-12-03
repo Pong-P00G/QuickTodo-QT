@@ -48,6 +48,8 @@ from ...schemas import (
     GardenMomentTransactionRead,
     GardenSpeciesPurchase,
     GardenSpeciesRead,
+    GardenStoryChapterRead,
+    GardenStoryRead,
     GardenSupplyRestock,
     GardenUserProfileRead,
     GardenUserProfileUpdate,
@@ -335,12 +337,12 @@ async def read_world(
     }
 
 
-@router.get("/story")
+@router.get("/story", response_model=GardenStoryRead)
 async def read_story(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ):
-    """The Chronicle: seeded chapters, the species in each, and read progress."""
+    """The Chronicle: seeded chapters, the species and biomes in each, and read progress."""
     chapters = list(
         (
             await session.scalars(
@@ -378,31 +380,53 @@ async def read_story(
         ).all()
     }
 
+    # Map each chapter title to its species rows.
     by_chapter: dict[str, list[GardenSpecies]] = {}
     for row in species:
         if row.story_chapter:
             by_chapter.setdefault(row.story_chapter, []).append(row)
 
+    # Map each biome key to its rows so we can surface a chapter's biomes.
+    biome_lookup: dict[str, GardenBiome] = {
+        row.biome_key: row for row in (await session.scalars(select(GardenBiome))).all()
+    }
+
     payload = []
     for chapter in chapters:
         members = by_chapter.get(chapter.title, [])
         seen = progress.get(chapter.chapter_key)
+
+        # Collect the distinct biomes represented by this chapter's species,
+        # keeping seed order.
+        seen_biomes: list[str] = []
+        biomes: list[GardenBiomeRead] = []
+        for member in members:
+            for link in member.biome_links:
+                if link.biome_key not in seen_biomes and link.biome_key in biome_lookup:
+                    seen_biomes.append(link.biome_key)
+                    biomes.append(
+                        GardenBiomeRead.model_validate(biome_lookup[link.biome_key]).model_dump(
+                            mode="json"
+                        )
+                    )
+
         payload.append(
-            {
-                "chapter_key": chapter.chapter_key,
-                "chapter_number": chapter.chapter_number,
-                "title": chapter.title,
-                "tag": chapter.tag,
-                "body": chapter.body,
-                "unlocked": any(member.asset_id in owned for member in members),
-                "read": bool(seen and seen.completed_at),
-                "species": [
+            GardenStoryChapterRead(
+                chapter_key=chapter.chapter_key,
+                chapter_number=chapter.chapter_number,
+                title=chapter.title,
+                tag=chapter.tag,
+                body=chapter.body,
+                unlocked=any(member.asset_id in owned for member in members),
+                read=bool(seen and seen.completed_at),
+                species=[
                     GardenSpeciesRead.model_validate(member).model_dump(mode="json")
                     for member in members
                 ],
-            }
+                biomes=biomes,
+            )
         )
-    return {"chapters": payload}
+    return GardenStoryRead(chapters=payload)
 
 
 # --- collection -------------------------------------------------------------

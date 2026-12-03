@@ -619,6 +619,45 @@ async def test_story_marks_unlocked_chapters(client, session, as_user):
     assert [row["asset_id"] for row in chapter["species"]] == ["tree.pine"]
 
 
+async def test_story_includes_chapter_biomes(client, session, as_user):
+    as_user()
+    biome = make_biome(biome_key="rootbound", display_name="Rootbound Woods")
+    session.scalars_results = [
+        [make_chapter()],
+        [make_species(story_chapter="The First Promise")],
+        ["tree.pine"],
+        [],
+        [biome],
+    ]
+
+    response = await client.get("/garden/story")
+
+    assert response.status_code == 200
+    chapter = response.json()["chapters"][0]
+    assert chapter["title"] == "The First Promise"
+    assert chapter["biomes"][0]["biome_key"] == "rootbound"
+    assert chapter["biomes"][0]["display_name"] == "Rootbound Woods"
+    assert chapter["species"][0]["biome_links"][0]["biome_key"] == "rootbound"
+
+
+async def test_story_chapter_is_locked_when_no_species_owned(client, session, as_user):
+    as_user()
+    session.scalars_results = [
+        [make_chapter()],
+        [make_species(story_chapter="The First Promise")],
+        [],
+        [],
+    ]
+
+    response = await client.get("/garden/story")
+
+    assert response.status_code == 200
+    chapter = response.json()["chapters"][0]
+    assert chapter["title"] == "The First Promise"
+    assert chapter["unlocked"] is False
+    assert chapter["species"] == []
+
+
 # --- equipment --------------------------------------------------------------
 
 

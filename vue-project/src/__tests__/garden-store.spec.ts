@@ -291,6 +291,21 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
           unlocked: owned.length > 0,
           read: false,
           species: CATALOG,
+          biomes: [
+            {
+              biome_key: 'rootbound',
+              display_name: 'Rootbound Woods',
+              tagline: null,
+              description: null,
+              is_secret: false,
+              sort_order: 0,
+              center_position: [0, 0, 0],
+              camera_focus: [0, 0, 0],
+              unlock_moment_threshold: null,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            },
+          ],
         },
       ],
     }

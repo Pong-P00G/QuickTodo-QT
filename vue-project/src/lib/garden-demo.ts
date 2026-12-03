@@ -395,17 +395,44 @@ export async function handleGardenDemo(
       if (!row.story_chapter) continue
       chapters.set(row.story_chapter, [...(chapters.get(row.story_chapter) ?? []), row])
     }
+    const biomeLookup = new Map<string, GardenBiome>()
+    for (const row of CATALOG) {
+      for (const link of row.biome_links) {
+        if (!biomeLookup.has(link.biome_key)) {
+          biomeLookup.set(link.biome_key, {
+            biome_key: link.biome_key,
+            display_name: link.biome_key.replace(/([a-z])([A-Z])/g, '$1 $2'),
+            tagline: null,
+            description: null,
+            is_secret: false,
+            sort_order: 0,
+            center_position: [0, 0, 0],
+            camera_focus: [0, 0, 0],
+            unlock_moment_threshold: null,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          })
+        }
+      }
+    }
     return {
-      chapters: [...chapters.entries()].map(([title, members], index) => ({
-        chapter_key: `chapter.${index + 1}`,
-        chapter_number: index + 1,
-        title,
-        tag: 'rootbound',
-        body: members[0]?.lore ?? title,
-        unlocked: members.some((member) => ownedBy(state, member.asset_id)),
-        read: false,
-        species: members,
-      })),
+      chapters: [...chapters.entries()].map(([title, members], index) => {
+        const biomeKeys = [...new Set(members.flatMap((row) => row.biome_links.map((l) => l.biome_key)))]
+        const biomes = biomeKeys
+          .map((key) => biomeLookup.get(key))
+          .filter((row): row is GardenBiome => row !== undefined)
+        return {
+          chapter_key: `chapter.${index + 1}`,
+          chapter_number: index + 1,
+          title,
+          tag: 'rootbound',
+          body: members[0]?.lore ?? title,
+          unlocked: members.some((member) => ownedBy(state, member.asset_id)),
+          read: false,
+          species: members,
+          biomes,
+        }
+      }),
     } satisfies GardenStory
   }
   if (route === '/world' && verb === 'GET') {

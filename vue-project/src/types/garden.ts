@@ -219,6 +219,7 @@ export interface GardenStoryChapter {
   unlocked: boolean
   read: boolean
   species: GardenSpecies[]
+  biomes: GardenBiome[]
 }
 
 export interface GardenStory {

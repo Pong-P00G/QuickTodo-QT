@@ -90,6 +90,8 @@ from .garden import (
     GardenWorldPlacementRead,
     GardenWorldPlacementUpdate,
     GardenWorldRead,
+    GardenStoryChapterRead,
+    GardenStoryRead,
 )
 
 __all__ = [
@@ -195,4 +197,6 @@ __all__ = [
     "GardenSupply",
     "GardenSupplyRestock",
     "GardenCurrency",
+    "GardenStoryChapterRead",
+    "GardenStoryRead",
 ]

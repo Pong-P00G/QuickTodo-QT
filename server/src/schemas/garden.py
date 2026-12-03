@@ -558,3 +558,26 @@ class GardenWorldRead(BaseModel):
     species: list[GardenSpeciesRead] = Field(default_factory=list)
     characters: list[GardenCharacterRead] = Field(default_factory=list)
     placements: list[GardenWorldPlacementRead] = Field(default_factory=list)
+
+
+# Chronicle story reads
+
+
+class GardenStoryChapterRead(BaseModel):
+    """A Chronicle chapter with the species and biomes it introduces."""
+
+    chapter_key: str
+    chapter_number: int
+    title: str
+    tag: Optional[str] = None
+    body: str
+    unlocked: bool = False
+    read: bool = False
+    species: list[GardenSpeciesRead] = Field(default_factory=list)
+    biomes: list[GardenBiomeRead] = Field(default_factory=list)
+
+
+class GardenStoryRead(BaseModel):
+    """The full Chronicle: every chapter, its species, and its biomes."""
+
+    chapters: list[GardenStoryChapterRead] = Field(default_factory=list)
