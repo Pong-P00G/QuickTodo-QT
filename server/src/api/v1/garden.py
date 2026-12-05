@@ -13,6 +13,7 @@ from ...core.database import get_db, utcnow
 from ...core.garden import (
     SPECIES_LEVELS_PER_STAGE,
     claim_daily_streak,
+    daily_shop_selection,
     give_care,
     get_or_create_profile,
     level_for_exp,
@@ -226,7 +227,10 @@ async def list_shop(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ):
-    """Purchasable species, priced by the server (Secrets never appear)."""
+    """Today's shop: 10 species from the catalog, rotating at midnight UTC.
+
+    Prices and the daily selection are server-owned; Secrets never appear.
+    """
     profile = await load_profile(session, user)
     level = level_for_exp(profile.exp or 0)
     rows = list(
@@ -241,6 +245,8 @@ async def list_shop(
             )
         ).all()
     )
+    rows = daily_shop_selection(rows, utcnow().date())
+    rows.sort(key=lambda row: (row.unlock_level or 1, row.sort_order or 0))
     return [
         {
             "item_key": f"seed.{row.asset_id.split('.', 1)[-1]}",
@@ -396,6 +402,9 @@ async def read_story(
         members = by_chapter.get(chapter.title, [])
         seen = progress.get(chapter.chapter_key)
 
+        # A chapter is unlocked when the user owns at least one of its species.
+        unlocked = any(member.asset_id in owned for member in members)
+
         # Collect the distinct biomes represented by this chapter's species,
         # keeping seed order.
         seen_biomes: list[str] = []
@@ -417,12 +426,14 @@ async def read_story(
                 title=chapter.title,
                 tag=chapter.tag,
                 body=chapter.body,
-                unlocked=any(member.asset_id in owned for member in members),
+                unlocked=unlocked,
                 read=bool(seen and seen.completed_at),
                 species=[
                     GardenSpeciesRead.model_validate(member).model_dump(mode="json")
                     for member in members
-                ],
+                ]
+                if unlocked
+                else [],
                 biomes=biomes,
             )
         )
@@ -443,6 +454,22 @@ async def buy_species(
     )
     if species is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown species")
+
+    # Only today's featured shelf is for sale; the selection is server-owned.
+    shelf = list(
+        (
+            await session.scalars(
+                select(GardenSpecies).where(
+                    GardenSpecies.is_enabled.is_(True),
+                    GardenSpecies.rarity != "secret",
+                )
+            )
+        ).all()
+    )
+    if species.asset_id not in {
+        row.asset_id for row in daily_shop_selection(shelf, utcnow().date())
+    }:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Not in today's shop")
 
     profile = await load_profile(session, user)
     result = await purchase_species(session, profile, species)

@@ -34,6 +34,7 @@ async function request<T>(
 
 export const remindersApi = {
   list: (token?: string | null) => request<Reminder[]>(token ?? null, 'GET', '/'),
+  due: (token?: string | null) => request<Reminder[]>(token ?? null, 'GET', '/due'),
   get: (token: string | null, reminderId: number) =>
     request<Reminder>(token, 'GET', `/${reminderId}`),
   create: (token: string | null, payload: ReminderCreateInput) =>

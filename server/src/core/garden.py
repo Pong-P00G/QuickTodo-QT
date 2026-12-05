@@ -17,7 +17,7 @@ import logging
 import random
 import re
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -84,6 +84,23 @@ SECRET_EXP = 250
 POINTS_PER_LEVEL = 10
 
 MOMENT_DAILY_CAP = 30
+
+# The shop stocks a rotating shelf: this many species per UTC day, reseeded at
+# midnight so every player sees the same shelf but it changes each day.
+DAILY_SHOP_SIZE = 10
+
+
+def daily_shop_selection(
+    species: list[Any], day: date, size: int = DAILY_SHOP_SIZE
+) -> list[Any]:
+    """A stable, day-seeded subset of the catalog for the shop.
+
+    Seeding from the calendar day keeps the shelf random-looking yet identical
+    across refreshes and clients for the whole day.
+    """
+    if len(species) <= size:
+        return list(species)
+    return random.Random(day.toordinal()).sample(list(species), size)
 
 # (moments, points, exp) for streak day 1..7; bonuses restart after day 7.
 STREAK_REWARDS: dict[int, tuple[int, int, int]] = {

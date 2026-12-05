@@ -10,11 +10,12 @@ import StatusTabs from '../components/StatusTabs.vue'
 import WeekStrip from '../components/WeekStrip.vue'
 import { useAuthStore } from '../stores/auth'
 import { useProjectStore } from '../stores/projects'
+import { useReminderStore } from '../stores/reminders'
 import { useTaskStore } from '../stores/task'
 import { useUiStore } from '../stores/ui'
-import { dayKey, errorMessage, formatShortDate, isOverdue, todayKey } from '../lib/format'
+import { dayKey, errorMessage, formatDue, formatShortDate, isOverdue, todayKey } from '../lib/format'
 import { completionRate, completionStreak } from '../lib/stats'
-import type { StatusFilter, Todo } from '../lib/types'
+import type { Reminder, StatusFilter, Todo } from '../lib/types'
 
 interface TaskGroup {
   id: number | null
@@ -26,6 +27,7 @@ interface TaskGroup {
 const auth = useAuthStore()
 const tasks = useTaskStore()
 const projects = useProjectStore()
+const reminderStore = useReminderStore()
 const ui = useUiStore()
 
 const today = todayKey()
@@ -323,6 +325,21 @@ const upNext = computed(() =>
     .slice(0, 4),
 )
 
+const upcomingReminders = computed(() =>
+  reminderStore.active
+    .filter((reminder) => new Date(reminder.remind_at).getTime() >= Date.now())
+    .sort((a, b) => a.remind_at.localeCompare(b.remind_at))
+    .slice(0, 3),
+)
+
+function reminderTargetLabel(reminder: Reminder): string {
+  if (reminder.project_id) {
+    return projects.byId.get(reminder.project_id)?.project_name ?? 'Project'
+  }
+  const todo = tasks.tasks.find((row) => row.todo_id === reminder.todo_id)
+  return todo?.title ?? 'Task'
+}
+
 const emptyCopy = computed(() => {
   if (status.value === 'completed') {
     return {
@@ -358,6 +375,10 @@ async function load(): Promise<void> {
     await Promise.all([
       tasks.fetchTasks(),
       projects.loaded ? Promise.resolve() : projects.fetchProjects(),
+      // Reminders are a nice-to-have on Today; never fail the day over them.
+      reminderStore.loaded
+        ? Promise.resolve()
+        : reminderStore.fetchReminders().catch(() => undefined),
     ])
   } catch (cause) {
     loadError.value = errorMessage(cause, 'Unable to load your day')
@@ -446,6 +467,42 @@ onBeforeUnmount(() => {
 
           <div class="mt-4">
             <WeekStrip v-model="selectedDay" :task-days="taskDays" />
+          </div>
+
+          <div
+            v-if="selectedDayIsToday && upcomingReminders.length"
+            class="qt-card mt-4 p-3.5"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <p class="qt-overline flex items-center gap-1.5">
+                <QtIcon name="alarm" :size="12" /> Reminders
+              </p>
+              <router-link
+                to="/reminders"
+                class="text-[0.66rem] font-medium text-ink4 transition hover:text-ink"
+              >
+                All reminders
+                <QtIcon name="arrow-right" :size="11" class="inline" />
+              </router-link>
+            </div>
+            <ul class="mt-1.5 divide-y divide-line-soft">
+              <li
+                v-for="reminder in upcomingReminders"
+                :key="reminder.reminder_id"
+                class="flex items-center gap-2 py-1.5"
+              >
+                <span class="h-1.5 w-1.5 flex-none rounded-full bg-lime-deep" aria-hidden="true" />
+                <span class="min-w-0 flex-1 truncate text-[0.76rem] font-medium text-ink2">
+                  {{ reminder.title }}
+                </span>
+                <span class="hidden max-w-[9rem] truncate text-[0.66rem] text-ink4 sm:block">
+                  {{ reminderTargetLabel(reminder) }}
+                </span>
+                <span class="flex-none font-mono text-[0.6rem] text-ink3">
+                  {{ formatDue(reminder.remind_at) }}
+                </span>
+              </li>
+            </ul>
           </div>
 
           <div class="mt-4 flex flex-wrap items-center gap-2">

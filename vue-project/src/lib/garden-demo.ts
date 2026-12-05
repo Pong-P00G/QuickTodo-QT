@@ -346,9 +346,35 @@ function ownedBy(state: DemoState, assetId: string): DemoOwned | undefined {
   return state.owned.find((row) => row.species_asset_id === assetId)
 }
 
+// Mirrors the server: 10 species per UTC day, stable across refreshes.
+const DAILY_SHOP_SIZE = 10
+
+function dailyShopSelection<T extends { asset_id: string; unlock_level: number }>(
+  rows: T[],
+): T[] {
+  if (rows.length <= DAILY_SHOP_SIZE) return rows
+  const now = new Date()
+  let seed =
+    now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate()
+  const random = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return seed / 2147483648
+  }
+  const shuffled = [...rows]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(random() * (index + 1))
+    const current = shuffled[index]
+    const target = shuffled[swap]
+    if (current === undefined || target === undefined) continue
+    shuffled[index] = target
+    shuffled[swap] = current
+  }
+  return shuffled.slice(0, DAILY_SHOP_SIZE).sort((a, b) => a.unlock_level - b.unlock_level)
+}
+
 function shopItems(state: DemoState): GardenShopItem[] {
   const level = levelFor(state.exp)
-  return CATALOG.filter((row) => !row.is_secret).map((row) => ({
+  return dailyShopSelection(CATALOG.filter((row) => !row.is_secret)).map((row) => ({
     item_key: `seed.${row.asset_id.split('.')[1]}`,
     species_asset_id: row.asset_id,
     name: row.display_name,
@@ -466,6 +492,10 @@ export async function handleGardenDemo(
     const assetId = String(body.species_asset_id ?? '')
     const entry = CATALOG.find((row) => row.asset_id === assetId)
     if (!entry) throw new Error('Unknown species')
+    const shelf = dailyShopSelection(CATALOG.filter((row) => !row.is_secret))
+    if (!shelf.some((row) => row.asset_id === assetId)) {
+      throw new Error("Not in today's shop")
+    }
     if (ownedBy(state, assetId)) throw new Error('Species already owned')
     if (levelFor(state.exp) < entry.unlock_level) throw new Error('Level locked')
     if (state.balance < entry.cost_moments) throw new Error('Not enough Moments')

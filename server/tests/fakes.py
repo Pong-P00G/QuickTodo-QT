@@ -126,8 +126,12 @@ class FakeSession:
                     row.priority = 2
                 if row.is_completed is None:
                     row.is_completed = False
+            if isinstance(row, Reminder):
+                if row.is_active is None:
+                    row.is_active = True
 
     async def commit(self):
+        await self.flush()
         self.commits += 1
 
     async def rollback(self):
@@ -243,10 +247,12 @@ def make_reminder(**overrides) -> Reminder:
         "reminder_id": 1,
         "user_id": 7,
         "todo_id": 1,
+        "project_id": None,
         "title": "Take the trash out",
         "message": "Bin goes to the curb tonight.",
         "remind_at": utcnow(),
         "is_active": True,
+        "is_daily": False,
         "sent_at": None,
         "created_at": utcnow(),
         "updated_at": utcnow(),

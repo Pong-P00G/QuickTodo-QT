@@ -4,10 +4,10 @@ The Garden rules themselves live in ``src.core.garden`` and are exercised with
 plain objects; these tests only prove the HTTP surface wires them correctly.
 """
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from src.core.database import utcnow
-from src.core.garden import exp_required
+from src.core.garden import DAILY_SHOP_SIZE, daily_shop_selection, exp_required
 from src.models.garden import (
     GardenBiome,
     GardenCharacter,
@@ -226,6 +226,7 @@ async def test_purchase_unknown_species_404(client, session, as_user):
 async def test_purchase_success_201(client, session, as_user):
     as_user()
     session.get_result = make_profile()
+    session.scalars_result = [make_species()]  # today's shelf
     # species, owned lookup, owned count, placed count, affordability, debit, grant check
     session.scalar_results = [make_species(), None, 3, 0, 10, 10, None]
 
@@ -239,9 +240,26 @@ async def test_purchase_success_201(client, session, as_user):
     assert any(row.__tablename__ == "garden_user_species" for row in session.added)
 
 
+async def test_purchase_rejects_species_off_todays_shelf(client, session, as_user):
+    as_user()
+    session.get_result = make_profile()
+    # A full shelf that does not include the requested species.
+    session.scalars_result = [
+        make_species(asset_id=f"tree.s{index}", sort_order=index) for index in range(12)
+    ]
+    session.scalar_result = make_species()
+
+    response = await client.post("/garden/items", json={"species_asset_id": "tree.pine"})
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == "Not in today's shop"
+    assert session.commits == 0
+
+
 async def test_purchase_level_locked_403(client, session, as_user):
     as_user()
     session.get_result = make_profile()
+    session.scalars_result = [make_species(asset_id="tree.maple", unlock_level=15)]
     session.scalar_results = [make_species(asset_id="tree.maple", unlock_level=15), None]
 
     response = await client.post("/garden/items", json={"species_asset_id": "tree.maple"})
@@ -560,6 +578,37 @@ async def test_shop_lists_purchasable_species(client, session, as_user):
     assert shop[1]["unlocked"] is False
 
 
+def test_daily_shop_selection_caps_and_is_stable_per_day():
+    catalog = [f"tree.species-{index}" for index in range(30)]
+
+    first = daily_shop_selection(catalog, date(2026, 12, 5))
+    repeat = daily_shop_selection(catalog, date(2026, 12, 5))
+    tomorrow = daily_shop_selection(catalog, date(2026, 12, 6))
+
+    assert len(first) == DAILY_SHOP_SIZE
+    assert first == repeat
+    assert first != tomorrow
+    assert set(first) <= set(catalog)
+
+
+async def test_shop_shows_at_most_ten_species_per_day(client, session, as_user):
+    as_user()
+    session.get_result = make_profile()
+    session.scalars_result = [
+        make_species(asset_id=f"tree.s{index}", sort_order=index) for index in range(12)
+    ]
+
+    first = await client.get("/garden/shop")
+    repeat = await client.get("/garden/shop")
+
+    assert first.status_code == 200
+    assert len(first.json()) == DAILY_SHOP_SIZE
+    assert [item["item_key"] for item in first.json()] == [
+        item["item_key"] for item in repeat.json()
+    ]
+    assert len({item["species_asset_id"] for item in first.json()}) == DAILY_SHOP_SIZE
+
+
 async def test_world_groups_species_by_biome(client, session, as_user):
     as_user()
     session.get_result = make_profile()
@@ -621,10 +670,23 @@ async def test_story_marks_unlocked_chapters(client, session, as_user):
 
 async def test_story_includes_chapter_biomes(client, session, as_user):
     as_user()
+    now = utcnow()
     biome = make_biome(biome_key="rootbound", display_name="Rootbound Woods")
+    species = make_species(
+        story_chapter="The First Promise",
+        biome_links=[
+            GardenSpeciesBiome(
+                biome_key="rootbound",
+                species_asset_id="tree.pine",
+                is_primary=True,
+                sort_order=0,
+                created_at=now,
+            )
+        ],
+    )
     session.scalars_results = [
         [make_chapter()],
-        [make_species(story_chapter="The First Promise")],
+        [species],
         ["tree.pine"],
         [],
         [biome],

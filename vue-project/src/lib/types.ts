@@ -100,28 +100,35 @@ export interface Subtask {
 export interface Reminder {
   reminder_id: number
   user_id: number
-  todo_id: number
+  todo_id: number | null
+  project_id: number | null
   title: string
   message: string | null
   remind_at: string
   is_active: boolean
+  is_daily: boolean
   sent_at: string | null
   created_at: string
   updated_at: string
 }
 
 export interface ReminderCreateInput {
-  todo_id: number
-  title: string
+  todo_id?: number | null
+  project_id?: number | null
+  title?: string | null
   message?: string | null
   remind_at: string
+  is_daily?: boolean
 }
 
 export interface ReminderUpdateInput {
+  todo_id?: number | null
+  project_id?: number | null
   title?: string
   message?: string | null
   remind_at?: string | null
   is_active?: boolean
+  is_daily?: boolean
 }
 
 export interface InsightDay {

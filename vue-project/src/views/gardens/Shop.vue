@@ -47,13 +47,17 @@ async function buy(speciesAssetId: string, name: string) {
   <section class="mx-auto w-full max-w-[1190px] px-4 py-6 sm:px-6">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p :class="overline">Seed shop</p>
+        <p :class="overline">Seed shop · daily rotation</p>
         <h1 class="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Everything is priced by the server
+          Ten seeds, fresh every day
         </h1>
         <p v-if="garden.progression" class="mt-1 text-[0.8rem] text-ink3">
           Level {{ garden.progression.level }} · {{ garden.progression.title }} · ✦
           {{ garden.momentsAvailable }}
+        </p>
+        <p class="mt-1 text-[0.76rem] text-ink4">
+          The Grove stocks {{ garden.shop.length }} seeds today. The shelf rotates at midnight
+          UTC, so plant what catches your eye before it changes.
         </p>
       </div>
       <div class="flex flex-wrap gap-2">

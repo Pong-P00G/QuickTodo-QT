@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import Navbar from './Navbar.vue'
@@ -10,15 +10,17 @@ import QtMark from './QtMark.vue'
 import { useAuthStore } from '../stores/auth'
 import { useInsightsStore } from '../stores/insights'
 import { useProjectStore } from '../stores/projects'
+import { useReminderStore } from '../stores/reminders'
 import { useTagStore } from '../stores/tags'
 import { useTaskStore } from '../stores/task'
 import { useUiStore } from '../stores/ui'
-import { initials } from '../lib/format'
+import { errorMessage, initials } from '../lib/format'
 
 const auth = useAuthStore()
 const ui = useUiStore()
 const tasks = useTaskStore()
 const projects = useProjectStore()
+const reminderStore = useReminderStore()
 const tags = useTagStore()
 const insights = useInsightsStore()
 const route = useRoute()
@@ -64,7 +66,11 @@ onMounted(() => {
   if (!auth.isAuthenticated) return
   if (!tasks.loaded) void tasks.fetchTasks().catch(() => undefined)
   if (!projects.loaded) void projects.fetchProjects().catch(() => undefined)
+  // Reminder alerts follow the user across every page of the workspace.
+  reminderStore.startAlertPolling()
 })
+
+onBeforeUnmount(() => reminderStore.stopAlertPolling())
 
 const avatarLabel = computed(() =>
   initials(auth.user?.username || auth.user?.email || 'QuickTodo'),
@@ -74,10 +80,22 @@ const inboxCount = computed(
   () => tasks.tasks.filter((task) => task.project_id === null && !task.is_completed).length,
 )
 
+const snoozeMinutes = [5, 15, 60]
+
+async function snoozeReminder(reminderId: number, minutes: number): Promise<void> {
+  try {
+    await reminderStore.snoozeAlert(reminderId, minutes)
+    ui.notify(`Snoozed for ${minutes} minutes`, 'success')
+  } catch (cause) {
+    ui.notify(errorMessage(cause, 'Could not snooze the reminder'), 'error')
+  }
+}
+
 async function signOut(): Promise<void> {
   await auth.logout()
   tasks.clearTasks()
   projects.clearProjects()
+  reminderStore.clearReminders()
   tags.clearTags()
   insights.reset()
   ui.notify('Signed out', 'info')
@@ -229,5 +247,47 @@ async function signOut(): Promise<void> {
     </main>
 
     <Navbar />
+
+    <!-- Alerts released by /reminders/due; acknowledged ones are done. -->
+    <div
+      v-if="reminderStore.alerts.length"
+      class="fixed right-4 top-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-2"
+      aria-live="assertive"
+      aria-label="Reminders"
+    >
+      <article
+        v-for="alert in reminderStore.alerts"
+        :key="alert.reminder_id"
+        class="rounded-2xl border border-line bg-white p-4 shadow-lg"
+      >
+        <p class="flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-widest text-ink4">
+          <QtIcon name="alarm" :size="12" />
+          Reminder · {{ alert.project_id ? 'Project' : 'Task' }}
+          <span v-if="alert.is_daily">· Daily</span>
+        </p>
+        <h2 class="mt-1 font-display text-sm font-semibold text-ink">{{ alert.title }}</h2>
+        <p v-if="alert.message" class="mt-1 text-[0.76rem] leading-relaxed text-ink3">
+          {{ alert.message }}
+        </p>
+        <div class="mt-3 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            class="qt-btn qt-btn-ink h-8 px-3 text-[0.72rem]"
+            @click="reminderStore.dismissAlert(alert.reminder_id)"
+          >
+            Got it
+          </button>
+          <button
+            v-for="minutes in snoozeMinutes"
+            :key="minutes"
+            type="button"
+            class="qt-btn qt-btn-outline h-8 px-2.5 text-[0.7rem]"
+            @click="snoozeReminder(alert.reminder_id, minutes)"
+          >
+            Snooze {{ minutes }}m
+          </button>
+        </div>
+      </article>
+    </div>
   </div>
 </template>

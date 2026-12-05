@@ -1,13 +1,21 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
+import PriorityMeter from '../components/PriorityMeter.vue'
 import QtIcon from '../components/QtIcon.vue'
-import TaskRow from '../components/TaskRow.vue'
 import WorkspaceLayout from '../layouts/WorkspaceLayout.vue'
 import { useProjectStore } from '../stores/projects'
 import { useTaskStore } from '../stores/task'
 import { useUiStore } from '../stores/ui'
-import { dayKey, errorMessage, formatShortDate, isOverdue, todayKey } from '../lib/format'
+import {
+  dayKey,
+  errorMessage,
+  formatShortDate,
+  isOverdue,
+  pad,
+  parseDate,
+  todayKey,
+} from '../lib/format'
 import type { Todo } from '../lib/types'
 
 const tasks = useTaskStore()
@@ -127,6 +135,21 @@ function projectName(task: Todo): string {
   return task.project_id ? projects.byId.get(task.project_id)?.project_name ?? 'Inbox' : 'Inbox'
 }
 
+function projectColor(task: Todo): string {
+  return task.project_id ? projects.byId.get(task.project_id)?.color ?? '#A1A1AA' : '#A1A1AA'
+}
+
+function timeLabel(value: string | null): string {
+  const date = parseDate(value)
+  if (!date) return '--:--'
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+function taskDotClass(task: Todo): string {
+  if (task.is_completed) return 'bg-lime-deep'
+  return isOverdue(task) ? 'bg-danger' : 'bg-ink4'
+}
+
 async function toggleTask(todoId: number): Promise<void> {
   try {
     await tasks.toggleTask(todoId)
@@ -239,10 +262,14 @@ onMounted(load)
 
     <section class="qt-card mt-3 p-4 sm:p-5">
       <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
+        <div class="min-w-0">
           <p class="qt-overline">Selected day</p>
-          <h2 class="mt-1 font-display text-lg font-semibold text-ink">{{ selectedDateLabel }}</h2>
-          <p class="mt-0.5 text-[0.76rem] text-ink3">{{ selectedLabel }}</p>
+          <h2 class="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-ink">
+            {{ selectedDateLabel }}
+          </h2>
+          <p class="mt-0.5 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-ink4">
+            {{ selectedLabel }}
+          </p>
         </div>
         <button
           type="button"
@@ -254,17 +281,105 @@ onMounted(load)
         </button>
       </div>
 
-      <div v-if="selectedTasks.length" class="mt-3 divide-y divide-line-soft">
-        <TaskRow
+      <div v-if="selectedTasks.length" class="relative mt-4">
+        <span
+          class="absolute bottom-4 left-[0.7rem] top-4 w-px bg-line sm:left-[3.9rem]"
+          aria-hidden="true"
+        />
+        <article
           v-for="task in selectedTasks"
           :key="task.todo_id"
-          :task="task"
-          :project-name="projectName(task)"
-          @toggle="toggleTask"
-          @open="ui.openDetail"
-        />
+          class="group grid grid-cols-[1.4rem_minmax(0,1fr)] items-stretch py-1 sm:grid-cols-[3.2rem_1.4rem_minmax(0,1fr)]"
+        >
+          <div class="hidden select-none pr-1 pt-3.5 text-right sm:block">
+            <p
+              class="font-mono text-[0.8rem] font-semibold leading-none tabular-nums"
+              :class="
+                task.is_completed ? 'text-ink4' : isOverdue(task) ? 'text-danger' : 'text-ink'
+              "
+            >
+              {{ timeLabel(task.due_date) }}
+            </p>
+          </div>
+
+          <div class="relative flex justify-center pt-4">
+            <span
+              class="relative z-10 h-2.5 w-2.5 rounded-full ring-4 ring-surface"
+              :class="taskDotClass(task)"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div
+            class="qt-card min-w-0 p-3 transition group-hover:border-ink4 group-hover:shadow-2"
+            :class="isOverdue(task) ? 'border-danger/30' : ''"
+          >
+            <div class="flex items-start gap-2.5">
+              <button
+                type="button"
+                role="checkbox"
+                :aria-checked="task.is_completed"
+                :aria-label="
+                  task.is_completed ? `Mark ${task.title} as to do` : `Complete ${task.title}`
+                "
+                class="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-md border-[1.5px] transition"
+                :class="
+                  task.is_completed
+                    ? 'border-ink bg-ink text-lime'
+                    : 'border-ink4 text-transparent hover:border-ink hover:text-ink'
+                "
+                @click="toggleTask(task.todo_id)"
+              >
+                <QtIcon name="check" :size="11" />
+              </button>
+
+              <button
+                type="button"
+                class="min-w-0 flex-1 text-left"
+                @click="ui.openDetail(task.todo_id)"
+              >
+                <span
+                  class="block truncate font-display text-[0.9rem] font-semibold leading-snug"
+                  :class="task.is_completed ? 'text-ink4 line-through' : 'text-ink'"
+                >
+                  {{ task.title }}
+                </span>
+                <span
+                  class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.66rem] text-ink3"
+                >
+                  <span
+                    class="h-1.5 w-1.5 flex-none rounded-full"
+                    :style="{ backgroundColor: projectColor(task) }"
+                    aria-hidden="true"
+                  />
+                  <span class="truncate">{{ projectName(task) }}</span>
+                  <span class="h-0.5 w-0.5 rounded-full bg-ink4" aria-hidden="true" />
+                  <QtIcon name="clock" :size="10" class="sm:hidden" />
+                  <span class="sm:hidden">{{ timeLabel(task.due_date) }}</span>
+                  <span
+                    v-if="task.is_completed"
+                    class="rounded-full bg-lime-wash px-1.5 py-px font-mono text-[0.5rem] font-semibold uppercase tracking-[0.06em] text-lime-ink"
+                  >
+                    Done
+                  </span>
+                  <span
+                    v-else-if="isOverdue(task)"
+                    class="rounded-full bg-danger-wash px-1.5 py-px font-mono text-[0.5rem] font-semibold uppercase tracking-[0.06em] text-danger"
+                  >
+                    Overdue
+                  </span>
+                </span>
+              </button>
+
+              <PriorityMeter :priority="task.priority" class="hidden sm:flex" />
+            </div>
+          </div>
+        </article>
       </div>
-      <p v-else class="mt-4 rounded-xl border border-dashed border-line px-4 py-8 text-center text-[0.8rem] text-ink3">
+      <p
+        v-else
+        class="mt-4 rounded-xl border border-dashed border-line px-4 py-10 text-center text-[0.8rem] text-ink3"
+      >
         Nothing scheduled. The day is clear.
       </p>
     </section>
