@@ -4,6 +4,8 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
+import { assetUrl } from '../../lib/assets'
+
 const props = defineProps<{ treeSrc: string; petSrc: string; caption?: string }>()
 const emit = defineEmits<{ error: [message: string] }>()
 const hostElement = ref<HTMLDivElement | null>(null)
@@ -133,14 +135,14 @@ async function loadEquipped() {
   contentBounds = null
   try {
     if (props.treeSrc) {
-      const gltf = await loader.loadAsync(props.treeSrc)
+      const gltf = await loader.loadAsync(assetUrl(props.treeSrc))
       if (version !== loadVersion || !scene) { disposeModel(gltf.scene); return }
       treeModel = gltf.scene
       fitModel(treeModel, 4.2, -1.6)
       scene.add(treeModel)
     }
     if (props.petSrc) {
-      const gltf = await loader.loadAsync(props.petSrc)
+      const gltf = await loader.loadAsync(assetUrl(props.petSrc))
       if (version !== loadVersion || !scene) { disposeModel(gltf.scene); return }
       petModel = gltf.scene
       fitModel(petModel, 2.15, 1.8)
