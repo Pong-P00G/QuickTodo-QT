@@ -34,6 +34,7 @@ the browser.
 | Variable | Purpose |
 | --- | --- |
 | `VITE_API_BASE_URL` | FastAPI origin, e.g. `http://localhost:8000` |
+| `VITE_ASSET_BASE_URL` | Public R2 origin for garden GLBs; empty serves `public/` |
 | `VITE_FIREBASE_API_KEY` | Web API key; also gates the whole auth UI |
 | `VITE_FIREBASE_AUTH_DOMAIN` | `<project>.firebaseapp.com`; needed for the OAuth popup |
 | `VITE_FIREBASE_PROJECT_ID` | Firebase project id |
@@ -106,6 +107,37 @@ value, when either is missing.
 | `ERR_NAME_NOT_RESOLVED ... /auth/firebase` | Bad `VITE_API_BASE_URL` | Point it at the real API origin |
 | 401 `Invalid ID token` after Google | API key/app id from another project | Re-copy the web config |
 | 401 on a fresh token; server logs "Token used too early" | API host clock runs ahead of Firebase | Sync the host clock; `token_clock_skew_seconds` (default 15s) absorbs small drift |
+
+## Garden models on Cloudflare R2
+
+Garden GLBs live in `public/garden/models` during local development. Production
+serves the same paths from R2, so the relative `model_path` values in Postgres
+and `garden_seed/` never change.
+
+1. Create an R2 bucket and attach a public custom domain (or the `r2.dev`
+   development URL for a trial run). Allow `GET` and `HEAD` from the app origin
+   in the bucket's CORS policy; the GLB loader uses `fetch`.
+2. Put the R2 credentials in `server/.env`: `R2_ACCOUNT_ID`,
+   `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` and
+   `R2_PUBLIC_BASE_URL`.
+3. Dry-run, then upload:
+
+   ```sh
+   cd server
+   uv run python scripts/sync_r2_assets.py --dry-run
+   uv run python scripts/sync_r2_assets.py
+   ```
+
+4. Set `VITE_ASSET_BASE_URL=https://assets.example.com` in the build
+   environment and redeploy. Vite bakes the value at build time, so a change
+   needs a new build.
+5. Once the deployed app renders models from R2, remove the 49 MB from the
+   repository (`git rm -r vue-project/public/garden/models`). Keep the data
+   JSON in `public/garden/data`; it is fetched from the app origin.
+
+`src/lib/assets.ts` prefixes relative paths with this base and leaves absolute
+URLs untouched. Loading happens in `GltfModelViewer`, `GardenModelThumb` and
+`GardenPersonalPlot`, so every screen resolves paths the same way.
 
 ## Customize configuration
 
