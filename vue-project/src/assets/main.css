@@ -308,28 +308,28 @@
   }
 
   .garden-shell.dark {
-    --color-ink: #f4f0d9;
-    --color-ink2: #d1d8b9;
-    --color-ink3: #aab99d;
-    --color-ink4: #718779;
-    --color-line: #789078;
-    --color-line-soft: #43584f;
-    --color-surface: #1c2d2b;
-    --color-canvas: #111c1d;
-    --color-canvas-deep: #0b1514;
-    --color-lime: #d6f36a;
-    --color-lime-deep: #a8cc55;
-    --color-lime-wash: #2b3b2b;
-    --color-lime-ink: #d6f36a;
-    --color-garden-scene: #101d20;
+    --color-ink: #e8efe6;
+    --color-ink2: #b4c5b0;
+    --color-ink3: #8aa086;
+    --color-ink4: #5c7359;
+    --color-line: #33463a;
+    --color-line-soft: #24352b;
+    --color-surface: #1a2b26;
+    --color-canvas: #101a17;
+    --color-canvas-deep: #0b1411;
+    --color-lime: #c9f05a;
+    --color-lime-deep: #95c93a;
+    --color-lime-wash: #223322;
+    --color-lime-ink: #c9f05a;
+    --color-garden-scene: #0c1716;
     --color-danger: #f2a496;
     --color-danger-wash: #3a211f;
-    --garden-shadow: rgba(0, 0, 0, 0.3);
+    --garden-shadow: rgba(0, 0, 0, 0.45);
 
     background-color: var(--color-canvas);
     background-image:
-      linear-gradient(to right, rgba(170, 207, 128, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(170, 207, 128, 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(120, 180, 120, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 180, 120, 0.04) 1px, transparent 1px);
     color: var(--color-ink);
   }
 }
@@ -340,22 +340,22 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 @layer base {
   html.dark {
-    --color-ink: #f4f0d9;
-    --color-ink2: #d1d8b9;
-    --color-ink3: #aab99d;
-    --color-ink4: #718779;
-    --color-line: #789078;
-    --color-line-soft: #43584f;
-    --color-surface: #1c2d2b;
-    --color-canvas: #111c1d;
-    --color-canvas-deep: #223633;
-    --color-lime: #d6f36a;
-    --color-lime-deep: #a8cc55;
-    --color-lime-wash: #2b3b2b;
-    --color-lime-ink: #d6f36a;
+    --color-ink: #e8efe6;
+    --color-ink2: #b4c5b0;
+    --color-ink3: #8aa086;
+    --color-ink4: #5c7359;
+    --color-line: #33463a;
+    --color-line-soft: #24352b;
+    --color-surface: #1a2b26;
+    --color-canvas: #101a17;
+    --color-canvas-deep: #162420;
+    --color-lime: #c9f05a;
+    --color-lime-deep: #95c93a;
+    --color-lime-wash: #223322;
+    --color-lime-ink: #c9f05a;
     --color-danger: #f2a496;
     --color-danger-wash: #3a211f;
-    --color-garden-scene: #101d20;
+    --color-garden-scene: #0c1716;
     color-scheme: dark;
   }
 }
