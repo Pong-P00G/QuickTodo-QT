@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import GardenFooter from '../components/garden/GardenFooter.vue'
 import GardenNavbar from '../components/garden/GardenNavbar.vue'
-import { useGardenTheme } from '../lib/garden-theme'
+import { useThemeStore } from '../stores/theme'
 
-const { dark } = useGardenTheme()
+const { dark } = useThemeStore()
 </script>
 
 <template>

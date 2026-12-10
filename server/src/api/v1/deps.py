@@ -10,6 +10,7 @@ from ...core.config import settings
 from ...core.database import get_db, utcnow
 from ...core.security import decode_access_token
 from ...models import User
+from ...models.user import PENDING_FIREBASE_UID_PREFIX
 
 logger = logging.getLogger(__name__)
 
@@ -84,22 +85,45 @@ async def ensure_user(claims: dict, session: AsyncSession) -> User:
         if not email:
             raise HTTPException(400, "Account has no email address")
 
-        user = User(
-            firebase_uid=uid,
-            email=email,
-            username=None,
-            photo_url=claims.get("picture"),
-            is_verified=bool(claims.get("email_verified")),
-        )
-        session.add(user)
-        try:
-            await session.commit()
-        except IntegrityError:
-            # two parallel first requests, or the email already exists
-            await session.rollback()
-            user = await session.scalar(select(User).where(User.firebase_uid == uid))
-            if user is None:
+        # An admin may have pre-provisioned this email; the first verified
+        # sign-in claims the row instead of colliding with its unique email.
+        pending = await session.scalar(select(User).where(User.email == email))
+        if pending is not None and pending.firebase_uid.startswith(
+            PENDING_FIREBASE_UID_PREFIX
+        ):
+            pending.firebase_uid = uid
+            pending.is_verified = bool(claims.get("email_verified"))
+            picture = claims.get("picture")
+            if picture:
+                pending.photo_url = picture
+            pending.last_login = utcnow()
+            try:
+                await session.commit()
+            except IntegrityError:
+                await session.rollback()
                 raise HTTPException(409, "Email already registered to another account")
+            user = pending
+        else:
+            if pending is not None:
+                raise HTTPException(409, "Email already registered to another account")
+            user = User(
+                firebase_uid=uid,
+                email=email,
+                username=None,
+                photo_url=claims.get("picture"),
+                is_verified=bool(claims.get("email_verified")),
+            )
+            session.add(user)
+            try:
+                await session.commit()
+            except IntegrityError:
+                # two parallel first requests, or the email already exists
+                await session.rollback()
+                user = await session.scalar(select(User).where(User.firebase_uid == uid))
+                if user is None:
+                    raise HTTPException(
+                        409, "Email already registered to another account"
+                    )
     else:
         # keep profile state in sync and record login
         user.is_verified = bool(claims.get("email_verified"))

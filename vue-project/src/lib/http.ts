@@ -1,3 +1,5 @@
+import { assetUrl } from './assets'
+
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000').replace(
   /\/+$/,
   '',
@@ -25,6 +27,16 @@ export function demoActive(): boolean {
   return demoAdapter !== null
 }
 
+/**
+ * Uploaded garden assets are served by the API, not the SPA build. They are
+ * already absolute on the API origin, so the R2 base in `assetUrl` must not
+ * prefix them again.
+ */
+export function resolveMediaUrl(path: string): string {
+  if (path.startsWith('/garden-assets/')) return `${API_BASE_URL}${path}`
+  return assetUrl(path)
+}
+
 async function readError(response: Response): Promise<string> {
   try {
     const body = (await response.json()) as { detail?: unknown }
@@ -49,7 +61,13 @@ export async function apiRequest<T>(
   }
 
   const headers = new Headers(init.headers)
-  if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+  if (
+    init.body &&
+    !(init.body instanceof FormData) &&
+    !headers.has('Content-Type')
+  ) {
+    headers.set('Content-Type', 'application/json')
+  }
   if (token) headers.set('Authorization', `Bearer ${token}`)
 
   let response: Response

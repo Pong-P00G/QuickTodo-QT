@@ -9,10 +9,11 @@ const props = withDefaults(
   { size: 32, variant: 'ink' },
 )
 
+// Tokens resolve per theme, so the mark stays visible in dark mode.
 const colors = computed(() => {
-  if (props.variant === 'reversed') return { ring: '#D9F45C', check: '#0E0E10' }
-  if (props.variant === 'accent-check') return { ring: '#0E0E10', check: '#D9F45C' }
-  return { ring: '#0E0E10', check: '#0E0E10' }
+  if (props.variant === 'reversed') return { ring: 'var(--color-lime)', check: 'var(--color-ink)' }
+  if (props.variant === 'accent-check') return { ring: 'var(--color-ink)', check: 'var(--color-lime)' }
+  return { ring: 'var(--color-ink)', check: 'var(--color-ink)' }
 })
 </script>
 

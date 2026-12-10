@@ -17,6 +17,7 @@
     "@dataconnect/generated": "file:src/dataconnect-generated",
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.21.1",
+    "chrono-node": "^2.10.3",
     "firebase": "^12.19.0",
     "pinia": "^4.0.3",
     "tailwindcss": "^4.3.5",

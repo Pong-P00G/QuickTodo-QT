@@ -7,7 +7,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
-import { assetUrl } from './assets'
+import { resolveMediaUrl } from './http'
 
 const WIDTH = 480
 const HEIGHT = 360
@@ -100,7 +100,7 @@ async function renderOnce(src: string): Promise<string> {
   let model: THREE.Object3D | null = null
   try {
     ensureRenderer()
-    const gltf = await loader.loadAsync(assetUrl(src))
+    const gltf = await loader.loadAsync(resolveMediaUrl(src))
     model = gltf.scene
     // Voxel quads are single-sided with mixed winding; without DoubleSide the
     // card thumbnails show holes through the model.

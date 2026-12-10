@@ -5,5 +5,7 @@ __pycache__/
 .coverage
 coverage.xml
 htmlcov/
+# Admin-uploaded garden models belong to the deployment, not the repo
+garden_assets/
 # Agent-loop bookkeeping stays out of commits
 .agent-loop/

@@ -34,6 +34,8 @@ export const useThemeStore = defineStore('theme', () => {
     if (typeof document === 'undefined') return
     document.documentElement.classList.toggle('dark', dark.value)
     document.documentElement.style.colorScheme = dark.value ? 'dark' : 'light'
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', dark.value ? '#111c1d' : '#f1f1f3')
   }
 
   function onSystemChange(event: MediaQueryListEvent): void {
@@ -73,5 +75,18 @@ export const useThemeStore = defineStore('theme', () => {
     setDark(!dark.value)
   }
 
-  return { dark, preference, followsSystem, init, setDark, toggle }
+  function followSystem(): void {
+    preference.value = null
+    dark.value = systemPrefersDark()
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY)
+      } catch {
+        // Storage can be blocked; the OS preference still applies.
+      }
+    }
+    apply()
+  }
+
+  return { dark, preference, followsSystem, init, setDark, toggle, followSystem }
 })

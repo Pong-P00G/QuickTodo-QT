@@ -5,6 +5,7 @@ import QtIcon from '../components/QtIcon.vue'
 import WorkspaceLayout from '../layouts/WorkspaceLayout.vue'
 import { useProjectStore } from '../stores/projects'
 import { useReminderStore } from '../stores/reminders'
+import { useAuthStore } from '../stores/auth'
 import { useTaskStore } from '../stores/task'
 import { useUiStore } from '../stores/ui'
 import {
@@ -17,7 +18,7 @@ import {
   toDatetimeLocal,
   todayKey,
 } from '../lib/format'
-import { requestNotificationPermission } from '../lib/notifications'
+import { enablePushNotifications } from '../lib/push'
 import type { Todo } from '../lib/types'
 import type { Reminder, ReminderCreateInput } from '../lib/types'
 
@@ -33,6 +34,7 @@ interface ReminderDraft {
 }
 
 const reminders = useReminderStore()
+const auth = useAuthStore()
 const tasks = useTaskStore()
 const projects = useProjectStore()
 const ui = useUiStore()
@@ -234,8 +236,9 @@ async function save(): Promise<void> {
     is_daily: draft.value.isDaily,
   }
 
-  // Ask while still inside the submit gesture, which browsers require.
-  if (!editingId.value) void requestNotificationPermission()
+  // Ask while still inside the submit gesture, which browsers require. Granting
+  // also registers this install for background pushes.
+  if (!editingId.value) void enablePushNotifications(auth)
 
   try {
     if (editingId.value) {

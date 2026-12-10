@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from typing import Annotated
 
 from pydantic import field_validator
@@ -9,7 +10,12 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://localhost:5432/todo_db"
     # Optional: only needed when the Firebase-backed API actually starts.
+    neon_database_url: str = "NEON_DATABASE"
+    # neon database
     firebase_credentials: str | None = None
+    # Alternative to a file path: the full service-account JSON as one env var
+    # (Railway/Neon style deployments have no repo file to point at).
+    firebase_credentials_json: str | None = None
     # NoDecode: keep the env value as a raw string so split_origins can parse
     # "a,b" as well as a JSON list (pydantic-settings would otherwise require JSON).
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
@@ -19,10 +25,20 @@ class Settings(BaseSettings):
     secret_key: str = "dev-only-insecure-secret-change-me"
     access_token_minutes: int = 15
     refresh_token_days: int = 30
+    # Production schema comes from `alembic upgrade head`; create_all is a
+    # local-dev convenience and must stay off in deployments.
+    auto_create_schema: bool = False
     # Firebase compares token issue times against the local clock with no leeway,
     # so a host clock a few seconds fast rejects every freshly issued token with
     # "Token used too early". Allow a small skew instead of failing sign-in.
     token_clock_skew_seconds: int = 15
+    # Admin-uploaded garden models live outside the repo build and are served
+    # read-only from /garden-assets.
+    garden_assets_dir: str = str(Path(__file__).resolve().parents[2] / "garden_assets")
+    garden_upload_max_mb: int = 50
+    # How often the server pushes due reminders through FCM. 0 disables the
+    # loop; clients still poll /reminders/due while the app is open.
+    reminder_dispatch_seconds: int = 60
     
     model_config = SettingsConfigDict (
         env_file=".env",

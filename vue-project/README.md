@@ -139,6 +139,24 @@ and `garden_seed/` never change.
 URLs untouched. Loading happens in `GltfModelViewer`, `GardenModelThumb` and
 `GardenPersonalPlot`, so every screen resolves paths the same way.
 
+### Background reminder pushes
+
+While the app is open, reminders poll from the API every 20 seconds. To also
+receive them when the app is closed, enable Cloud Messaging:
+
+1. Firebase console → **Project settings → Cloud Messaging → Web Push
+   certificates** → *Generate key pair*.
+2. Put the public key in `VITE_FIREBASE_VAPID_KEY` (copy `.env.example`).
+3. Serve the app over HTTPS (or `localhost`). Service workers and Push are not
+   available on plain HTTP.
+
+On first sign-in the app registers `firebase-messaging-sw.js`; saving a new
+reminder asks for notification permission and stores the FCM token against the
+install (`POST /devices`). The server pushes due reminders on its own schedule
+(`REMINDER_DISPATCH_SECONDS`) and marks them delivered exactly once, sharing
+that state with the in-app poll. Users who deny permission keep the in-app
+alerts only. Without a VAPID key the push code stays dormant.
+
 ## Customize configuration
 
 See [Vite Configuration Reference](https://vite.dev/config/).

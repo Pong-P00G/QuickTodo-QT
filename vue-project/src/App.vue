@@ -1,16 +1,26 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 
 import TaskSheet from './components/TaskSheet.vue'
 import TaskDetailSheet from './components/TaskDetailSheet.vue'
 import ToastStack from './components/ToastStack.vue'
+import { syncPushToken } from './lib/push'
 import { useAuthStore } from './stores/auth'
 
 const auth = useAuthStore()
 
-onMounted(() => {
-  void auth.init()
+onMounted(async () => {
+  await auth.init()
+  // Registers silently when notification permission was granted earlier.
+  void syncPushToken(auth)
 })
+
+watch(
+  () => auth.isAuthenticated,
+  (signedIn) => {
+    if (signedIn) void syncPushToken(auth)
+  },
+)
 </script>
 
 <template>

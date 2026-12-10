@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from typing import Optional
 from enum import Enum
 
@@ -60,8 +60,56 @@ class UserAdminRead(UserRead):
     so support staff can cross-reference with Firebase Console.
     """
     firebase_uid: str
+
+
+# Admin only — a pre-provisioned account. The firebase_uid stays pending until
+# the owner signs in with that email for the first time.
+class UserAdminCreate(BaseModel):
+    email: EmailStr
+    username: Optional[str] = Field(None, min_length=1, max_length=50)
+    role: UserRole = UserRole.USER
+    is_active: bool = True
+
+
+# Admin only — fields an admin may change on another user
+class UserAdminUpdate(BaseModel):
+    """
+    Profile, role and account-state management from the admin dashboard.
+    All optional; only sent fields are applied.
+    """
+    email: Optional[EmailStr] = None
+    username: Optional[str] = Field(None, min_length=1, max_length=50)
+    photo_url: Optional[str] = Field(None, max_length=500)
+    is_verified: Optional[bool] = None
+    role: Optional[UserRole] = None
+    is_active: Optional[bool] = None
     
     
+
+# Admin only — one user plus their workspace footprint
+class AdminUserDetail(UserAdminRead):
+    todo_count: int
+    open_todo_count: int
+    completed_todo_count: int
+    overdue_todo_count: int
+    project_count: int
+    tag_count: int
+    reminder_count: int
+
+
+# Admin only — workspace totals for the dashboard overview
+class AdminStats(BaseModel):
+    total_users: int
+    active_users: int
+    disabled_users: int
+    admin_users: int
+    new_users_7d: int
+    total_todos: int
+    completed_todos: int
+    overdue_todos: int
+    active_reminders: int
+    active_projects: int
+
 
 # Internal / service use only
 class UserInDB(UserBase):

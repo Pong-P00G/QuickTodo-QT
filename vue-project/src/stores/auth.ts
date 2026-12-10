@@ -322,6 +322,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated,
     displayName,
     init,
+    getDeviceId,
     signIn,
     signUp,
     signInWithGoogle,

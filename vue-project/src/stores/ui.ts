@@ -17,6 +17,17 @@ export const useUiStore = defineStore('ui', () => {
   const editingTaskId = ref<number | null>(null)
   const detailTaskId = ref<number | null>(null)
   const draftDueDate = ref<string | null>(null)
+  const shortcutsHelpOpen = ref(false)
+  // Bumped whenever a shortcut asks the navbar to focus its search field.
+  const searchFocusTick = ref(0)
+
+  function toggleShortcutsHelp(): void {
+    shortcutsHelpOpen.value = !shortcutsHelpOpen.value
+  }
+
+  function requestSearchFocus(): void {
+    searchFocusTick.value += 1
+  }
 
   let nextToastId = 1
 
@@ -91,5 +102,9 @@ export const useUiStore = defineStore('ui', () => {
     openDetail,
     closeDetail,
     closeAllSheets,
+    shortcutsHelpOpen,
+    toggleShortcutsHelp,
+    searchFocusTick,
+    requestSearchFocus,
   }
 })

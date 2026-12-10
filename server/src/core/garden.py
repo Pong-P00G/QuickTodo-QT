@@ -472,6 +472,9 @@ async def seed_catalog(session: AsyncSession) -> None:
         if row is None:
             row = GardenSpecies(asset_id=entry["asset_id"])
             session.add(row)
+            # Visibility is operator-controlled: the admin dashboard can hide a
+            # species, and a reboot must not switch it back on.
+            row.is_enabled = True
         x, y, z = _position3(entry.get("position"))
         row.display_name = entry["name"]
         row.category = entry["category"]
@@ -496,7 +499,6 @@ async def seed_catalog(session: AsyncSession) -> None:
             "icon": entry.get("icon"),
             "care_interval_hours": DEFAULT_CARE_INTERVAL_HOURS,
         }
-        row.is_enabled = True
         row.sort_order = order
     await session.flush()
 

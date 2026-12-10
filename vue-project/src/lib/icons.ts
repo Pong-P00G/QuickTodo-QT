@@ -49,6 +49,11 @@ export const icons = {
     '<path d="M3 10.6h3.4a3.6 3.6 0 0 0 7.2 0H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 10.6 5.6 3.4h8.8L17 10.6V15a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 15z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   alarm:
     '<circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 5v6M6 10h8M9 14a1 1 0 0 1-2 0 1 1 0 0 1 2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  bell: '<path d="M10 2.8a5.4 5.4 0 0 1 5.4 5.4c0 3.1 1.2 4.4 2.2 5.4H2.4c1-1 2.2-2.3 2.2-5.4A5.4 5.4 0 0 1 10 2.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.3 16a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  gear: '<circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.8v2.4M10 14.8v2.4M2.8 10h2.4M14.8 10h2.4M4.9 4.9l1.7 1.7M13.4 13.4l1.7 1.7M15.1 4.9l-1.7 1.7M6.6 13.4l-1.7 1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  shield: '<path d="M10 2.6 16.4 4.8v5.4c0 4-2.6 6.3-6.4 7.2-3.8-.9-6.4-3.2-6.4-7.2V4.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m7.2 10 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  smartphone: '<rect x="5" y="2.4" width="10" height="15.2" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M9 15h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  sliders: '<path d="M3.5 6h5M14.5 6h2M3.5 14h2M11.5 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="11.5" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8.5" cy="14" r="2" stroke="currentColor" stroke-width="1.5"/>',
 } as const
 
 export type IconName = keyof typeof icons

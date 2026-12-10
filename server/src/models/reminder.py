@@ -1,5 +1,5 @@
 # models/reminder.py
-from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import relationship
 
 from ..core.database import Base, utcnow
@@ -7,6 +7,8 @@ from ..core.database import Base, utcnow
 
 class Reminder(Base):
     __tablename__ = "reminders"
+    # Backs the client's /reminders/due poll; created by migration e3a1c7d9f4b2.
+    __table_args__ = (Index("ix_reminders_user_due", "user_id", "remind_at"),)
 
     reminder_id = Column(Integer, primary_key=True, autoincrement=True)
     # A reminder watches exactly one thing: a task or a whole project.
