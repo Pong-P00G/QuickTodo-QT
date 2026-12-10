@@ -18,7 +18,11 @@ class Settings(BaseSettings):
     firebase_credentials_json: str | None = None
     # NoDecode: keep the env value as a raw string so split_origins can parse
     # "a,b" as well as a JSON list (pydantic-settings would otherwise require JSON).
-    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
+    # CI runs against 127.0.0.1:3000; include both localhost and 127.0.0.1.
+    cors_origins: Annotated[list[str], NoDecode] = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
     cookie_secure: bool = False
     debug: bool = False
     # Signs the API's own access tokens. Override in every real deployment.
