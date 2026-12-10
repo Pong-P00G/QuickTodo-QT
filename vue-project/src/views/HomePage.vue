@@ -397,11 +397,8 @@ function onShortcut(event: KeyboardEvent): void {
   const tag = (document.activeElement?.tagName ?? '').toLowerCase()
   if (['input', 'textarea', 'select'].includes(tag)) return
   if (event.metaKey || event.ctrlKey || event.altKey) return
-  const key = event.key.toLowerCase()
-  if (key === 'n') {
-    event.preventDefault()
-    ui.openCreate()
-  } else if (key === 'f') {
+  // 'n' (new task) and '?' (help) are global; only the focus timer lives here.
+  if (event.key.toLowerCase() === 'f') {
     event.preventDefault()
     toggleFocusPause()
   }
@@ -859,11 +856,15 @@ onBeforeUnmount(() => {
               </div>
               <div class="flex items-center justify-between">
                 <span>Search</span>
-                <kbd class="rounded border border-line bg-surface px-1.5 py-px font-mono text-[0.6rem]">⌘K</kbd>
+                <kbd class="rounded border border-line bg-surface px-1.5 py-px font-mono text-[0.6rem]">/</kbd>
               </div>
               <div class="flex items-center justify-between">
                 <span>Focus</span>
                 <kbd class="rounded border border-line bg-surface px-1.5 py-px font-mono text-[0.6rem]">F</kbd>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>All shortcuts</span>
+                <kbd class="rounded border border-line bg-surface px-1.5 py-px font-mono text-[0.6rem]">?</kbd>
               </div>
             </div>
           </div>

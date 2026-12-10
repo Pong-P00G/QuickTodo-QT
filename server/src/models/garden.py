@@ -43,7 +43,6 @@ class GardenBiome(Base):
             "unlock_moment_threshold IS NULL OR unlock_moment_threshold >= 0",
             name="ck_garden_biomes_unlock_threshold",
         ),
-        {"schema": "public"},
     )
 
     biome_key = Column(String(40), primary_key=True)
@@ -73,7 +72,6 @@ class GardenSceneAsset(Base):
             "asset_type IN ('world','environment','prop','portal')",
             name="ck_garden_scene_asset_type",
         ),
-        {"schema": "public"},
     )
 
     asset_key = Column(String(100), primary_key=True)
@@ -89,7 +87,6 @@ class GardenSceneAsset(Base):
 
 class GardenChronicleChapter(Base):
     __tablename__ = "garden_chronicle_chapters"
-    __table_args__ = ({"schema": "public"},)
 
     chapter_key = Column(String(60), primary_key=True)
     chapter_number = Column(SmallInteger, nullable=False, unique=True)
@@ -117,7 +114,6 @@ class GardenSpecies(Base):
         CheckConstraint("cost_moments >= 0 AND cost_points >= 0", name="ck_garden_species_prices"),
         CheckConstraint("sell_value >= 0", name="ck_garden_species_sell_value"),
         Index("ix_garden_species_category_rarity", "category", "rarity", "sort_order"),
-        {"schema": "public"},
     )
 
     asset_id = Column(String(100), primary_key=True)
@@ -160,11 +156,10 @@ class GardenSpeciesBiome(Base):
             unique=True,
             postgresql_where=text("is_primary = TRUE"),
         ),
-        {"schema": "public"},
     )
 
-    biome_key = Column(String(40), ForeignKey("public.garden_biomes.biome_key", ondelete="CASCADE"), primary_key=True)
-    species_asset_id = Column(String(100), ForeignKey("public.garden_species.asset_id", ondelete="CASCADE"), primary_key=True)
+    biome_key = Column(String(40), ForeignKey("garden_biomes.biome_key", ondelete="CASCADE"), primary_key=True)
+    species_asset_id = Column(String(100), ForeignKey("garden_species.asset_id", ondelete="CASCADE"), primary_key=True)
     is_primary = Column(Boolean, nullable=False, default=False, server_default=text("FALSE"))
     sort_order = Column(SmallInteger, nullable=False, default=0, server_default=text("0"))
     created_at = Column(DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now())
@@ -188,11 +183,10 @@ class GardenGrowthStage(Base):
             name="ck_garden_growth_counts",
         ),
         Index("ix_garden_growth_stages_species_threshold", "species_asset_id", "moment_threshold"),
-        {"schema": "public"},
     )
 
     asset_id = Column(String(140), primary_key=True)
-    species_asset_id = Column(String(100), ForeignKey("public.garden_species.asset_id", ondelete="CASCADE"), nullable=False)
+    species_asset_id = Column(String(100), ForeignKey("garden_species.asset_id", ondelete="CASCADE"), nullable=False)
     stage_index = Column(SmallInteger, nullable=False)
     stage_key = Column(String(80), nullable=False)
     display_name = Column(String(100), nullable=False)
@@ -215,7 +209,6 @@ class GardenGrowthStage(Base):
 
 class GardenCharacter(Base):
     __tablename__ = "garden_characters"
-    __table_args__ = ({"schema": "public"},)
 
     character_id = Column(String(100), primary_key=True)
     display_name = Column(String(120), nullable=False)
@@ -224,7 +217,7 @@ class GardenCharacter(Base):
     lore = Column(Text, nullable=True)
     visual_interpretation = Column(Text, nullable=True)
     model_path = Column(Text, nullable=False)
-    default_biome_key = Column(String(40), ForeignKey("public.garden_biomes.biome_key", ondelete="SET NULL"), nullable=True)
+    default_biome_key = Column(String(40), ForeignKey("garden_biomes.biome_key", ondelete="SET NULL"), nullable=True)
     default_world_position = Column(JSONB, nullable=False, default=lambda: [0, 0, 0], server_default=text("'[0,0,0]'::jsonb"))
     is_active = Column(Boolean, nullable=False, default=True, server_default=text("TRUE"))
     metadata_json = Column("metadata", JSONB, nullable=False, default=dict, server_default=text("'{}'::jsonb"))
@@ -250,11 +243,10 @@ class GardenUserProfile(Base):
             "supply_purchases_today >= 0 AND sales_today >= 0",
             name="ck_garden_profile_economy_counters",
         ),
-        {"schema": "public"},
     )
 
     user_id = Column(Integer, ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True)
-    current_biome_key = Column(String(40), ForeignKey("public.garden_biomes.biome_key", ondelete="RESTRICT"), nullable=False, default="rootbound", server_default=text("'rootbound'"))
+    current_biome_key = Column(String(40), ForeignKey("garden_biomes.biome_key", ondelete="RESTRICT"), nullable=False, default="rootbound", server_default=text("'rootbound'"))
     # Garden state (architecture 08, garden_state): level is derived from exp.
     exp = Column(Integer, nullable=False, default=0, server_default=text("0"))
     points = Column(Integer, nullable=False, default=0, server_default=text("0"))
@@ -287,10 +279,9 @@ class GardenUserProfile(Base):
 
 class GardenUserBiome(Base):
     __tablename__ = "garden_user_biomes"
-    __table_args__ = ({"schema": "public"},)
 
     user_id = Column(Integer, ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True)
-    biome_key = Column(String(40), ForeignKey("public.garden_biomes.biome_key", ondelete="RESTRICT"), primary_key=True)
+    biome_key = Column(String(40), ForeignKey("garden_biomes.biome_key", ondelete="RESTRICT"), primary_key=True)
     unlocked_at = Column(DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now())
     unlock_source = Column(String(40), nullable=False, default="starter", server_default=text("'starter'"))
 
@@ -306,11 +297,10 @@ class GardenUserSpecies(Base):
             name="ck_garden_acquisition_type",
         ),
         Index("ix_garden_user_species_user_acquired", "user_id", text("acquired_at DESC")),
-        {"schema": "public"},
     )
 
     user_id = Column(Integer, ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True)
-    species_asset_id = Column(String(100), ForeignKey("public.garden_species.asset_id", ondelete="RESTRICT"), primary_key=True)
+    species_asset_id = Column(String(100), ForeignKey("garden_species.asset_id", ondelete="RESTRICT"), primary_key=True)
     acquisition_type = Column(String(24), nullable=False, default="discovery", server_default=text("'discovery'"))
     acquired_at = Column(DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now())
     is_favorite = Column(Boolean, nullable=False, default=False, server_default=text("FALSE"))
@@ -329,12 +319,11 @@ class GardenSpeciesProgress(Base):
     __table_args__ = (
         ForeignKeyConstraint(
             ["user_id", "species_asset_id"],
-            ["public.garden_user_species.user_id", "public.garden_user_species.species_asset_id"],
+            ["garden_user_species.user_id", "garden_user_species.species_asset_id"],
             ondelete="CASCADE",
             name="fk_garden_progress_owned_species",
         ),
         CheckConstraint("growth_moments >= 0", name="ck_garden_species_growth_nonnegative"),
-        {"schema": "public"},
     )
 
     user_id = Column(Integer, primary_key=True)
@@ -358,11 +347,10 @@ class GardenUserEquipment(Base):
         CheckConstraint("slot_type IN ('tree','pet')", name="ck_garden_equipment_slot"),
         ForeignKeyConstraint(
             ["user_id", "species_asset_id"],
-            ["public.garden_user_species.user_id", "public.garden_user_species.species_asset_id"],
+            ["garden_user_species.user_id", "garden_user_species.species_asset_id"],
             ondelete="CASCADE",
             name="fk_garden_equipment_owned_species",
         ),
-        {"schema": "public"},
     )
 
     user_id = Column(Integer, ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True)
@@ -384,7 +372,6 @@ class GardenMomentTransaction(Base):
         ),
         Index("ix_garden_moment_transactions_user_created", "user_id", text("created_at DESC")),
         Index("ix_garden_moment_transactions_todo", "todo_id", postgresql_where=text("todo_id IS NOT NULL")),
-        {"schema": "public"},
     )
 
     moment_transaction_id = Column(BigInteger, primary_key=True, autoincrement=True)
@@ -407,14 +394,13 @@ class GardenGrowthContribution(Base):
         CheckConstraint("amount > 0", name="ck_garden_growth_contribution_positive"),
         ForeignKeyConstraint(
             ["user_id", "species_asset_id"],
-            ["public.garden_species_progress.user_id", "public.garden_species_progress.species_asset_id"],
+            ["garden_species_progress.user_id", "garden_species_progress.species_asset_id"],
             ondelete="CASCADE",
             name="fk_garden_contribution_progress",
         ),
-        {"schema": "public"},
     )
 
-    moment_transaction_id = Column(BigInteger, ForeignKey("public.garden_moment_transactions.moment_transaction_id", ondelete="CASCADE"), primary_key=True)
+    moment_transaction_id = Column(BigInteger, ForeignKey("garden_moment_transactions.moment_transaction_id", ondelete="CASCADE"), primary_key=True)
     species_asset_id = Column(String(100), primary_key=True)
     user_id = Column(Integer, nullable=False)
     amount = Column(Integer, nullable=False)
@@ -432,17 +418,16 @@ class GardenWorldPlacement(Base):
         CheckConstraint("placement_slot IN ('tree','pet')", name="ck_garden_placement_slot"),
         ForeignKeyConstraint(
             ["user_id", "species_asset_id"],
-            ["public.garden_user_species.user_id", "public.garden_user_species.species_asset_id"],
+            ["garden_user_species.user_id", "garden_user_species.species_asset_id"],
             ondelete="CASCADE",
             name="fk_garden_placement_owned_species",
         ),
         Index("ix_garden_world_placements_user_biome", "user_id", "biome_key", "sort_order"),
-        {"schema": "public"},
     )
 
     placement_id = Column(BigInteger, primary_key=True, autoincrement=True)
     user_id = Column(Integer, nullable=False)
-    biome_key = Column(String(40), ForeignKey("public.garden_biomes.biome_key", ondelete="RESTRICT"), nullable=False)
+    biome_key = Column(String(40), ForeignKey("garden_biomes.biome_key", ondelete="RESTRICT"), nullable=False)
     species_asset_id = Column(String(100), nullable=False)
     placement_slot = Column(String(8), nullable=False)
     position_x = Column(Numeric(10, 3), nullable=False, default=0, server_default=text("0"))
@@ -461,10 +446,9 @@ class GardenWorldPlacement(Base):
 
 class GardenUserChronicleProgress(Base):
     __tablename__ = "garden_user_chronicle_progress"
-    __table_args__ = ({"schema": "public"},)
 
     user_id = Column(Integer, ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True)
-    chapter_key = Column(String(60), ForeignKey("public.garden_chronicle_chapters.chapter_key", ondelete="CASCADE"), primary_key=True)
+    chapter_key = Column(String(60), ForeignKey("garden_chronicle_chapters.chapter_key", ondelete="CASCADE"), primary_key=True)
     unlocked_at = Column(DateTime(timezone=True), nullable=True)
     first_read_at = Column(DateTime(timezone=True), nullable=True)
     last_read_at = Column(DateTime(timezone=True), nullable=True)

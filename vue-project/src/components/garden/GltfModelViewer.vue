@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
-import { assetUrl } from '../../lib/assets'
+import { resolveMediaUrl } from '../../lib/http'
 
 const props = withDefaults(defineProps<{
   src: string
@@ -144,7 +144,7 @@ async function loadModel(src: string) {
   loading.value = true
   errorMessage.value = null
   try {
-    const gltf = await loader.loadAsync(assetUrl(src))
+    const gltf = await loader.loadAsync(resolveMediaUrl(src))
     if (version !== requestVersion || !scene) {
       disposeObject(gltf.scene)
       return
@@ -214,7 +214,9 @@ onMounted(() => {
     controls = new OrbitControls(camera, renderer.domElement)
     controls.enableDamping = true
     controls.dampingFactor = 0.06
-    controls.autoRotate = props.autoRotate
+    // The idle spin is decorative; honor prefers-reduced-motion.
+    controls.autoRotate =
+      props.autoRotate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     controls.autoRotateSpeed = 1.15
     controls.minDistance = 2.4
     controls.maxDistance = 9

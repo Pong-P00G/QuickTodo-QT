@@ -191,7 +191,8 @@ onMounted(() => {
     controls = new OrbitControls(camera, renderer.domElement)
     controls.target.set(0, 1.5, 0)
     controls.enableDamping = true
-    controls.autoRotate = true
+    // The idle spin is decorative; honor prefers-reduced-motion.
+    controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     controls.autoRotateSpeed = 0.45
     controls.minDistance = 7
     controls.maxDistance = 22

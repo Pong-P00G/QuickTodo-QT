@@ -8,6 +8,7 @@ import { useTagStore } from '../stores/tags'
 import { useTaskStore } from '../stores/task'
 import { useUiStore } from '../stores/ui'
 import { errorMessage, fromDatetimeLocal, toDatetimeLocal } from '../lib/format'
+import { containsDatePhrase, parseDueDate } from '../lib/nlpDate'
 import type { Priority } from '../lib/types'
 
 const ui = useUiStore()
@@ -50,8 +51,21 @@ function setDue(offsetDays: number | null): void {
   form.due = toDatetimeLocal(date.toISOString())
 }
 
+// Natural-language due dates: "tomorrow 3pm", "fri", "in 2 days" → picker value.
+const duePhrase = ref('')
+const duePhraseParsed = computed(() => containsDatePhrase(duePhrase.value))
+
+function applyDuePhrase(): void {
+  const parsed = parseDueDate(duePhrase.value)
+  if (parsed !== null) {
+    form.due = parsed
+    duePhrase.value = ''
+  }
+}
+
 function hydrate(): void {
   titleError.value = false
+  duePhrase.value = ''
   const task = editingTask.value
   if (task) {
     form.title = task.title
@@ -227,6 +241,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                     <QtIcon name="x" :size="14" />
                   </button>
                 </div>
+                <div class="mt-2 flex items-center gap-2">
+                  <input
+                    v-model="duePhrase"
+                    type="text"
+                    class="qt-input !py-1.5 !text-[0.78rem]"
+                    placeholder='e.g. tomorrow 3pm…'
+                    aria-label="Set a due date in natural language"
+                    @keydown.enter.prevent="applyDuePhrase"
+                  />
+                </div>
+                <p v-if="duePhrase && !duePhraseParsed" class="mt-1 text-[0.7rem] text-ink4">
+                  No date phrase detected yet — press Enter after “tomorrow 9am”, “fri”, “in 2 days”.
+                </p>
                 <div class="mt-2 flex flex-wrap gap-1.5">
                   <button
                     type="button"

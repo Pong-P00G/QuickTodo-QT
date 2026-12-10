@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import Navbar from './Navbar.vue'
+import ShortcutHelp from './ShortcutHelp.vue'
 import WorkspaceNavbar from './WorkspaceNavbar.vue'
 import type { IconName } from '../lib/icons'
 import QtIcon from './QtIcon.vue'
@@ -15,6 +16,7 @@ import { useTagStore } from '../stores/tags'
 import { useTaskStore } from '../stores/task'
 import { useUiStore } from '../stores/ui'
 import { errorMessage, initials } from '../lib/format'
+import { ShortcutRegistry, isTypingContext } from '../lib/shortcuts'
 
 const auth = useAuthStore()
 const ui = useUiStore()
@@ -101,6 +103,48 @@ async function signOut(): Promise<void> {
   ui.notify('Signed out', 'info')
   await router.push('/')
 }
+
+// ── Global keyboard shortcuts ──────────────────────────────────────────────
+// Registered once here so they work on every workspace page. Multi-key
+// sequences ("g h") live in the registry; page-local chords (f, j/k on the
+// task list) stay with their pages.
+const shortcuts = new ShortcutRegistry()
+
+function go(path: string): (event: KeyboardEvent) => void {
+  return (event) => {
+    event.preventDefault()
+    void router.push(path)
+  }
+}
+
+shortcuts.register(
+  { chord: 'g h', handler: go('/home') },
+  { chord: 'g p', handler: go('/projects') },
+  { chord: 'g c', handler: go('/calendar') },
+  { chord: 'g i', handler: go('/inbox') },
+  { chord: 'g t', handler: go('/templates') },
+  { chord: 'g g', handler: go('/garden/garden') },
+  { chord: '/', handler: (event) => { event.preventDefault(); ui.requestSearchFocus() } },
+  { chord: 'mod+k', handler: (event) => { event.preventDefault(); ui.requestSearchFocus() } },
+  { chord: 'n', handler: (event) => { event.preventDefault(); ui.openCreate() } },
+  { chord: '?', handler: (event) => { event.preventDefault(); ui.toggleShortcutsHelp() } },
+  {
+    chord: 'escape',
+    handler: () => {
+      if (ui.shortcutsHelpOpen) ui.toggleShortcutsHelp()
+    },
+  },
+)
+
+function onKeydown(event: KeyboardEvent): void {
+  shortcuts.handleKeydown(event, isTypingContext(event.target))
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  shortcuts.reset()
+})
 </script>
 
 <template>
@@ -247,6 +291,8 @@ async function signOut(): Promise<void> {
     </main>
 
     <Navbar />
+
+    <ShortcutHelp />
 
     <!-- Alerts released by /reminders/due; acknowledged ones are done. -->
     <div

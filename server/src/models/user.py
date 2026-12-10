@@ -8,6 +8,11 @@ class UserRoleEnum(str, enum.Enum):
     ADMIN = "admin"
     USER = "user"
 
+
+# Pre-provisioned accounts get a placeholder uid; the first Firebase sign-in
+# with that email adopts the row and swaps in the real uid.
+PENDING_FIREBASE_UID_PREFIX = "pending:"
+
 class User(Base):
     __tablename__ = "users"
 

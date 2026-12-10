@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import QtIcon from './QtIcon.vue'
+import { useAuthStore } from '../stores/auth'
 import { useGardenStore } from '../stores/garden'
 import { useTaskStore } from '../stores/task'
 import { useThemeStore } from '../stores/theme'
@@ -14,6 +15,7 @@ const tasks = useTaskStore()
 const ui = useUiStore()
 const garden = useGardenStore()
 const theme = useThemeStore()
+const auth = useAuthStore()
 
 const onToday = computed(() => route.name === 'home')
 const boardActive = computed(() => ui.taskView === 'board')
@@ -40,19 +42,22 @@ function pick(todoId: number): void {
   open.value = false
 }
 
-function onKeydown(event: KeyboardEvent): void {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault()
-    input.value?.focus()
-    open.value = true
-  }
+function focusSearch(): void {
+  input.value?.focus()
+  open.value = true
 }
 
+// "/" and ⌘K anywhere in the workspace land here via the ui store.
+watch(
+  () => ui.searchFocusTick,
+  (tick) => {
+    if (tick > 0) focusSearch()
+  },
+)
+
 onMounted(() => {
-  window.addEventListener('keydown', onKeydown)
   if (!garden.state) void garden.load()
 })
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
@@ -117,6 +122,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       </div>
 
       <div class="ml-auto flex flex-none items-center gap-2">
+        <router-link
+          v-if="auth.user?.role === 'admin'"
+          to="/admin"
+          class="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.06em] text-ink3 transition hover:border-ink4 hover:text-ink md:inline-flex"
+          aria-label="Open the Admin dashboard"
+        >
+          Admin
+        </router-link>
         <router-link
           to="/garden/garden"
           class="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.06em] text-ink3 transition hover:border-ink4 hover:text-ink md:inline-flex"

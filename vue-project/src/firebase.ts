@@ -1,5 +1,6 @@
 import { initializeApp, type FirebaseApp, type FirebaseOptions } from 'firebase/app'
 import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth'
+import { getMessaging, type Messaging } from 'firebase/messaging'
 
 // The Firebase web config is public, so it can live in the bundle. Env vars win
 // so the same build can be pointed at another Firebase project without a code change.
@@ -14,6 +15,7 @@ const firebaseConfig: FirebaseOptions = {
 
 export const firebaseApiKey = firebaseConfig.apiKey
 export const firebaseConfigured = Boolean(firebaseApiKey)
+export const firebaseWebConfig = firebaseConfig
 
 const app: FirebaseApp | null = firebaseConfigured ? initializeApp(firebaseConfig) : null
 
@@ -34,6 +36,21 @@ export function getFirebaseAuth(): Auth | null {
   if (!app) return null
   if (!authInstance) authInstance = getAuth(app)
   return authInstance
+}
+
+let messagingInstance: Messaging | null = null
+
+/** Messaging is only needed for push; browsers without it throw on setup. */
+export function getFirebaseMessaging(): Messaging | null {
+  if (!app) return null
+  if (!messagingInstance) {
+    try {
+      messagingInstance = getMessaging(app)
+    } catch {
+      return null
+    }
+  }
+  return messagingInstance
 }
 
 export const googleProvider = new GoogleAuthProvider()

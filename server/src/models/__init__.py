@@ -1,3 +1,4 @@
+from .admin_audit import AdminAuditLog
 from .user import User, UserRoleEnum
 from .project import Project
 from .tag import Tag, TodoTag
@@ -29,6 +30,7 @@ from .garden import (
 __all__ = [
     "User",
     "UserRoleEnum",
+    "AdminAuditLog",
     "Project",
     "Tag",
     "TodoTag",

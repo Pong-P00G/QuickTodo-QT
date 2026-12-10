@@ -1,7 +1,7 @@
 """reminders can watch a project, and fire alerts by due time
 
 Revision ID: e3a1c7d9f4b2
-Revises: b2f5d8c1a9e4
+Revises: c7f2a9d4e8b1
 Create Date: 2026-12-05 10:00:00.000000
 
 A reminder now targets either a task or a project, so ``todo_id`` becomes
@@ -16,7 +16,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision: str = 'e3a1c7d9f4b2'
-down_revision: Union[str, Sequence[str], None] = 'b2f5d8c1a9e4'
+down_revision: Union[str, Sequence[str], None] = 'c7f2a9d4e8b1'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

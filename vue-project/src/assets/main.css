@@ -200,6 +200,21 @@
     box-shadow: var(--shadow-1);
   }
 
+  /* Admin tables: the last column is always actions, so lean the left edge on
+     touch screens to show there's more sideways. The tint hints the scroll. */
+  .admin-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  @media (max-width: 639px) {
+    .admin-scroll {
+      box-shadow: inset -1.25rem 0 1rem -1.25rem var(--color-line);
+    }
+  }
+
   .qt-overline {
     font-family: var(--font-mono);
     font-size: 0.63rem;
@@ -258,7 +273,98 @@
   background-size: 16px 16px;
 }
 
+/* Admin "garden ledger": pine ink and sprout lime on warm paper.
+   Scoped tokens repaint every admin page without touching shared ones. */
+@layer base {
+  .admin-shell {
+    --color-ink: #1d302d;
+    --color-ink2: #3d5148;
+    --color-ink3: #65766a;
+    --color-ink4: #8a987f;
+    --color-line: #c9cdb4;
+    --color-line-soft: #ddd9c4;
+    --color-surface: #fffdf4;
+    --color-canvas: #ece8d8;
+    --color-canvas-deep: #ddd8c2;
+    --color-lime: #d6f36a;
+    --color-lime-deep: #91b742;
+    --color-lime-wash: #eaf2d0;
+    --color-lime-ink: #48633b;
+    --color-danger: #b3261e;
+    --color-danger-wash: #fdedeb;
+    --shadow-1: 0 1px 2px rgb(29 48 45 / 0.05), 0 8px 24px rgb(29 48 45 / 0.06);
+    color-scheme: light;
+  }
+
+  html.dark .admin-shell {
+    --color-ink: #eef3e2;
+    --color-ink2: #cdd8bd;
+    --color-ink3: #9db08f;
+    --color-ink4: #71816e;
+    --color-line: #3a4f45;
+    --color-line-soft: #2c3f36;
+    --color-surface: #1e2f2a;
+    --color-canvas: #121f1b;
+    --color-canvas-deep: #0d1815;
+    --color-lime: #d6f36a;
+    --color-lime-deep: #a8cc55;
+    --color-lime-wash: #2b3b2b;
+    --color-lime-ink: #d6f36a;
+    --color-danger: #f2a496;
+    --color-danger-wash: #3a211f;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.3);
+    color-scheme: dark;
+  }
+
+  .admin-paper {
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(to right, rgb(52 78 67 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(52 78 67 / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  html.dark .admin-paper {
+    background-image:
+      linear-gradient(to right, rgb(170 207 128 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(170 207 128 / 0.05) 1px, transparent 1px);
+  }
+
+  .admin-sidebar {
+    background-color: #1d302d;
+    color: #eef3e2;
+  }
+
+  html.dark .admin-sidebar {
+    background-color: #101c17;
+  }
+
+  .admin-nav-link {
+    color: rgb(238 243 226 / 0.68);
+  }
+
+  .admin-nav-link:hover {
+    background-color: rgb(255 255 255 / 0.08);
+    color: #eef3e2;
+  }
+
+  .admin-nav-link.is-active {
+    background-color: #d6f36a;
+    color: #1d302d;
+    font-weight: 600;
+  }
+
+  .admin-nav-link.is-active:hover {
+    background-color: #d6f36a;
+    color: #1d302d;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

@@ -117,6 +117,88 @@ const router = createRouter({
       component: () => import('../views/ProfilePage.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/admin',
+      component: () => import('../layouts/AdminLayout.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
+      children: [
+        {
+          path: '',
+          name: 'admin-overview',
+          component: () => import('../views/dashboard/AdminOverview.vue'),
+        },
+        {
+          path: 'users',
+          name: 'admin-users',
+          component: () => import('../views/dashboard/AdminUsers.vue'),
+        },
+        {
+          path: 'users/:id',
+          name: 'admin-user-detail',
+          component: () => import('../views/dashboard/AdminUserDetail.vue'),
+        },
+        {
+          path: 'tasks',
+          name: 'admin-tasks',
+          component: () => import('../views/dashboard/AdminTasks.vue'),
+        },
+        {
+          path: 'projects',
+          name: 'admin-projects',
+          component: () => import('../views/dashboard/AdminProjects.vue'),
+        },
+        {
+          path: 'tags',
+          name: 'admin-tags',
+          component: () => import('../views/dashboard/AdminTags.vue'),
+        },
+        {
+          path: 'reminders',
+          name: 'admin-reminders',
+          component: () => import('../views/dashboard/AdminReminders.vue'),
+        },
+        {
+          path: 'garden',
+          name: 'admin-garden',
+          component: () => import('../views/dashboard/AdminGarden.vue'),
+        },
+        {
+          path: 'sessions',
+          name: 'admin-sessions',
+          component: () => import('../views/dashboard/AdminSessions.vue'),
+        },
+        {
+          path: 'devices',
+          name: 'admin-devices',
+          component: () => import('../views/dashboard/AdminDevices.vue'),
+        },
+        {
+          path: 'notifications',
+          name: 'admin-notifications',
+          component: () => import('../views/dashboard/AdminNotifications.vue'),
+        },
+        {
+          path: 'system',
+          name: 'admin-system',
+          component: () => import('../views/dashboard/AdminSystem.vue'),
+        },
+        {
+          path: 'audit',
+          name: 'admin-audit',
+          component: () => import('../views/dashboard/AdminAudit.vue'),
+        },
+        {
+          path: 'search',
+          name: 'admin-search',
+          component: () => import('../views/dashboard/AdminSearch.vue'),
+        },
+        {
+          path: 'settings',
+          name: 'admin-settings',
+          component: () => import('../views/dashboard/AdminSettings.vue'),
+        },
+      ],
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
@@ -127,6 +209,9 @@ router.beforeEach(async (to) => {
 
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
     return { name: 'auth', query: { next: to.fullPath } }
+  }
+  if (to.meta.requiresAdmin && auth.user?.role !== 'admin') {
+    return { name: 'home' }
   }
   if (to.name === 'auth' && auth.isAuthenticated) {
     return { name: 'home' }

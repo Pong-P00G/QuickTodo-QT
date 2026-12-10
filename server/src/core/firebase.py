@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import firebase_admin
@@ -15,11 +16,24 @@ def init_firebase() -> None:
     if firebase_admin._apps:
         return
 
-    if not settings.firebase_credentials:
+    if not settings.firebase_credentials_json and not settings.firebase_credentials:
         raise RuntimeError(
-            "FIREBASE_CREDENTIALS is not set: add the path to your Firebase "
-            "service-account JSON to server/.env"
+            "Firebase credentials are not set: add FIREBASE_CREDENTIALS_JSON (the "
+            "service-account JSON as one line) or FIREBASE_CREDENTIALS (path to the "
+            "service-account JSON file) to the environment"
         )
+
+    # Inline JSON first: deployments on Railway/Vercel have no repo file to point at.
+    if settings.firebase_credentials_json:
+        try:
+            info = json.loads(settings.firebase_credentials_json)
+        except json.JSONDecodeError as cause:
+            raise RuntimeError(
+                "FIREBASE_CREDENTIALS_JSON is not valid JSON: "
+                f"{cause.msg} (line {cause.lineno}, column {cause.colno})"
+            ) from cause
+        firebase_admin.initialize_app(credentials.Certificate(info))
+        return
 
     key_path = Path(settings.firebase_credentials)
     if not key_path.is_absolute():

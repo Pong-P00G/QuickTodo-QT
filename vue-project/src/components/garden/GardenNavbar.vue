@@ -4,12 +4,12 @@ import { useRoute } from 'vue-router'
 
 import { useAuthStore } from '../../stores/auth'
 import { useGardenStore } from '../../stores/garden'
-import { useGardenTheme } from '../../lib/garden-theme'
+import { useThemeStore } from '../../stores/theme'
 
 const auth = useAuthStore()
 const garden = useGardenStore()
 const route = useRoute()
-const { dark, toggle } = useGardenTheme()
+const { dark, toggle } = useThemeStore()
 
 const links = [
   { name: 'garden-world', to: '/garden/world', label: 'The World' },

@@ -5,14 +5,13 @@ a time; ``GET /reminders/due`` returns the alerts that are now due and stamps
 ``sent_at`` so each one is delivered once.
 """
 
-from datetime import datetime, timedelta
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...api.v1.deps import get_current_user
 from ...core.database import get_db, utcnow
+from ...core.reminder_schedule import next_daily_occurrence
 from ...models import Project, Reminder, Todo, User
 from ...schemas import ReminderCreate, ReminderRead, ReminderUpdate
 
@@ -37,14 +36,6 @@ async def owned_project(project_id: int, user: User, session: AsyncSession) -> P
     if project is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Project not found")
     return project
-
-
-def next_daily_occurrence(remind_at: datetime, now: datetime) -> datetime:
-    """Daily routines always point at the next future run."""
-    step = timedelta(days=1)
-    while remind_at <= now:
-        remind_at += step
-    return remind_at
 
 
 def default_title(todo: Todo | None, project: Project | None) -> str:
